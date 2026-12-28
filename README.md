@@ -1,92 +1,79 @@
-🛠️ KubeJS Master Tool
+# 🛠️ KubeJS Master Tool
 
-O KubeJS Master Tool é um utilitário desenvolvido em Python para simplificar a criação de receitas customizadas (scripts KubeJS) para modpacks de Minecraft. O foco principal é automatizar a sintaxe complexa do Create Mod, garantindo que você gaste menos tempo digitando código e mais tempo desenvolvendo seu pack.
-✨ Funcionalidades
+Gerador de receitas KubeJS para Minecraft (vanilla e Create) em site estático — sem build e sem dependências.
 
-O aplicativo oferece suporte para diversos tipos de receitas através de uma interface intuitiva:
+**Acesso:** https://thameusz.github.io/KubeJS-Master-Tool/
 
-    Shaped: Criação de receitas clássicas de bancada (Crafting Table).
+## ✨ Funcionalidades
 
-    Fornalha: Gerador de receitas simples para fornalha.
+- 20 telas de receita: Shaped, Shapeless, Fornalha, Blasting/Smoking, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly e Remover.
+- Interface em português (padrão) e inglês.
+- Exemplos prontos, rascunhos automáticos por aba, histórico (fixar/copiar/carregar) e botão **Limpar** por tela.
+- Shaped com grade 3x3, mais opções (A–H), tags `#`, limpar grade e clique direito para apagar slot.
+- Crusher com múltiplos outputs principais e secundários; Sequenced com passo `Filling` (mB, padrão 250).
+- Reordenação de linhas, validação de campos, `Ctrl/Cmd+Enter` para gerar.
+- **Adicionar ao script**: reúne as receitas geradas em `ServerEvents.recipes(event => { ... })` com cópia e download de `recipes.js`.
 
-    Create Mod Integration:
+## 🚀 Como usar
 
-        Mixer: Inclui suporte para seleção de requisitos de calor (none, heated, superheated).
+Abra `web/index.html` no navegador, ou sirva a pasta:
 
-        Crusher: Controle de chance de output e suporte para outputs secundários.
+```powershell
+python -m http.server 8000 --directory web
+```
 
-        Deployer: Facilita a configuração de itens base e ferramentas.
+Depois acesse `http://localhost:8000`. Rascunhos, histórico, script e idioma ficam salvos no `localStorage` do navegador.
 
-        Sequenced Assembly: A parte mais robusta, permitindo configurar itens de transição, 
-        quantidade de loops, sequência de máquinas, chance de falha e itens resultantes da falha.
+## 🧪 Testes
 
-    Remover: Atalho rápido para gerar scripts que removem receitas existentes.
+```powershell
+node web/tests/generator.test.js
+```
 
-🚀 Como Executar
+Os testes validam as 20 telas em PT e EN, o código JavaScript gerado, o toggle de tag no Shaped, a validação de campos, o script completo e o botão Limpar.
 
-Se você estiver usando a versão executável:
+## 🌐 Publicação (GitHub Pages)
 
-    Vá até a pasta dist.
+O workflow `.github/workflows/deploy-pages.yml` publica o conteúdo de `web/` a cada push em `main` e executa os testes antes do deploy.
 
-    Execute o arquivo KubeJS_Master_Tool.exe.
+Configuração: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-Se preferir rodar via Python:
+## 💻 Versão desktop (Python/Tkinter)
 
-    Instale as dependências (Tkinter costuma ser nativo).
+`gerador_kubejs.py`, `gerador_kubejs.spec`, `build/` e `dist/` mantêm o utilitário original em Python com Tkinter e PyInstaller, usado para automatizar a sintaxe de receitas KubeJS para modpacks de Minecraft, com foco no Create Mod (Shaped, Fornalha, Mixer com `none`/`heated`/`superheated`, Crusher com chance e outputs secundários, Deployer, Sequenced Assembly e Remover).
 
-    Execute: python seu_arquivo.py.
+Para executar: vá até `dist/` e rode `KubeJS_Master_Tool.exe`, ou execute `python gerador_kubejs.py` (Tkinter costuma ser nativo).
 
-💻 Tecnologias Utilizadas
+---
 
-    Python: Linguagem base do projeto.
+# 🛠️ KubeJS Master Tool (EN)
 
-    Tkinter: Para a interface gráfica (GUI).
+Static KubeJS recipe generator for Minecraft (vanilla and Create) — no build, no dependencies.
 
-    PyInstaller: Para a geração do executável.
+**Live:** https://thameusz.github.io/KubeJS-Master-Tool/
 
-    ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+## ✨ Features
 
-    🛠️ KubeJS Master Tool
+- 20 recipe screens: Shaped, Shapeless, Furnace, Blasting/Smoking, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly and Remove.
+- Portuguese (default) and English interface.
+- Ready examples, per-tab drafts, history (pin/copy/load) and a per-screen **Clear** button.
+- Shaped 3x3 grid with A–H keys, `#` tags, clear grid and right-click to erase a slot.
+- Crusher with multiple primary/secondary outputs; Sequenced `Filling` step (mB, default 250).
+- Row reordering, field validation, `Ctrl/Cmd+Enter` to generate.
+- **Add to script** collects recipes into `ServerEvents.recipes(event => { ... })` with copy and `recipes.js` download.
 
-KubeJS Master Tool is a Python-based utility designed to streamline the creation of custom recipes (KubeJS scripts) for Minecraft modpacks. The primary focus is to automate the complex syntax of the Create Mod, ensuring you spend less time writing code and more time developing your pack.
-✨ Features
+## 🚀 Usage
 
-The application supports several recipe types through an intuitive interface:
+Open `web/index.html` or run `python -m http.server 8000 --directory web`. Drafts, history, script and language are stored in the browser's `localStorage`.
 
-    Shaped: Traditional Crafting Table recipe generator.
+## 🧪 Tests
 
-    Smelting (Fornalha): Simple generator for furnace and smelting recipes.
+`node web/tests/generator.test.js`
 
-    Create Mod Integration:
+## 🌐 GitHub Pages
 
-        Mixer: Full support for mixing recipes, including heat requirement selection (none, heated, superheated).
+`.github/workflows/deploy-pages.yml` deploys `web/` on every push to `main` after running the tests. Enable **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-        Crusher: Control over output chances and support for secondary outputs.
+## 💻 Legacy desktop app (Python/Tkinter)
 
-        Deployer: Simplifies the configuration of base items and required tools.
-
-        Sequenced Assembly: The most robust module, allowing configuration of transitional items, 
-        loop counts, machine sequences, failure chances, and specific "junk" items for failed attempts.
-
-    Recipe Remover: A dedicated tool to quickly generate scripts that disable existing recipes.
-
-🚀 How to Run
-Using the Executable:
-
-    Navigate to the dist folder.
-
-    Run KubeJS_Master_Tool.exe.
-
-Running via Python:
-
-    Ensure you have Python installed.
-
-    Run: python your_script_name.py.
-
-💻 Tech Stack
-
-    Python: Core programming language.
-
-    Tkinter: Used for the Graphical User Interface (GUI).
-
-    PyInstaller: Used for generating the standalone executable.
+`gerador_kubejs.py`, `gerador_kubejs.spec`, `build/` and `dist/` preserve the original Python/Tkinter/PyInstaller tool for Minecraft modpacks focused on Create Mod recipes (Shaped, Furnace, Mixer heat options, Crusher chances and secondary outputs, Deployer, Sequenced Assembly and Recipe Remover). Run `dist/KubeJS_Master_Tool.exe` or `python gerador_kubejs.py`.

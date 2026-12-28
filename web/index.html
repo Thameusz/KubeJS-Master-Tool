@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KubeJS Master Tool</title>
+  <meta name="description" content="Gerador de receitas KubeJS para Minecraft (Create e vanilla).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">KJ</div>
+        <div class="brand-text">
+          <div class="brand-title">KubeJS <span>Master Tool</span></div>
+          <div class="brand-sub" data-i18n="brand.sub">Gerador de receitas</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav" aria-label="Tipos de receita" data-i18n-aria="nav.aria">
+        <button class="nav-item active" data-screen="shaped" style="--accent: var(--green)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.shaped.label">Shaped</span><span class="nav-hint" data-i18n="nav.shaped.hint">Bancada</span>
+        </button>
+        <button class="nav-item" data-screen="shapeless" style="--accent: var(--green)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.shapeless.label">Shapeless</span><span class="nav-hint" data-i18n="nav.shapeless.hint">Bancada</span>
+        </button>
+        <button class="nav-item" data-screen="furnace" style="--accent: var(--orange)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.furnace.label">Fornalha</span><span class="nav-hint" data-i18n="nav.furnace.hint">Smelting</span>
+        </button>
+        <button class="nav-item" data-screen="blasting" style="--accent: var(--orange)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.blasting.label">Blasting/Smoking</span><span class="nav-hint" data-i18n="nav.blasting.hint">Vanilla</span>
+        </button>
+        <button class="nav-item" data-screen="stonecutting" style="--accent: var(--orange)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.stonecutting.label">Stonecutting</span><span class="nav-hint" data-i18n="nav.stonecutting.hint">Vanilla</span>
+        </button>
+        <button class="nav-item" data-screen="smithing" style="--accent: var(--orange)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.smithing.label">Smithing</span><span class="nav-hint" data-i18n="nav.smithing.hint">Vanilla</span>
+        </button>
+        <button class="nav-item" data-screen="mixer" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mixer.label">Mixer</span><span class="nav-hint" data-i18n="nav.mixer.hint">Create</span>
+        </button>
+        <button class="nav-item" data-screen="compacting" style="--accent: var(--green)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.compacting.label">Compacting</span><span class="nav-hint" data-i18n="nav.compacting.hint">Create</span>
+        </button>
+        <button class="nav-item" data-screen="crusher" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.crusher.label">Crusher</span><span class="nav-hint" data-i18n="nav.crusher.hint">Create</span>
+        </button>
+        <button class="nav-item" data-screen="milling" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.milling.label">Milling</span><span class="nav-hint" data-i18n="nav.milling.hint">Create</span>
+        </button>
+        <button class="nav-item" data-screen="cutting" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.cutting.label">Cutting</span><span class="nav-hint" data-i18n="nav.cutting.hint">Create</span>
+        </button>
+        <button class="nav-item" data-screen="filling" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.filling.label">Filling</span><span class="nav-hint" data-i18n="nav.filling.hint">Create</span>
+        </button>
+        <button class="nav-item" data-screen="sandpaper" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.sandpaper.label">Sandpaper</span><span class="nav-hint" data-i18n="nav.sandpaper.hint">Create</span>
+        </button>
+        <button class="nav-item" data-screen="splashing" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.splashing.label">Splashing</span><span class="nav-hint" data-i18n="nav.splashing.hint">Fan</span>
+        </button>
+        <button class="nav-item" data-screen="haunting" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.haunting.label">Haunting</span><span class="nav-hint" data-i18n="nav.haunting.hint">Fan</span>
+        </button>
+        <button class="nav-item" data-screen="itemApplication" style="--accent: var(--green)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.itemApplication.label">Item Application</span><span class="nav-hint" data-i18n="nav.itemApplication.hint">Create</span>
+        </button>
+        <button class="nav-item" data-screen="deployer" style="--accent: var(--orange)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.deployer.label">Deployer</span><span class="nav-hint" data-i18n="nav.deployer.hint">Create</span>
+        </button>
+        <button class="nav-item" data-screen="pressing" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.pressing.label">Pressing</span><span class="nav-hint" data-i18n="nav.pressing.hint">Create</span>
+        </button>
+        <button class="nav-item" data-screen="sequenced" style="--accent: var(--orange)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.sequenced.label">Sequenced</span><span class="nav-hint" data-i18n="nav.sequenced.hint">Assembly</span>
+        </button>
+        <button class="nav-item" data-screen="remove" style="--accent: var(--red)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.remove.label">Remover</span><span class="nav-hint" data-i18n="nav.remove.hint">Receita</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" data-i18n="topbar.eyebrow">KubeJS recipe builder</p>
+          <h1 id="screen-title">Receita Shaped <span class="title-accent">(Bancada)</span></h1>
+          <p class="topbar-desc" id="screen-desc">Monte a grade 3x3 e gere o código <code>event.shaped</code>.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="lang.label">
+            <button type="button" class="lang-btn active" data-lang="pt">PT</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <div class="script-wrap">
+            <button type="button" class="icon-btn" id="btn-script" title="Script" aria-label="Script" aria-expanded="false" data-i18n-title="script.title" data-i18n-aria="script.title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/></svg>
+            </button>
+            <div class="script-popover" id="script-popover" hidden>
+              <div class="history-head">
+                <span data-i18n="script.title">Script</span>
+                <button type="button" class="btn-ghost btn-sm" id="btn-script-clear" data-i18n="script.clear">Limpar</button>
+              </div>
+              <div class="history-list" id="script-list"></div>
+              <div class="script-foot">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-script-copy" data-i18n="script.copyAll">Copiar tudo</button>
+                <button type="button" class="btn btn-primary btn-green btn-sm" id="btn-script-download" data-i18n="script.download">Baixar .js</button>
+              </div>
+            </div>
+          </div>
+          <div class="history-wrap">
+            <button type="button" class="icon-btn" id="btn-history" title="Histórico" aria-label="Histórico" aria-expanded="false" data-i18n-title="history.title" data-i18n-aria="history.title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            </button>
+            <div class="history-popover" id="history-popover" hidden>
+              <div class="history-head">
+                <span data-i18n="history.title">Histórico</span>
+                <button type="button" class="btn-ghost btn-sm" id="btn-history-clear" data-i18n="history.clear">Limpar</button>
+              </div>
+              <div class="history-list" id="history-list"></div>
+            </div>
+          </div>
+          <div class="topbar-badge" id="screen-badge">
+            <span class="badge-dot"></span>
+            <span id="screen-badge-text">Vanilla</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="panel panel-form">
+          <div class="panel-head">
+            <span class="panel-label" data-i18n="panel.config">Configuração</span>
+          </div>
+          <div id="screen-root" class="screen-root"></div>
+        </section>
+
+        <section class="panel panel-output">
+          <div class="panel-head">
+            <span class="panel-label" data-i18n="panel.output">Código gerado</span>
+            <div class="panel-head-actions">
+              <button class="btn-ghost" id="btn-add-script" type="button" title="Adicionar ao script" data-i18n-title="script.add">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                <span data-i18n="script.add">Adicionar ao script</span>
+              </button>
+              <button class="btn-ghost" id="btn-copy-output" type="button" title="Copiar código" data-i18n-title="btn.copyTitle">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="btn.copy">Copiar</span>
+              </button>
+            </div>
+          </div>
+          <div class="output-wrap">
+            <pre class="code-output" id="code-output" aria-live="polite"><code id="code-output-text">// Preencha os campos e clique em "Gerar" para ver o código aqui.</code></pre>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-icon" id="toast-icon">✓</span>
+    <span class="toast-msg" id="toast-msg">Código copiado!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
