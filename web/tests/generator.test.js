@@ -524,4 +524,58 @@ check('clear button resets fields and removes draft', () => {
   assert($('#code-output-text').textContent.startsWith('//'));
 });
 
+check('blasting screen supports smoking and campfireCooking', () => {
+  clickExampleFor('blasting');
+  $('#bl-type').value = 'smoking';
+  $('#bl-generate').click();
+  assert($('#code-output-text').textContent.includes('event.smoking('));
+  $('#bl-type').value = 'campfireCooking';
+  $('#bl-generate').click();
+  const code = $('#code-output-text').textContent;
+  assert(code.includes('event.campfireCooking('));
+  assert.doesNotThrow(() => new vm.Script('ServerEvents.recipes(event => {\n' + code + '\n})'));
+});
+
+check('script reorder and backup export/import work', () => {
+  ctx.localStorage.clear();
+  clickExampleFor('shaped');
+  $('#btn-add-script').click();
+  clickExampleFor('furnace');
+  $('#btn-add-script').click();
+  assert.strictEqual(app('loadScript().map(e => e.screen)').join(','), 'shaped,furnace');
+  const ids = app('loadScript().map(e => e.id)');
+  app('moveScriptItem(' + JSON.stringify(ids[1]) + ', -1)');
+  assert.strictEqual(app('loadScript().map(e => e.screen)').join(','), 'furnace,shaped');
+  let downloaded = null;
+  const origCreate = ctx.document.createElement.bind(ctx.document);
+  ctx.document.createElement = (tag) => {
+    const el = origCreate(tag);
+    if (String(tag).toLowerCase() === 'a') {
+      const _click = el.click.bind(el);
+      el.click = () => { downloaded = el.download; _click(); };
+    }
+    return el;
+  };
+  ctx.Blob = class Blob { constructor(parts, opts) { this.parts = parts; this.type = opts && opts.type || ''; } };
+  const blobs = [];
+  ctx.URL = { createObjectURL: (b) => { blobs.push(b); return 'blob:test'; }, revokeObjectURL: () => {} };
+  app('exportBackup()');
+  assert.strictEqual(downloaded, 'kubejs-master-tool-backup.json');
+  const backup = JSON.parse(blobs[blobs.length - 1].parts.join(''));
+  assert.strictEqual(backup.version, 1);
+  assert.strictEqual(backup.script.length, 2);
+  assert(backup.history.length >= 1);
+  ctx.localStorage.clear();
+  app('saveScript([])');
+  app("localStorage.setItem('kubejs-master-tool-history','[]')");
+  ctx.FileReader = class { readAsText() { this.onload(); } get result() { return JSON.stringify(backup); } };
+  app('importBackupFile({})');
+  assert.strictEqual(app('loadScript().length'), 2);
+  assert.strictEqual(app('loadScript().map(e => e.screen)').join(','), 'furnace,shaped');
+  assert(app('loadHistory().length') >= 1);
+  ctx.FileReader = class { readAsText() { this.result = 'not json'; this.onload(); } };
+  app('importBackupFile({})');
+  assert($('#toast-msg').textContent.length > 0);
+});
+
 console.log(`\n${passed} tests passed.`);

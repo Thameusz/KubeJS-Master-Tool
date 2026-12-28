@@ -272,11 +272,14 @@ p, h1, h2, h3, h4 { margin: 0; }
   position: sticky;
   bottom: 0;
   background: var(--bg-elev);
+  flex-wrap: wrap;
 }
 .script-foot .btn-primary { min-width: 0; height: 30px; padding: 0 12px; }
 .script-foot .btn-secondary { height: 30px; padding: 0 12px; }
 .script-popover .history-item-main { cursor: default; }
 .script-popover .history-item-main:hover { background: none; }
+.script-popover .history-item { align-items: flex-start; }
+.script-popover .history-actions { display: flex; gap: 2px; flex-shrink: 0; }
 .history-head {
   display: flex;
   align-items: center;

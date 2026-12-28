@@ -50,6 +50,13 @@ const I18N = {
     'script.added': 'Receita adicionada ao script.',
     'script.duplicate': 'Essa receita já está no script.',
     'script.cleared': 'Script limpo.',
+    'script.moveUp': 'Mover para cima',
+    'script.moveDown': 'Mover para baixo',
+    'script.export': 'Exportar backup',
+    'script.import': 'Importar backup',
+    'script.exported': 'Backup exportado.',
+    'script.imported': 'Backup importado.',
+    'script.importError': 'Não foi possível importar o backup.',
     'history.title': 'Histórico',
     'history.clear': 'Limpar',
     'history.load': 'Carregar',
@@ -126,10 +133,10 @@ const I18N = {
     'stonecutting.generate': 'Gerar Stonecutting',
 
     'blasting.label': 'Blasting/Smoking',
-    'blasting.title': 'Receita Blasting / Smoking',
-    'blasting.desc': 'Gera <code>event.blasting</code> ou <code>event.smoking</code>.',
+    'blasting.title': 'Blasting / Smoking / Campfire',
+    'blasting.desc': 'Gera <code>event.blasting</code>, <code>event.smoking</code> ou <code>event.campfireCooking</code>.',
     'blasting.type': 'Tipo',
-    'blasting.generate': 'Gerar',
+    'blasting.generate': 'Gerar receita',
 
     'smithing.label': 'Smithing',
     'smithing.title': 'Receita Smithing',
@@ -332,6 +339,13 @@ const I18N = {
     'script.added': 'Recipe added to script.',
     'script.duplicate': 'This recipe is already in the script.',
     'script.cleared': 'Script cleared.',
+    'script.moveUp': 'Move up',
+    'script.moveDown': 'Move down',
+    'script.export': 'Export backup',
+    'script.import': 'Import backup',
+    'script.exported': 'Backup exported.',
+    'script.imported': 'Backup imported.',
+    'script.importError': 'Could not import backup.',
     'history.title': 'History',
     'history.clear': 'Clear',
     'history.load': 'Load',
@@ -408,10 +422,10 @@ const I18N = {
     'stonecutting.generate': 'Generate Stonecutting',
 
     'blasting.label': 'Blasting/Smoking',
-    'blasting.title': 'Blasting / Smoking Recipe',
-    'blasting.desc': 'Generates <code>event.blasting</code> or <code>event.smoking</code>.',
+    'blasting.title': 'Blasting / Smoking / Campfire',
+    'blasting.desc': 'Generates <code>event.blasting</code>, <code>event.smoking</code>, or <code>event.campfireCooking</code>.',
     'blasting.type': 'Type',
-    'blasting.generate': 'Generate',
+    'blasting.generate': 'Generate recipe',
 
     'smithing.label': 'Smithing',
     'smithing.title': 'Smithing Recipe',
@@ -782,6 +796,17 @@ function removeScriptItem(id) {
   renderScript();
 }
 
+function moveScriptItem(id, dir) {
+  const list = loadScript();
+  const idx = list.findIndex(entry => entry.id === id);
+  const j = idx + dir;
+  if (idx < 0 || j < 0 || j >= list.length) return;
+  const [item] = list.splice(idx, 1);
+  list.splice(j, 0, item);
+  saveScript(list);
+  renderScript();
+}
+
 function clearScript() {
   if (!loadScript().length) { showToast(t('script.empty'), 'error'); return; }
   saveScript([]);
@@ -801,7 +826,7 @@ function renderScript() {
     list.innerHTML = `<div class="history-empty">${t('script.empty')}</div>`;
     return;
   }
-  list.innerHTML = items.map(entry => {
+  list.innerHTML = items.map((entry, idx) => {
     const label = SCREENS[entry.screen] ? t(SCREENS[entry.screen].label) : entry.screen;
     const preview = escAttr(entry.code.replace(/\s+/g, ' ').trim().slice(0, 140));
     return `
@@ -810,11 +835,18 @@ function renderScript() {
           <span class="history-item-title">${escAttr(label)}</span>
           <code class="history-item-code">${preview}</code>
         </div>
-        <button type="button" class="btn-icon" data-action="remove" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.remove'))}">&times;</button>
+        <div class="history-actions">
+          <button type="button" class="btn-icon" data-action="up" title="${escAttr(t('script.moveUp'))}" aria-label="${escAttr(t('script.moveUp'))}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="btn-icon" data-action="down" title="${escAttr(t('script.moveDown'))}" aria-label="${escAttr(t('script.moveDown'))}" ${idx === items.length - 1 ? 'disabled' : ''}>↓</button>
+          <button type="button" class="btn-icon" data-action="remove" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.remove'))}">&times;</button>
+        </div>
       </div>`;
   }).join('');
   $$('.history-item', list).forEach(el => {
-    el.querySelector('[data-action="remove"]').addEventListener('click', () => removeScriptItem(el.dataset.id));
+    const id = el.dataset.id;
+    el.querySelector('[data-action="remove"]').addEventListener('click', () => removeScriptItem(id));
+    el.querySelector('[data-action="up"]').addEventListener('click', () => moveScriptItem(id, -1));
+    el.querySelector('[data-action="down"]').addEventListener('click', () => moveScriptItem(id, 1));
   });
 }
 
@@ -830,6 +862,49 @@ function downloadScript() {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportBackup() {
+  const data = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    lang,
+    drafts: loadDrafts(),
+    history: loadHistory(),
+    script: loadScript()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'kubejs-master-tool-backup.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(t('script.exported'));
+}
+
+function importBackupFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(String(reader.result || ''));
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('bad');
+      if (Array.isArray(data.script)) saveScript(data.script.filter(e => e && typeof e.code === 'string' && typeof e.id === 'string'));
+      if (Array.isArray(data.history)) { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(data.history)); } catch (_) {} }
+      if (data.drafts && typeof data.drafts === 'object' && !Array.isArray(data.drafts)) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data.drafts)); } catch (_) {} }
+      if (data.lang === 'pt' || data.lang === 'en') { lang = data.lang; try { localStorage.setItem(LANG_KEY, lang); } catch (_) {} }
+      applyStaticI18n();
+      renderScript();
+      renderHistory();
+      renderScreen(currentScreen, loadDraft(currentScreen));
+      showToast(t('script.imported'));
+    } catch (_) {
+      showToast(t('script.importError'), 'error');
+    }
+  };
+  reader.readAsText(file);
 }
 
 /* ------------------------------------------------------------------ */
@@ -1364,6 +1439,7 @@ const SCREENS = {
           <select id="bl-type" class="select">
             <option value="blasting" selected>Blasting</option>
             <option value="smoking">Smoking</option>
+            <option value="campfireCooking">Campfire</option>
           </select>
         </div>
         <div class="field">
@@ -2536,6 +2612,13 @@ function init() {
   $('#btn-script-clear').addEventListener('click', clearScript);
   $('#btn-script-copy').addEventListener('click', () => copyText(buildScript()));
   $('#btn-script-download').addEventListener('click', downloadScript);
+  $('#btn-script-export').addEventListener('click', exportBackup);
+  $('#btn-script-import').addEventListener('click', () => $('#script-import-file').click());
+  $('#script-import-file').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (file) importBackupFile(file);
+  });
 
   document.addEventListener('click', (e) => {
     if (!$('#history-popover').hidden && !e.target.closest('.history-wrap')) closeHistory();

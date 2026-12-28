@@ -6,13 +6,14 @@ Gerador de receitas KubeJS para Minecraft (vanilla e Create) em site estático �
 
 ## ✨ Funcionalidades
 
-- 20 telas de receita: Shaped, Shapeless, Fornalha, Blasting/Smoking, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly e Remover.
+- 20 telas de receita: Shaped, Shapeless, Fornalha, Blasting/Smoking/Campfire, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly e Remover.
 - Interface em português (padrão) e inglês.
 - Exemplos prontos, rascunhos automáticos por aba, histórico (fixar/copiar/carregar) e botão **Limpar** por tela.
+- **Backup local**: exportar/importar rascunhos, histórico, script e idioma em `kubejs-master-tool-backup.json`.
 - Shaped com grade 3x3, mais opções (A–H), tags `#`, limpar grade e clique direito para apagar slot.
 - Crusher com múltiplos outputs principais e secundários; Sequenced com passo `Filling` (mB, padrão 250).
 - Reordenação de linhas, validação de campos, `Ctrl/Cmd+Enter` para gerar.
-- **Adicionar ao script**: reúne as receitas geradas em `ServerEvents.recipes(event => { ... })` com cópia e download de `recipes.js`.
+- **Adicionar ao script**: reúne as receitas geradas em `ServerEvents.recipes(event => { ... })` com reordenação (↑/↓), cópia e download de `recipes.js`.
 
 ## 🚀 Como usar
 
@@ -54,13 +55,14 @@ Static KubeJS recipe generator for Minecraft (vanilla and Create) — no build, 
 
 ## ✨ Features
 
-- 20 recipe screens: Shaped, Shapeless, Furnace, Blasting/Smoking, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly and Remove.
+- 20 recipe screens: Shaped, Shapeless, Furnace, Blasting/Smoking/Campfire, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly and Remove.
 - Portuguese (default) and English interface.
 - Ready examples, per-tab drafts, history (pin/copy/load) and a per-screen **Clear** button.
+- **Local backup**: export/import drafts, history, script and language as `kubejs-master-tool-backup.json`.
 - Shaped 3x3 grid with A–H keys, `#` tags, clear grid and right-click to erase a slot.
 - Crusher with multiple primary/secondary outputs; Sequenced `Filling` step (mB, default 250).
 - Row reordering, field validation, `Ctrl/Cmd+Enter` to generate.
-- **Add to script** collects recipes into `ServerEvents.recipes(event => { ... })` with copy and `recipes.js` download.
+- **Add to script** collects recipes into `ServerEvents.recipes(event => { ... })` with reordering (↑/↓), copy and `recipes.js` download.
 
 ## 🚀 Usage
 

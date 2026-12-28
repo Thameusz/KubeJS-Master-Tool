@@ -107,8 +107,11 @@
               </div>
               <div class="history-list" id="script-list"></div>
               <div class="script-foot">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-script-export" data-i18n="script.export">Exportar backup</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-script-import" data-i18n="script.import">Importar backup</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-script-copy" data-i18n="script.copyAll">Copiar tudo</button>
                 <button type="button" class="btn btn-primary btn-green btn-sm" id="btn-script-download" data-i18n="script.download">Baixar .js</button>
+                <input type="file" id="script-import-file" accept="application/json,.json" hidden>
               </div>
             </div>
           </div>
