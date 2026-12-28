@@ -116,6 +116,7 @@ p, h1, h2, h3, h4 { margin: 0; }
   transition: background-color var(--transition), color var(--transition), transform var(--transition);
   text-align: left;
   width: 100%;
+  min-width: 0;
   position: relative;
 }
 .nav-item:hover {
@@ -140,12 +141,20 @@ p, h1, h2, h3, h4 { margin: 0; }
   background: var(--accent, var(--green));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, var(--green)) 18%, transparent);
 }
-.nav-label { font-size: 14px; font-weight: 500; }
+.nav-label {
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .nav-hint {
   margin-left: auto;
   font-size: 11px;
   color: #6a7571;
   letter-spacing: 0.01em;
+  flex-shrink: 0;
 }
 .nav-item.active .nav-hint { color: #84908b; }
 
