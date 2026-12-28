@@ -1,19 +1,22 @@
 # 🛠️ KubeJS Master Tool
 
-Gerador de receitas KubeJS para Minecraft (vanilla e Create) em site estático — sem build e sem dependências.
+Gerador de receitas KubeJS para Minecraft (vanilla, Create, Mekanism, Applied Energistics 2 e ForgeWeave) em site estático — sem build e sem dependências.
 
 **Acesso:** https://thameusz.github.io/KubeJS-Master-Tool/
 
 ## ✨ Funcionalidades
 
-- 20 telas de receita: Shaped, Shapeless, Fornalha, Blasting/Smoking/Campfire, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly e Remover.
+- 19 telas vanilla/Create/utilitárias: Crafting Table (Shaped e Shapeless na mesma aba), Fornalha, Blasting/Smoking/Campfire, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly e Remover.
+- 9 telas para Mekanism 1.21.1: Enriching, Crushing, Smelting, Combining, Compressing, Purifying, Injecting, Metallurgic Infusing e Sawing, usando `event.recipes.mekanism` (requer KubeJS Mekanism no jogo).
+- 5 telas para Applied Energistics 2: Charger, Inscriber, Transform, Entropy e Matter Cannon, gerando o JSON nativo do AE2 com `event.custom`, sem addon adicional.
+- 9 telas para os registros de receita do [ForgeWeave](https://github.com/gkissel/forgeweave): Fusão, Fundição, Ligas, Combustível, Entidades, Núcleos, Modificadores, Gravação e Bancada de Modificadores, geradas com `ServerEvents.registry` e `event.createFromJson`.
 - Interface em português (padrão) e inglês.
 - Exemplos prontos, rascunhos automáticos por aba, histórico (filtrar por tipo, fixar/copiar/carregar) e botão **Limpar** por tela.
 - **Backup local**: exportar/importar rascunhos, histórico, script e idioma em `kubejs-master-tool-backup.json`.
-- Shaped com grade 3x3, mais opções (A–H), tags `#`, limpar grade e clique direito para apagar slot.
+- Crafting Table com seletor Shaped/Shapeless: grade 3x3, mais opções (A–H), tags `#`, limpar grade e clique direito para apagar slot no modo Shaped.
 - Crusher com múltiplos outputs principais e secundários; Sequenced com passo `Filling` (mB, padrão 250).
 - Reordenação de linhas, validação de campos, `Ctrl/Cmd+Enter` para gerar.
-- **Adicionar ao script**: reúne as receitas geradas em `ServerEvents.recipes(event => { ... })` com **editar no lugar**, reordenação (↑/↓), cópia e download de `recipes.js`.
+- **Adicionar ao script**: reúne receitas comuns em `ServerEvents.recipes(event => { ... })` e entradas ForgeWeave em blocos `ServerEvents.registry`, com **edição no lugar**, reordenação (↑/↓), cópia e download de `recipes.js`.
 - Layout responsivo para celular e tablet (navegação em faixa rolável e popovers em formato de painel).
 
 ## 🚀 Como usar
@@ -32,7 +35,7 @@ Depois acesse `http://localhost:8000`. Rascunhos, histórico, script e idioma fi
 node web/tests/generator.test.js
 ```
 
-Os testes validam as 20 telas em PT e EN, o código JavaScript gerado, o toggle de tag no Shaped, a validação de campos, o script completo e o botão Limpar.
+Os testes validam as 42 abas em PT e EN, os dois modos da Crafting Table, o código JavaScript gerado, as integrações Mekanism/AE2/ForgeWeave, listas dinâmicas e rascunhos, validação de campos, script completo e botão Limpar.
 
 ## 🌐 Publicação (GitHub Pages)
 
@@ -50,20 +53,23 @@ Para executar: vá até `dist/` e rode `KubeJS_Master_Tool.exe`, ou execute `pyt
 
 # 🛠️ KubeJS Master Tool (EN)
 
-Static KubeJS recipe generator for Minecraft (vanilla and Create) — no build, no dependencies.
+Static KubeJS recipe generator for Minecraft (vanilla, Create, Mekanism, Applied Energistics 2 and ForgeWeave) — no build, no dependencies.
 
 **Live:** https://thameusz.github.io/KubeJS-Master-Tool/
 
 ## ✨ Features
 
-- 20 recipe screens: Shaped, Shapeless, Furnace, Blasting/Smoking/Campfire, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly and Remove.
+- 19 vanilla/Create/utility screens: Crafting Table (Shaped and Shapeless in one tab), Furnace, Blasting/Smoking/Campfire, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly and Remove.
+- 9 screens for Mekanism 1.21.1: Enriching, Crushing, Smelting, Combining, Compressing, Purifying, Injecting, Metallurgic Infusing and Sawing, using `event.recipes.mekanism` (requires KubeJS Mekanism in-game).
+- 5 screens for Applied Energistics 2: Charger, Inscriber, Transform, Entropy and Matter Cannon, generating native AE2 JSON with `event.custom`, with no additional addon.
+- 9 screens for [ForgeWeave](https://github.com/gkissel/forgeweave) recipe registries: Melting, Casting, Alloying, Fuel, Entity Melting, Core Transform, Modifiers, Embossing and Modifier Worktable, generated with `ServerEvents.registry` and `event.createFromJson`.
 - Portuguese (default) and English interface.
 - Ready examples, per-tab drafts, history (filter by type, pin/copy/load) and a per-screen **Clear** button.
 - **Local backup**: export/import drafts, history, script and language as `kubejs-master-tool-backup.json`.
-- Shaped 3x3 grid with A–H keys, `#` tags, clear grid and right-click to erase a slot.
+- Crafting Table with Shaped/Shapeless selector: 3x3 grid with A–H keys, `#` tags, clear grid and right-click to erase a slot in Shaped mode.
 - Crusher with multiple primary/secondary outputs; Sequenced `Filling` step (mB, default 250).
 - Row reordering, field validation, `Ctrl/Cmd+Enter` to generate.
-- **Add to script** collects recipes into `ServerEvents.recipes(event => { ... })` with **in-place editing**, reordering (↑/↓), copy and `recipes.js` download.
+- **Add to script** collects regular recipes into `ServerEvents.recipes(event => { ... })` and ForgeWeave entries into `ServerEvents.registry` blocks, with **in-place editing**, reordering (↑/↓), copy and `recipes.js` download.
 - Responsive layout for phones and tablets (scrollable nav strip and sheet-style popovers).
 
 ## 🚀 Usage

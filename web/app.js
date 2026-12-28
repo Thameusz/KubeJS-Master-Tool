@@ -11,7 +11,7 @@ const I18N = {
   pt: {
     'brand.sub': 'Gerador de receitas',
     'nav.aria': 'Tipos de receita',
-    'nav.shaped.label': 'Shaped', 'nav.shaped.hint': 'Bancada',
+    'nav.shaped.label': 'Crafting Table', 'nav.shaped.hint': 'Vanilla',
     'nav.furnace.label': 'Fornalha', 'nav.furnace.hint': 'Smelting',
     'nav.mixer.label': 'Mixer', 'nav.mixer.hint': 'Create',
     'nav.crusher.label': 'Crusher', 'nav.crusher.hint': 'Create',
@@ -91,7 +91,10 @@ const I18N = {
     'common.item': 'Item',
     'common.vanilla': 'Vanilla',
     'common.create': 'Create',
+    'common.mekanism': 'Mekanism',
+    'common.ae2': 'AE2',
     'common.inout': 'Preencha input e output.',
+    'common.errFields': 'Preencha os campos obrigatórios.',
     'common.ingredients': 'Ingredientes',
     'common.addIngredient': '+ Adicionar ingrediente',
     'common.heat': 'Requisito de calor',
@@ -194,15 +197,18 @@ const I18N = {
     'itemApplication.err': 'Preencha base, item aplicado e resultado.',
 
     'shaped.label': 'Shaped',
-    'shaped.title': 'Receita Shaped',
-    'shaped.accent': '(Bancada)',
-    'shaped.desc': 'Monte a grade 3x3 e gere o código <code>event.shaped</code>.',
+    'shaped.title': 'Receita Crafting Table',
+    'shaped.accent': '(Vanilla)',
+    'shaped.desc': 'Gere receitas <code>event.shaped</code> ou <code>event.shapeless</code> na mesma tela.',
+    'shaped.type': 'Tipo de receita',
+    'shaped.shaped': 'Com forma (shaped)',
+    'shaped.shapeless': 'Sem forma (shapeless)',
     'shaped.out': 'Output (item)',
     'shaped.grid': 'Grade de crafting',
     'shaped.keys': 'Chaves (itens)',
     'shaped.moreTitle': 'Expandir para A-H',
     'shaped.more': 'Mais opções (A-H)',
-    'shaped.generate': 'Gerar Shaped',
+    'shaped.generate': 'Gerar receita',
     'shaped.clear': 'Limpar grade',
     'shaped.slot': 'Slot {r},{c}',
     'shaped.errOut': 'Informe o item de output.',
@@ -303,12 +309,237 @@ const I18N = {
     'remove.example': 'Exemplo: <code style="font-family:var(--mono);font-size:11px;">minecraft:iron_ingot_from_blasting</code>',
     'remove.note': 'Isso gera <code>event.remove({ id: \'...\' })</code>. Você pode colar dentro do bloco <code>ServerEvents.recipes</code>.',
     'remove.generate': 'Gerar Remoção',
-    'remove.err': 'Informe o ID da receita.'
+    'remove.err': 'Informe o ID da receita.',
+
+    /* ForgeWeave */
+    'nav.fw.section': 'ForgeWeave',
+    'nav.util.section': 'Utilitário',
+    'nav.fwMelting.label': 'Fusão', 'nav.fwMelting.hint': 'ForgeWeave',
+    'nav.fwCasting.label': 'Fundição', 'nav.fwCasting.hint': 'ForgeWeave',
+    'nav.fwAlloy.label': 'Ligas', 'nav.fwAlloy.hint': 'ForgeWeave',
+    'nav.fwFuel.label': 'Combustível', 'nav.fwFuel.hint': 'ForgeWeave',
+    'nav.fwEntityMelting.label': 'Entidades', 'nav.fwEntityMelting.hint': 'ForgeWeave',
+    'nav.fwCoreTransform.label': 'Núcleos', 'nav.fwCoreTransform.hint': 'ForgeWeave',
+    'nav.fwModifier.label': 'Modificadores', 'nav.fwModifier.hint': 'ForgeWeave',
+    'nav.fwEmbossing.label': 'Gravação', 'nav.fwEmbossing.hint': 'ForgeWeave',
+    'nav.fwWorktable.label': 'Bancada mod.', 'nav.fwWorktable.hint': 'ForgeWeave',
+    'common.forgeweave': 'ForgeWeave',
+    'validation.idList': 'IDs inválidos: use mod:item_id separados por vírgula.',
+    'validation.int': 'Informe um número inteiro válido.',
+    'fw.id': 'ID da receita',
+    'fw.idPlaceholder': 'mypack:minha_receita',
+    'fw.errFields': 'Preencha os campos obrigatórios.',
+    'fw.tagTitle': 'Marcar como tag (#)',
+    'fw.tagHint': 'Marque # para usar uma tag de item.',
+    'fw.fluid': 'Fluido',
+    'fw.mb': 'Quantidade (mB)',
+    'fw.optional': '(opcional)',
+    'fw.intOptional': 'Inteiro (opcional)',
+    'fw.item': 'Item',
+    'fw.ingredient': 'Ingrediente',
+    'fw.registerHint': 'Use <code>ServerEvents.registry</code> com <code>event.createFromJson</code> (registro ForgeWeave).',
+    'fw.melting.title': 'Receita de Fusão',
+    'fw.melting.accent': '(ForgeWeave)',
+    'fw.melting.desc': 'Gera <code>event.createFromJson</code> em <code>ServerEvents.registry(\'forgeweave:melting_recipe\')</code>.',
+    'fw.melting.generate': 'Gerar Fusão',
+    'fw.melting.in': 'Input (item de entrada)',
+    'fw.melting.temp': 'Temperatura (opcional)',
+    'fw.melting.yield': 'Bônus de minério (opcional)',
+    'fw.melting.yieldNone': 'Nenhum',
+    'fw.melting.yieldOre': 'Minério (ore)',
+    'fw.melting.yieldProcessed': 'Minério processado (processed_ore)',
+    'fw.melting.yieldHint': 'Escala o rendimento conforme o tier do núcleo (mutuamente exclusivos).',
+    'fw.melting.bpFluid': 'Subproduto: fluido (opcional)',
+    'fw.melting.bpAmount': 'Subproduto: quantidade mB (opcional)',
+    'fw.melting.errBp': 'Preencha fluido e quantidade do subproduto.',
+    'fw.casting.title': 'Receita de Fundição',
+    'fw.casting.accent': '(ForgeWeave)',
+    'fw.casting.desc': 'Gera <code>event.createFromJson</code> em <code>ServerEvents.registry(\'forgeweave:casting_recipe\')</code>.',
+    'fw.casting.generate': 'Gerar Fundição',
+    'fw.casting.station': 'Estação',
+    'fw.casting.table': 'Mesa de fundição (table)',
+    'fw.casting.basin': 'Bacia de fundição (basin)',
+    'fw.casting.cast': 'Molde / cast (opcional)',
+    'fw.casting.castHint': 'Vazio exige bloco vazio (fundição em bacia).',
+    'fw.casting.fluid': 'Fluido (opcional)',
+    'fw.casting.fluidHint': 'Vazio aceita qualquer fluido derramado (ex.: encher balde).',
+    'fw.casting.result': 'Resultado (item)',
+    'fw.casting.resultTags': 'Resultado por tag comum (opcional)',
+    'fw.casting.resultTagsHint': 'Tags separadas por vírgula (substitui o item acima).',
+    'fw.casting.prefer': 'Preferir mods (opcional)',
+    'fw.casting.preferHint': 'IDs de mods separados por vírgula.',
+    'fw.casting.time': 'Tempo de resfriamento em ticks (opcional)',
+    'fw.casting.consumes': 'Consumir molde (consumes_cast)',
+    'fw.casting.resultInInput': 'Resultado no slot de entrada (result_in_input)',
+    'fw.casting.priority': 'Prioridade (opcional)',
+    'fw.casting.errResult': 'Informe o resultado (item ou tag comum).',
+    'fw.alloy.title': 'Receita de Liga',
+    'fw.alloy.accent': '(ForgeWeave)',
+    'fw.alloy.desc': 'Gera <code>event.createFromJson</code> em <code>ServerEvents.registry(\'forgeweave:alloy_recipe\')</code>.',
+    'fw.alloy.generate': 'Gerar Liga',
+    'fw.alloy.inputs': 'Fluidos de entrada (mínimo 2)',
+    'fw.alloy.addInput': '+ Adicionar fluido',
+    'fw.alloy.resultFluid': 'Fluido resultante',
+    'fw.alloy.resultAmount': 'Quantidade resultante (mB)',
+    'fw.alloy.priority': 'Prioridade (opcional)',
+    'fw.alloy.errInputs': 'Adicione ao menos 2 fluidos de entrada.',
+    'fw.alloy.errSameFluid': 'O fluido resultante não pode ser um dos inputs.',
+    'fw.fuel.title': 'Combustível da Fornalha',
+    'fw.fuel.accent': '(ForgeWeave)',
+    'fw.fuel.desc': 'Gera <code>event.createFromJson</code> em <code>ServerEvents.registry(\'forgeweave:smeltery_fuel\')</code>.',
+    'fw.fuel.generate': 'Gerar Combustível',
+    'fw.fuel.duration': 'Duração (ticks de fusão)',
+    'fw.fuel.durationHint': 'Ciclos de heatItems, não ticks reais.',
+    'fw.fuel.temp': 'Temperatura (opcional)',
+    'fw.entity.title': 'Fusão de Entidades',
+    'fw.entity.accent': '(ForgeWeave)',
+    'fw.entity.desc': 'Gera <code>event.createFromJson</code> em <code>ServerEvents.registry(\'forgeweave:entity_melting_recipe\')</code>.',
+    'fw.entity.generate': 'Gerar Fusão de Entidades',
+    'fw.entity.entities': 'Entidades (separadas por vírgula)',
+    'fw.entity.entitiesHint': 'Ex.: minecraft:blaze, minecraft:magma_cube',
+    'fw.entity.errEntities': 'Informe ao menos uma entidade.',
+    'fw.core.title': 'Transformação de Núcleo',
+    'fw.core.accent': '(ForgeWeave)',
+    'fw.core.desc': 'Gera <code>event.createFromJson</code> em <code>ServerEvents.registry(\'forgeweave:core_transform_recipe\')</code>.',
+    'fw.core.generate': 'Gerar Transformação de Núcleo',
+    'fw.core.from': 'Bloco de origem',
+    'fw.core.to': 'Bloco de destino',
+    'fw.modifier.title': 'Receita de Modificador',
+    'fw.modifier.accent': '(ForgeWeave)',
+    'fw.modifier.desc': 'Gera <code>event.createFromJson</code> em <code>ServerEvents.registry(\'forgeweave:modifier_recipe\')</code>.',
+    'fw.modifier.generate': 'Gerar Modificador',
+    'fw.modifier.modifier': 'ID do modificador',
+    'fw.modifier.reagents': 'Reagentes',
+    'fw.modifier.addReagent': '+ Adicionar reagente',
+    'fw.modifier.units': 'Unidades',
+    'fw.modifier.cost': 'Custo por aplicação (opcional)',
+    'fw.modifier.maxLevel': 'Nível máximo',
+    'fw.modifier.costPerLevel': 'Custos por nível (opcional)',
+    'fw.modifier.costPerLevelHint': 'Inteiros separados por vírgula.',
+    'fw.modifier.requireAll': 'Exigir todos os reagentes (require_all_reagents)',
+    'fw.modifier.errReagents': 'Adicione ao menos um reagente.',
+    'fw.embossing.title': 'Receita de Gravação',
+    'fw.embossing.accent': '(ForgeWeave)',
+    'fw.embossing.desc': 'Gera <code>event.createFromJson</code> em <code>ServerEvents.registry(\'forgeweave:embossing_recipe\')</code>.',
+    'fw.embossing.generate': 'Gerar Gravação',
+    'fw.embossing.reagents': 'Reagentes',
+    'fw.embossing.addReagent': '+ Adicionar reagente',
+    'fw.embossing.errReagents': 'Adicione ao menos um reagente.',
+    'fw.worktable.title': 'Bancada de Modificadores',
+    'fw.worktable.accent': '(ForgeWeave)',
+    'fw.worktable.desc': 'Gera <code>event.createFromJson</code> em <code>ServerEvents.registry(\'forgeweave:worktable_recipe\')</code>.',
+    'fw.worktable.generate': 'Gerar Bancada',
+    'fw.worktable.kind': 'Ação (kind)',
+    'fw.worktable.kindRemove': 'Remover modificador (remove)',
+    'fw.worktable.kindSort': 'Reordenar modificadores (sort)',
+    'fw.worktable.kindHide': 'Ocultar overlay (hide_visuals)',
+    'fw.worktable.kindShow': 'Mostrar overlay (show_visuals)',
+    'fw.worktable.input': 'Item de entrada',
+    'fw.worktable.leftovers': 'Itens devolvidos (leftovers, opcional)',
+    'fw.worktable.addLeftover': '+ Adicionar item devolvido',
+
+    /* Mekanism */
+    'nav.mek.section': 'Mekanism',
+    'nav.mekEnriching.label': 'Enriching', 'nav.mekEnriching.hint': 'Mekanism',
+    'nav.mekCrushing.label': 'Crushing', 'nav.mekCrushing.hint': 'Mekanism',
+    'nav.mekSmelting.label': 'Smelting', 'nav.mekSmelting.hint': 'Mekanism',
+    'nav.mekCombining.label': 'Combining', 'nav.mekCombining.hint': 'Mekanism',
+    'nav.mekCompressing.label': 'Compressing', 'nav.mekCompressing.hint': 'Mekanism',
+    'nav.mekPurifying.label': 'Purifying', 'nav.mekPurifying.hint': 'Mekanism',
+    'nav.mekInjecting.label': 'Injecting', 'nav.mekInjecting.hint': 'Mekanism',
+    'nav.mekInfuser.label': 'Infuser', 'nav.mekInfuser.hint': 'Mekanism',
+    'nav.mekSawing.label': 'Sawmill', 'nav.mekSawing.hint': 'Mekanism',
+    'mekanism.accent': '(Mekanism)',
+    'mek.inputQty': 'Qtd. do input',
+    'mek.chemical': 'Químico',
+    'mek.chemicalAmount': 'Quantidade do químico (mB)',
+    'mek.perTick': 'Consumo por tick (per_tick_usage)',
+    'mek.mainInput': 'Input principal',
+    'mek.extraInput': 'Input extra',
+    'mek.mainOutput': 'Output principal',
+    'mek.secondaryOutput': 'Output secundário (opcional)',
+    'mek.secondaryChance': 'Chance do secundário (0–1)',
+    'mek.errChemical': 'Informe o químico e a quantidade.',
+    'mek.chemicalTagHint': 'Marque # para usar uma tag de químico.',
+    'mek.errOneOutput': 'Informe ao menos um output.',
+    'mek.errSecondaryChance': 'Sem output principal, a chance deve ser menor que 1.',
+    'mek.enriching.title': 'Enrichment Chamber',
+    'mek.enriching.desc': 'Gera <code>event.recipes.mekanism.enriching</code>. Requer KubeJS Mekanism.',
+    'mek.enriching.generate': 'Gerar Enriching',
+    'mek.crushing.title': 'Crusher',
+    'mek.crushing.desc': 'Gera <code>event.recipes.mekanism.crushing</code>. Requer KubeJS Mekanism.',
+    'mek.crushing.generate': 'Gerar Crushing',
+    'mek.smelting.title': 'Energized Smelter',
+    'mek.smelting.desc': 'Gera <code>event.recipes.mekanism.smelting</code>. Requer KubeJS Mekanism.',
+    'mek.smelting.generate': 'Gerar Smelting',
+    'mek.combining.title': 'Combiner',
+    'mek.combining.desc': 'Gera <code>event.recipes.mekanism.combining</code>. Requer KubeJS Mekanism.',
+    'mek.combining.generate': 'Gerar Combining',
+    'mek.compressing.title': 'Osmium Compressor',
+    'mek.compressing.desc': 'Gera <code>event.recipes.mekanism.compressing</code> com item e químico. Requer KubeJS Mekanism.',
+    'mek.compressing.generate': 'Gerar Compressing',
+    'mek.purifying.title': 'Purification Chamber',
+    'mek.purifying.desc': 'Gera <code>event.recipes.mekanism.purifying</code> com item e químico. Requer KubeJS Mekanism.',
+    'mek.purifying.generate': 'Gerar Purifying',
+    'mek.injecting.title': 'Chemical Injection Chamber',
+    'mek.injecting.desc': 'Gera <code>event.recipes.mekanism.injecting</code> com item e químico. Requer KubeJS Mekanism.',
+    'mek.injecting.generate': 'Gerar Injecting',
+    'mek.infuser.title': 'Metallurgic Infuser',
+    'mek.infuser.desc': 'Gera <code>event.recipes.mekanism.metallurgic_infusing</code>. Requer KubeJS Mekanism.',
+    'mek.infuser.generate': 'Gerar Metallurgic Infusing',
+    'mek.sawing.title': 'Precision Sawmill',
+    'mek.sawing.desc': 'Gera <code>event.recipes.mekanism.sawing</code> com output principal e secundário opcional. Requer KubeJS Mekanism.',
+    'mek.sawing.generate': 'Gerar Sawing',
+
+    /* Applied Energistics 2 */
+    'nav.ae2.section': 'Applied Energistics 2',
+    'nav.aeCharger.label': 'Charger', 'nav.aeCharger.hint': 'AE2',
+    'nav.aeInscriber.label': 'Inscriber', 'nav.aeInscriber.hint': 'AE2',
+    'nav.aeTransform.label': 'Transform', 'nav.aeTransform.hint': 'AE2',
+    'nav.aeEntropy.label': 'Entropy', 'nav.aeEntropy.hint': 'AE2',
+    'nav.aeMatterCannon.label': 'Matter Cannon', 'nav.aeMatterCannon.hint': 'AE2',
+    'ae2.accent': '(AE2)',
+    'ae2.mode': 'Modo',
+    'ae2.modePress': 'Pressionar (press)',
+    'ae2.modeInscribe': 'Inscrever (inscribe)',
+    'ae2.middle': 'Input central (middle)',
+    'ae2.top': 'Input superior (top, opcional)',
+    'ae2.bottom': 'Input inferior (bottom, opcional)',
+    'ae2.circumstance': 'Condição (circumstance)',
+    'ae2.fluid': 'Fluido',
+    'ae2.explosion': 'Explosão',
+    'ae2.fluidTag': 'Tag de fluido',
+    'ae2.fluidTagHint': 'O JSON nativo do AE2 usa uma tag de fluido, ex.: minecraft:water.',
+    'ae2.inputType': 'Tipo do input',
+    'ae2.outputType': 'Tipo do output',
+    'ae2.block': 'Bloco',
+    'ae2.drops': 'Drops de itens',
+    'ae2.inputId': 'Bloco ou fluido de entrada',
+    'ae2.outputId': 'Bloco ou fluido de saída',
+    'ae2.dropItem': 'Item dropado',
+    'ae2.ammo': 'Munição (item ou tag)',
+    'ae2.weight': 'Peso da munição',
+    'ae2.errFields': 'Preencha os campos obrigatórios.',
+    'ae2.charger.title': 'Charger',
+    'ae2.charger.desc': 'Gera o JSON nativo <code>ae2:charger</code> com <code>event.custom</code>, sem addon extra.',
+    'ae2.charger.generate': 'Gerar Charger',
+    'ae2.inscriber.title': 'Inscriber',
+    'ae2.inscriber.desc': 'Gera o JSON nativo <code>ae2:inscriber</code> com <code>event.custom</code>, sem addon extra.',
+    'ae2.inscriber.generate': 'Gerar Inscriber',
+    'ae2.transform.title': 'In-world Transformation',
+    'ae2.transform.desc': 'Gera o JSON nativo <code>ae2:transform</code> com <code>event.custom</code>, sem addon extra.',
+    'ae2.transform.generate': 'Gerar Transform',
+    'ae2.entropy.title': 'Entropy Manipulator',
+    'ae2.entropy.desc': 'Gera o JSON nativo <code>ae2:entropy</code> para blocos, fluidos ou drops, sem addon extra.',
+    'ae2.entropy.generate': 'Gerar Entropy',
+    'ae2.matterCannon.title': 'Matter Cannon Ammo',
+    'ae2.matterCannon.desc': 'Gera o JSON nativo <code>ae2:matter_cannon</code> com <code>event.custom</code>, sem addon extra.',
+    'ae2.matterCannon.generate': 'Gerar Matter Cannon'
   },
   en: {
     'brand.sub': 'Recipe generator',
     'nav.aria': 'Recipe types',
-    'nav.shaped.label': 'Shaped', 'nav.shaped.hint': 'Crafting',
+    'nav.shaped.label': 'Crafting Table', 'nav.shaped.hint': 'Vanilla',
     'nav.furnace.label': 'Furnace', 'nav.furnace.hint': 'Smelting',
     'nav.mixer.label': 'Mixer', 'nav.mixer.hint': 'Create',
     'nav.crusher.label': 'Crusher', 'nav.crusher.hint': 'Create',
@@ -388,7 +619,10 @@ const I18N = {
     'common.item': 'Item',
     'common.vanilla': 'Vanilla',
     'common.create': 'Create',
+    'common.mekanism': 'Mekanism',
+    'common.ae2': 'AE2',
     'common.inout': 'Fill in input and output.',
+    'common.errFields': 'Fill in the required fields.',
     'common.ingredients': 'Ingredients',
     'common.addIngredient': '+ Add ingredient',
     'common.heat': 'Heat requirement',
@@ -491,15 +725,18 @@ const I18N = {
     'itemApplication.err': 'Fill in base, applied item, and result.',
 
     'shaped.label': 'Shaped',
-    'shaped.title': 'Shaped Recipe',
-    'shaped.accent': '(Crafting)',
-    'shaped.desc': 'Fill the 3x3 grid and generate <code>event.shaped</code> code.',
+    'shaped.title': 'Crafting Table Recipe',
+    'shaped.accent': '(Vanilla)',
+    'shaped.desc': 'Generate <code>event.shaped</code> or <code>event.shapeless</code> recipes on the same screen.',
+    'shaped.type': 'Recipe type',
+    'shaped.shaped': 'Shaped',
+    'shaped.shapeless': 'Shapeless',
     'shaped.out': 'Output (item)',
     'shaped.grid': 'Crafting grid',
     'shaped.keys': 'Keys (items)',
     'shaped.moreTitle': 'Expand to A-H',
     'shaped.more': 'More options (A-H)',
-    'shaped.generate': 'Generate Shaped',
+    'shaped.generate': 'Generate Recipe',
     'shaped.clear': 'Clear grid',
     'shaped.slot': 'Slot {r},{c}',
     'shaped.errOut': 'Enter the output item.',
@@ -600,7 +837,232 @@ const I18N = {
     'remove.example': 'Example: <code style="font-family:var(--mono);font-size:11px;">minecraft:iron_ingot_from_blasting</code>',
     'remove.note': 'This generates <code>event.remove({ id: \'...\' })</code>. You can paste it inside the <code>ServerEvents.recipes</code> block.',
     'remove.generate': 'Generate Removal',
-    'remove.err': 'Enter the recipe ID.'
+    'remove.err': 'Enter the recipe ID.',
+
+    /* ForgeWeave */
+    'nav.fw.section': 'ForgeWeave',
+    'nav.util.section': 'Utility',
+    'nav.fwMelting.label': 'Melting', 'nav.fwMelting.hint': 'ForgeWeave',
+    'nav.fwCasting.label': 'Casting', 'nav.fwCasting.hint': 'ForgeWeave',
+    'nav.fwAlloy.label': 'Alloying', 'nav.fwAlloy.hint': 'ForgeWeave',
+    'nav.fwFuel.label': 'Fuel', 'nav.fwFuel.hint': 'ForgeWeave',
+    'nav.fwEntityMelting.label': 'Entities', 'nav.fwEntityMelting.hint': 'ForgeWeave',
+    'nav.fwCoreTransform.label': 'Core', 'nav.fwCoreTransform.hint': 'ForgeWeave',
+    'nav.fwModifier.label': 'Modifiers', 'nav.fwModifier.hint': 'ForgeWeave',
+    'nav.fwEmbossing.label': 'Embossing', 'nav.fwEmbossing.hint': 'ForgeWeave',
+    'nav.fwWorktable.label': 'Worktable', 'nav.fwWorktable.hint': 'ForgeWeave',
+    'common.forgeweave': 'ForgeWeave',
+    'validation.idList': 'Invalid IDs: use mod:item_id separated by commas.',
+    'validation.int': 'Enter a valid integer.',
+    'fw.id': 'Recipe ID',
+    'fw.idPlaceholder': 'mypack:my_recipe',
+    'fw.errFields': 'Fill in the required fields.',
+    'fw.tagTitle': 'Mark as tag (#)',
+    'fw.tagHint': 'Check # to use an item tag.',
+    'fw.fluid': 'Fluid',
+    'fw.mb': 'Amount (mB)',
+    'fw.optional': '(optional)',
+    'fw.intOptional': 'Integer (optional)',
+    'fw.item': 'Item',
+    'fw.ingredient': 'Ingredient',
+    'fw.registerHint': 'Uses <code>ServerEvents.registry</code> with <code>event.createFromJson</code> (ForgeWeave registry).',
+    'fw.melting.title': 'Melting Recipe',
+    'fw.melting.accent': '(ForgeWeave)',
+    'fw.melting.desc': 'Generates <code>event.createFromJson</code> in <code>ServerEvents.registry(\'forgeweave:melting_recipe\')</code>.',
+    'fw.melting.generate': 'Generate Melting',
+    'fw.melting.in': 'Input item',
+    'fw.melting.temp': 'Temperature (optional)',
+    'fw.melting.yield': 'Ore yield bonus (optional)',
+    'fw.melting.yieldNone': 'None',
+    'fw.melting.yieldOre': 'Ore (ore)',
+    'fw.melting.yieldProcessed': 'Processed ore (processed_ore)',
+    'fw.melting.yieldHint': 'Scales the yield by core tier (mutually exclusive).',
+    'fw.melting.bpFluid': 'Byproduct: fluid (optional)',
+    'fw.melting.bpAmount': 'Byproduct: amount mB (optional)',
+    'fw.melting.errBp': 'Fill in both the byproduct fluid and amount.',
+    'fw.casting.title': 'Casting Recipe',
+    'fw.casting.accent': '(ForgeWeave)',
+    'fw.casting.desc': 'Generates <code>event.createFromJson</code> in <code>ServerEvents.registry(\'forgeweave:casting_recipe\')</code>.',
+    'fw.casting.generate': 'Generate Casting',
+    'fw.casting.station': 'Station',
+    'fw.casting.table': 'Casting table (table)',
+    'fw.casting.basin': 'Casting basin (basin)',
+    'fw.casting.cast': 'Cast (optional)',
+    'fw.casting.castHint': 'Leave empty to require an empty block (basin casting).',
+    'fw.casting.fluid': 'Fluid (optional)',
+    'fw.casting.fluidHint': 'Leave empty to match any poured fluid (e.g. filling a bucket).',
+    'fw.casting.result': 'Result item',
+    'fw.casting.resultTags': 'Common-tag result (optional)',
+    'fw.casting.resultTagsHint': 'Comma-separated tags (replaces the item above).',
+    'fw.casting.prefer': 'Prefer mods (optional)',
+    'fw.casting.preferHint': 'Comma-separated mod ids.',
+    'fw.casting.time': 'Cooling time in ticks (optional)',
+    'fw.casting.consumes': 'Consume cast (consumes_cast)',
+    'fw.casting.resultInInput': 'Result in input slot (result_in_input)',
+    'fw.casting.priority': 'Priority (optional)',
+    'fw.casting.errResult': 'Enter a result (item or common tag).',
+    'fw.alloy.title': 'Alloying Recipe',
+    'fw.alloy.accent': '(ForgeWeave)',
+    'fw.alloy.desc': 'Generates <code>event.createFromJson</code> in <code>ServerEvents.registry(\'forgeweave:alloy_recipe\')</code>.',
+    'fw.alloy.generate': 'Generate Alloying',
+    'fw.alloy.inputs': 'Input fluids (at least 2)',
+    'fw.alloy.addInput': '+ Add fluid',
+    'fw.alloy.resultFluid': 'Result fluid',
+    'fw.alloy.resultAmount': 'Result amount (mB)',
+    'fw.alloy.priority': 'Priority (optional)',
+    'fw.alloy.errInputs': 'Add at least 2 input fluids.',
+    'fw.alloy.errSameFluid': 'The result fluid cannot also be an input.',
+    'fw.fuel.title': 'Smeltery Fuel',
+    'fw.fuel.accent': '(ForgeWeave)',
+    'fw.fuel.desc': 'Generates <code>event.createFromJson</code> in <code>ServerEvents.registry(\'forgeweave:smeltery_fuel\')</code>.',
+    'fw.fuel.generate': 'Generate Fuel',
+    'fw.fuel.duration': 'Duration (melt ticks)',
+    'fw.fuel.durationHint': 'heatItems cycles, not real ticks.',
+    'fw.fuel.temp': 'Temperature (optional)',
+    'fw.entity.title': 'Entity Melting Recipe',
+    'fw.entity.accent': '(ForgeWeave)',
+    'fw.entity.desc': 'Generates <code>event.createFromJson</code> in <code>ServerEvents.registry(\'forgeweave:entity_melting_recipe\')</code>.',
+    'fw.entity.generate': 'Generate Entity Melting',
+    'fw.entity.entities': 'Entities (comma-separated)',
+    'fw.entity.entitiesHint': 'E.g. minecraft:blaze, minecraft:magma_cube',
+    'fw.entity.errEntities': 'Enter at least one entity.',
+    'fw.core.title': 'Core Transform Recipe',
+    'fw.core.accent': '(ForgeWeave)',
+    'fw.core.desc': 'Generates <code>event.createFromJson</code> in <code>ServerEvents.registry(\'forgeweave:core_transform_recipe\')</code>.',
+    'fw.core.generate': 'Generate Core Transform',
+    'fw.core.from': 'Source block',
+    'fw.core.to': 'Target block',
+    'fw.modifier.title': 'Modifier Recipe',
+    'fw.modifier.accent': '(ForgeWeave)',
+    'fw.modifier.desc': 'Generates <code>event.createFromJson</code> in <code>ServerEvents.registry(\'forgeweave:modifier_recipe\')</code>.',
+    'fw.modifier.generate': 'Generate Modifier',
+    'fw.modifier.modifier': 'Modifier ID',
+    'fw.modifier.reagents': 'Reagents',
+    'fw.modifier.addReagent': '+ Add reagent',
+    'fw.modifier.units': 'Units',
+    'fw.modifier.cost': 'Cost per application (optional)',
+    'fw.modifier.maxLevel': 'Max level',
+    'fw.modifier.costPerLevel': 'Costs per level (optional)',
+    'fw.modifier.costPerLevelHint': 'Comma-separated integers.',
+    'fw.modifier.requireAll': 'Require all reagents (require_all_reagents)',
+    'fw.modifier.errReagents': 'Add at least one reagent.',
+    'fw.embossing.title': 'Embossing Recipe',
+    'fw.embossing.accent': '(ForgeWeave)',
+    'fw.embossing.desc': 'Generates <code>event.createFromJson</code> in <code>ServerEvents.registry(\'forgeweave:embossing_recipe\')</code>.',
+    'fw.embossing.generate': 'Generate Embossing',
+    'fw.embossing.reagents': 'Reagents',
+    'fw.embossing.addReagent': '+ Add reagent',
+    'fw.embossing.errReagents': 'Add at least one reagent.',
+    'fw.worktable.title': 'Modifier Worktable Recipe',
+    'fw.worktable.accent': '(ForgeWeave)',
+    'fw.worktable.desc': 'Generates <code>event.createFromJson</code> in <code>ServerEvents.registry(\'forgeweave:worktable_recipe\')</code>.',
+    'fw.worktable.generate': 'Generate Worktable',
+    'fw.worktable.kind': 'Action (kind)',
+    'fw.worktable.kindRemove': 'Remove a modifier (remove)',
+    'fw.worktable.kindSort': 'Reorder modifiers (sort)',
+    'fw.worktable.kindHide': 'Hide overlays (hide_visuals)',
+    'fw.worktable.kindShow': 'Show overlays (show_visuals)',
+    'fw.worktable.input': 'Input item',
+    'fw.worktable.leftovers': 'Leftover items (leftovers, optional)',
+    'fw.worktable.addLeftover': '+ Add leftover item',
+
+    /* Mekanism */
+    'nav.mek.section': 'Mekanism',
+    'nav.mekEnriching.label': 'Enriching', 'nav.mekEnriching.hint': 'Mekanism',
+    'nav.mekCrushing.label': 'Crushing', 'nav.mekCrushing.hint': 'Mekanism',
+    'nav.mekSmelting.label': 'Smelting', 'nav.mekSmelting.hint': 'Mekanism',
+    'nav.mekCombining.label': 'Combining', 'nav.mekCombining.hint': 'Mekanism',
+    'nav.mekCompressing.label': 'Compressing', 'nav.mekCompressing.hint': 'Mekanism',
+    'nav.mekPurifying.label': 'Purifying', 'nav.mekPurifying.hint': 'Mekanism',
+    'nav.mekInjecting.label': 'Injecting', 'nav.mekInjecting.hint': 'Mekanism',
+    'nav.mekInfuser.label': 'Infuser', 'nav.mekInfuser.hint': 'Mekanism',
+    'nav.mekSawing.label': 'Sawmill', 'nav.mekSawing.hint': 'Mekanism',
+    'mekanism.accent': '(Mekanism)',
+    'mek.inputQty': 'Input amount',
+    'mek.chemical': 'Chemical',
+    'mek.chemicalAmount': 'Chemical amount (mB)',
+    'mek.perTick': 'Per-tick usage (per_tick_usage)',
+    'mek.mainInput': 'Main input',
+    'mek.extraInput': 'Extra input',
+    'mek.mainOutput': 'Main output',
+    'mek.secondaryOutput': 'Secondary output (optional)',
+    'mek.secondaryChance': 'Secondary chance (0–1)',
+    'mek.errChemical': 'Enter the chemical and its amount.',
+    'mek.chemicalTagHint': 'Check # to use a chemical tag.',
+    'mek.errOneOutput': 'Enter at least one output.',
+    'mek.errSecondaryChance': 'Without a main output, the chance must be below 1.',
+    'mek.enriching.title': 'Enrichment Chamber',
+    'mek.enriching.desc': 'Generates <code>event.recipes.mekanism.enriching</code>. Requires KubeJS Mekanism.',
+    'mek.enriching.generate': 'Generate Enriching',
+    'mek.crushing.title': 'Crusher',
+    'mek.crushing.desc': 'Generates <code>event.recipes.mekanism.crushing</code>. Requires KubeJS Mekanism.',
+    'mek.crushing.generate': 'Generate Crushing',
+    'mek.smelting.title': 'Energized Smelter',
+    'mek.smelting.desc': 'Generates <code>event.recipes.mekanism.smelting</code>. Requires KubeJS Mekanism.',
+    'mek.smelting.generate': 'Generate Smelting',
+    'mek.combining.title': 'Combiner',
+    'mek.combining.desc': 'Generates <code>event.recipes.mekanism.combining</code>. Requires KubeJS Mekanism.',
+    'mek.combining.generate': 'Generate Combining',
+    'mek.compressing.title': 'Osmium Compressor',
+    'mek.compressing.desc': 'Generates <code>event.recipes.mekanism.compressing</code> with an item and a chemical. Requires KubeJS Mekanism.',
+    'mek.compressing.generate': 'Generate Compressing',
+    'mek.purifying.title': 'Purification Chamber',
+    'mek.purifying.desc': 'Generates <code>event.recipes.mekanism.purifying</code> with an item and a chemical. Requires KubeJS Mekanism.',
+    'mek.purifying.generate': 'Generate Purifying',
+    'mek.injecting.title': 'Chemical Injection Chamber',
+    'mek.injecting.desc': 'Generates <code>event.recipes.mekanism.injecting</code> with an item and a chemical. Requires KubeJS Mekanism.',
+    'mek.injecting.generate': 'Generate Injecting',
+    'mek.infuser.title': 'Metallurgic Infuser',
+    'mek.infuser.desc': 'Generates <code>event.recipes.mekanism.metallurgic_infusing</code>. Requires KubeJS Mekanism.',
+    'mek.infuser.generate': 'Generate Metallurgic Infusing',
+    'mek.sawing.title': 'Precision Sawmill',
+    'mek.sawing.desc': 'Generates <code>event.recipes.mekanism.sawing</code> with main and optional secondary outputs. Requires KubeJS Mekanism.',
+    'mek.sawing.generate': 'Generate Sawing',
+
+    /* Applied Energistics 2 */
+    'nav.ae2.section': 'Applied Energistics 2',
+    'nav.aeCharger.label': 'Charger', 'nav.aeCharger.hint': 'AE2',
+    'nav.aeInscriber.label': 'Inscriber', 'nav.aeInscriber.hint': 'AE2',
+    'nav.aeTransform.label': 'Transform', 'nav.aeTransform.hint': 'AE2',
+    'nav.aeEntropy.label': 'Entropy', 'nav.aeEntropy.hint': 'AE2',
+    'nav.aeMatterCannon.label': 'Matter Cannon', 'nav.aeMatterCannon.hint': 'AE2',
+    'ae2.accent': '(AE2)',
+    'ae2.mode': 'Mode',
+    'ae2.modePress': 'Press',
+    'ae2.modeInscribe': 'Inscribe',
+    'ae2.middle': 'Middle input',
+    'ae2.top': 'Top input (optional)',
+    'ae2.bottom': 'Bottom input (optional)',
+    'ae2.circumstance': 'Circumstance',
+    'ae2.fluid': 'Fluid',
+    'ae2.explosion': 'Explosion',
+    'ae2.fluidTag': 'Fluid tag',
+    'ae2.fluidTagHint': 'Native AE2 JSON uses a fluid tag, e.g. minecraft:water.',
+    'ae2.inputType': 'Input type',
+    'ae2.outputType': 'Output type',
+    'ae2.block': 'Block',
+    'ae2.drops': 'Item drops',
+    'ae2.inputId': 'Input block or fluid',
+    'ae2.outputId': 'Output block or fluid',
+    'ae2.dropItem': 'Dropped item',
+    'ae2.ammo': 'Ammo (item or tag)',
+    'ae2.weight': 'Ammo weight',
+    'ae2.errFields': 'Fill in the required fields.',
+    'ae2.charger.title': 'Charger',
+    'ae2.charger.desc': 'Generates native <code>ae2:charger</code> JSON with <code>event.custom</code>, with no extra addon.',
+    'ae2.charger.generate': 'Generate Charger',
+    'ae2.inscriber.title': 'Inscriber',
+    'ae2.inscriber.desc': 'Generates native <code>ae2:inscriber</code> JSON with <code>event.custom</code>, with no extra addon.',
+    'ae2.inscriber.generate': 'Generate Inscriber',
+    'ae2.transform.title': 'In-world Transformation',
+    'ae2.transform.desc': 'Generates native <code>ae2:transform</code> JSON with <code>event.custom</code>, with no extra addon.',
+    'ae2.transform.generate': 'Generate Transform',
+    'ae2.entropy.title': 'Entropy Manipulator',
+    'ae2.entropy.desc': 'Generates native <code>ae2:entropy</code> JSON for blocks, fluids or drops, with no extra addon.',
+    'ae2.entropy.generate': 'Generate Entropy',
+    'ae2.matterCannon.title': 'Matter Cannon Ammo',
+    'ae2.matterCannon.desc': 'Generates native <code>ae2:matter_cannon</code> JSON with <code>event.custom</code>, with no extra addon.',
+    'ae2.matterCannon.generate': 'Generate Matter Cannon'
   }
 };
 
@@ -627,6 +1089,54 @@ const uid = () => Math.random().toString(36).slice(2, 9);
 
 function esc(value) {
   return String(value ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+/* ForgeWeave datapack registries use ServerEvents.registry + createFromJson. */
+function jsKey(key) {
+  return /^[A-Za-z_$][\w$]*$/.test(key) ? key : `'${esc(key)}'`;
+}
+
+function jsLiteral(value, level = 0) {
+  const pad = '  '.repeat(level);
+  const inner = '  '.repeat(level + 1);
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+  if (typeof value === 'string') return `'${esc(value)}'`;
+  if (Array.isArray(value)) {
+    if (!value.length) return '[]';
+    const simple = value.every(v => typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean');
+    if (simple && value.length <= 3) return `[${value.map(v => jsLiteral(v, level + 1)).join(', ')}]`;
+    return `[\n${value.map(v => `${inner}${jsLiteral(v, level + 1)}`).join(',\n')}\n${pad}]`;
+  }
+  const entries = Object.entries(value);
+  if (!entries.length) return '{}';
+  const simple = entries.every(([, v]) => typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean');
+  if (simple && entries.length <= 2) {
+    return `{ ${entries.map(([k, v]) => `${jsKey(k)}: ${jsLiteral(v, level + 1)}`).join(', ')} }`;
+  }
+  return `{\n${entries.map(([k, v]) => `${inner}${jsKey(k)}: ${jsLiteral(v, level + 1)}`).join(',\n')}\n${pad}}`;
+}
+
+function registryBlock(registry, body) {
+  return `ServerEvents.registry('${esc(registry)}', event => {\n${body.trimEnd()}\n})\n`;
+}
+
+function splitRegistryCode(code) {
+  const m = String(code || '').trimEnd().match(/^ServerEvents\.registry\('([^']+)', event => \{\n([\s\S]*?)\n\}\)$/);
+  return m ? { registry: m[1], code: m[2] } : { registry: '', code: String(code || '').trimEnd() };
+}
+
+function jsonIngredient(value, tag) {
+  const id = String(value || '').trim().replace(/^#/, '');
+  return tag ? { tag: id } : { item: id };
+}
+
+function fwGenerate(registry, id, data) {
+  const body = `  event.createFromJson('${esc(id)}', ${jsLiteral(data, 1)})`;
+  generateAndCopy(registryBlock(registry, body));
+}
+
+function splitCsv(value) {
+  return String(value || '').split(',').map(s => s.trim()).filter(Boolean);
 }
 
 function showToast(message, type = 'ok') {
@@ -807,8 +1317,25 @@ function saveScript(list) {
 function buildScript() {
   const items = loadScript();
   if (!items.length) return '';
-  const body = items.map(entry => entry.code.trimEnd()).join('\n\n');
-  return `ServerEvents.recipes(event => {\n${body}\n})\n`;
+  const groups = [];
+  items.forEach(entry => {
+    const registry = entry.registry || '';
+    const code = entry.code.trimEnd();
+    const last = groups[groups.length - 1];
+    if (last && last.registry === registry) last.codes.push(code);
+    else groups.push({ registry, codes: [code] });
+  });
+  const blocks = groups.map(group => {
+    const body = group.codes.join('\n\n');
+    return group.registry
+      ? registryBlock(group.registry, body).trimEnd()
+      : `ServerEvents.recipes(event => {\n${body}\n})`;
+  });
+  return blocks.join('\n\n') + '\n';
+}
+
+function scriptEntryKey(entry) {
+  return `${entry.registry || ''}\n${String(entry.code || '').trimEnd()}`;
 }
 
 let editingScriptId = null;
@@ -843,18 +1370,20 @@ function cancelScriptEdit() {
 }
 
 function addToScript() {
-  const code = window.__lastCode || '';
+  const { registry, code } = splitRegistryCode(window.__lastCode || '');
   if (!code || code.startsWith('//')) { showToast(t('toast.generateFirst'), 'error'); return; }
+  const key = `${registry}\n${code}`;
   const snapshot = captureFormState();
   if (editingScriptId) {
     const list = loadScript();
     const entry = list.find(item => item.id === editingScriptId);
     if (!entry) { cancelScriptEdit(); showToast(t('script.editUnavailable'), 'error'); return; }
-    if (list.some(item => item.id !== editingScriptId && item.code === code)) {
+    if (list.some(item => item.id !== editingScriptId && scriptEntryKey(item) === key)) {
       showToast(t('script.duplicate'), 'error');
       return;
     }
     entry.code = code;
+    entry.registry = registry;
     entry.snapshot = snapshot;
     saveScript(list);
     editingScriptId = null;
@@ -865,8 +1394,8 @@ function addToScript() {
     return;
   }
   const list = loadScript();
-  if (list.some(entry => entry.code === code)) { showToast(t('script.duplicate'), 'error'); return; }
-  list.push({ id: uid(), screen: currentScreen, code, snapshot });
+  if (list.some(entry => scriptEntryKey(entry) === key)) { showToast(t('script.duplicate'), 'error'); return; }
+  list.push({ id: uid(), screen: currentScreen, registry, code, snapshot });
   saveScript(list);
   renderScript();
   showToast(t('script.added'));
@@ -875,7 +1404,8 @@ function addToScript() {
 function startEditScriptItem(id) {
   const entry = loadScript().find(item => item.id === id);
   if (!entry) return;
-  const snapshot = entry.snapshot || loadHistory().find(item => item.code === entry.code)?.snapshot;
+  const fullCode = entry.registry ? registryBlock(entry.registry, entry.code) : entry.code;
+  const snapshot = entry.snapshot || loadHistory().find(item => item.code === fullCode.trimEnd())?.snapshot;
   if (!snapshot || !SCREENS[entry.screen]) {
     showToast(t('script.editUnavailable'), 'error');
     return;
@@ -887,7 +1417,7 @@ function startEditScriptItem(id) {
   };
   editingScriptId = id;
   renderScreen(entry.screen, snapshot);
-  setOutput(entry.code);
+  setOutput(fullCode);
   saveDraft(entry.screen);
   syncScriptEditUI();
 }
@@ -931,7 +1461,8 @@ function renderScript() {
   }
   list.innerHTML = items.map((entry, idx) => {
     const label = SCREENS[entry.screen] ? t(SCREENS[entry.screen].label) : entry.screen;
-    const preview = escAttr(entry.code.replace(/\s+/g, ' ').trim().slice(0, 140));
+    const fullCode = entry.registry ? registryBlock(entry.registry, entry.code) : entry.code;
+    const preview = escAttr(fullCode.replace(/\s+/g, ' ').trim().slice(0, 140));
     const editTitle = escAttr(t('script.edit'));
     return `
       <div class="history-item${editingScriptId === entry.id ? ' editing' : ''}" data-id="${escAttr(entry.id)}">
@@ -1047,14 +1578,20 @@ const VALIDATORS = {
   amount: el => {
     const n = Number(el.value.trim());
     return Number.isFinite(n) && n > 0;
-  }
+  },
+  idList: el => splitCsv(el.value).every(id => ID_RE.test(id)),
+  int: el => /^-?\d+$/.test(el.value.trim()),
+  posIntList: el => splitCsv(el.value).every(v => /^\d+$/.test(v) && Number(v) >= 1)
 };
 
 const VALIDATION_MSG = {
   id: 'validation.id',
   qty: 'validation.qty',
   chance: 'validation.chance',
-  amount: 'validation.amount'
+  amount: 'validation.amount',
+  idList: 'validation.idList',
+  int: 'validation.int',
+  posIntList: 'validation.amount'
 };
 
 function validateForm(root) {
@@ -1062,7 +1599,7 @@ function validateForm(root) {
   let msgKey = null;
   $$('[data-v]', root).forEach(el => {
     el.classList.remove('input-error');
-    if (!el.value.trim() || first) return;
+    if (el.closest('[hidden]') || !el.value.trim() || first) return;
     const kind = el.dataset.v;
     if (VALIDATORS[kind] && !VALIDATORS[kind](el)) {
       first = el;
@@ -1225,7 +1762,1045 @@ function createFanScreen(kind) {
 /* ------------------------------------------------------------------ */
 /* Screen definitions                                                 */
 /* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
+/* ForgeWeave datapack registry screens                                */
+/* ------------------------------------------------------------------ */
+const FW_REG = {
+  fwMelting: 'forgeweave:melting_recipe',
+  fwCasting: 'forgeweave:casting_recipe',
+  fwAlloy: 'forgeweave:alloy_recipe',
+  fwFuel: 'forgeweave:smeltery_fuel',
+  fwEntityMelting: 'forgeweave:entity_melting_recipe',
+  fwCoreTransform: 'forgeweave:core_transform_recipe',
+  fwModifier: 'forgeweave:modifier_recipe',
+  fwEmbossing: 'forgeweave:embossing_recipe',
+  fwWorktable: 'forgeweave:worktable_recipe'
+};
+
+function numInput(id, placeholder, v = 'qty') {
+  return `<input type="text" inputmode="numeric" id="${id}" class="input mono" placeholder="${escAttr(placeholder)}" data-v="${v}" spellcheck="false" autocomplete="off">`;
+}
+
+function tagInputField(tagId, inputId, label, placeholder, hint = t('common.inputTagHint')) {
+  return `
+    <div class="field">
+      <span class="field-label">${label}</span>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <label class="check" title="${escAttr(t('common.tagTitle'))}">
+          <input type="checkbox" id="${tagId}">
+          <span class="tag-pill">#</span>
+        </label>
+        <input type="text" id="${inputId}" class="input mono" placeholder="${escAttr(placeholder)}" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+      </div>
+      <span class="field-hint">${hint}</span>
+    </div>`;
+}
+
+function addonSelect(id, options) {
+  return `<select id="${id}" class="select">${options.map(([value, label]) => `<option value="${escAttr(value)}">${t(label)}</option>`).join('')}</select>`;
+}
+
+function addonActions(prefix, generateKey, btnClass = 'btn-orange') {
+  return `
+    <div class="actions">
+      <button type="button" class="btn btn-primary ${btnClass}" id="${prefix}-generate">${t(generateKey)}</button>
+      ${exampleButton(`${prefix}-example`)}
+      ${clearButton()}
+    </div>`;
+}
+
+function fwScreen(key, short, accentKey, accentColor, render) {
+  return {
+    label: `nav.${key}.label`,
+    title: `fw.${short}.title`,
+    accentWord: accentKey,
+    desc: `fw.${short}.desc`,
+    badge: 'common.forgeweave',
+    accent: accentColor,
+    render
+  };
+}
+
+function fwRowDel() {
+  return `<button type="button" class="btn-icon fw-row-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.remove'))}">&times;</button>`;
+}
+
+const FORGEWEAVE_SCREENS = {
+  fwMelting: fwScreen('fwMelting', 'melting', 'fw.melting.accent', 'orange', (root) => {
+    root.innerHTML = `
+      ${field(t('fw.id'), textInput('fwm-id', t('fw.idPlaceholder')))}
+      ${tagInputField('fwm-tag', 'fwm-in', t('fw.melting.in'), 'c:ingots/iron')}
+      <div class="field-row">
+        ${field(t('fw.fluid'), textInput('fwm-fluid', 'forgeweave:molten_iron', { v: 'id' }))}
+        ${field(t('fw.mb'), numInput('fwm-amount', '144'))}
+      </div>
+      <div class="field-row">
+        ${field(t('fw.melting.temp'), numInput('fwm-temp', '1200'))}
+        ${field(t('fw.melting.yield'), addonSelect('fwm-yield', [
+          ['', 'fw.melting.yieldNone'],
+          ['ore', 'fw.melting.yieldOre'],
+          ['processed_ore', 'fw.melting.yieldProcessed']
+        ]))}
+      </div>
+      <div class="field-hint" style="margin-top:-8px;">${t('fw.melting.yieldHint')}</div>
+      <div class="section-divider"></div>
+      <div class="subsection-title">${t('fw.melting.bpFluid')} ${t('fw.optional')}</div>
+      <div class="field-row">
+        ${field(t('fw.melting.bpFluid'), textInput('fwm-bp-fluid', 'forgeweave:steam', { v: 'id' }))}
+        ${field(t('fw.melting.bpAmount'), numInput('fwm-bp-amount', '20'))}
+      </div>
+      ${addonActions('fwm', 'fw.melting.generate')}
+    `;
+    bindExample('fwm-example', 'fwm-generate', () => {
+      $('#fwm-id').value = 'mypack:molten_mythril';
+      $('#fwm-in').value = 'c:ingots/mythril';
+      $('#fwm-tag').checked = true;
+      $('#fwm-fluid').value = 'forgeweave:molten_iron';
+      $('#fwm-amount').value = '144';
+      $('#fwm-temp').value = '1200';
+      $('#fwm-yield').value = '';
+      $('#fwm-bp-fluid').value = '';
+      $('#fwm-bp-amount').value = '';
+    });
+    $('#fwm-generate').addEventListener('click', () => {
+      const id = $('#fwm-id').value.trim();
+      const inp = $('#fwm-in').value.trim();
+      const fluid = $('#fwm-fluid').value.trim();
+      const amount = $('#fwm-amount').value.trim();
+      if (!id || !inp || !fluid || !amount) { showToast(t('fw.errFields'), 'error'); return; }
+      const data = {
+        input: jsonIngredient(inp, $('#fwm-tag').checked),
+        fluid,
+        amount: Number(amount)
+      };
+      const temp = $('#fwm-temp').value.trim();
+      if (temp) data.temperature = Number(temp);
+      const oreFlag = $('#fwm-yield').value;
+      if (oreFlag) data[oreFlag] = true;
+      const bpFluid = $('#fwm-bp-fluid').value.trim();
+      const bpAmount = $('#fwm-bp-amount').value.trim();
+      if (bpFluid || bpAmount) {
+        if (!bpFluid || !bpAmount) {
+          showToast(t('fw.melting.errBp'), 'error');
+          (!bpFluid ? $('#fwm-bp-fluid') : $('#fwm-bp-amount')).focus();
+          return;
+        }
+        data.byproduct = { fluid: bpFluid, amount: Number(bpAmount) };
+      }
+      fwGenerate(FW_REG.fwMelting, id, data);
+    });
+  }),
+
+  fwCasting: fwScreen('fwCasting', 'casting', 'fw.casting.accent', 'orange', (root) => {
+    root.innerHTML = `
+      ${field(t('fw.id'), textInput('fwc-id', t('fw.idPlaceholder')))}
+      <div class="field-row">
+        ${field(t('fw.casting.station'), addonSelect('fwc-station', [
+          ['table', 'fw.casting.table'],
+          ['basin', 'fw.casting.basin']
+        ]))}
+        ${field(t('fw.mb'), numInput('fwc-amount', '288'))}
+      </div>
+      ${tagInputField('fwc-cast-tag', 'fwc-cast', t('fw.casting.cast'), 'forgeweave:cast_pickaxe_head')}
+      <div class="field-row">
+        ${field(t('fw.casting.fluid'), textInput('fwc-fluid', 'forgeweave:molten_iron', { v: 'id' }), t('fw.casting.fluidHint'))}
+        ${field(t('fw.casting.time'), numInput('fwc-time', '40'))}
+      </div>
+      <div class="section-divider"></div>
+      ${field(t('fw.casting.result'), textInput('fwc-result', 'forgeweave:pickaxe_head', { v: 'id' }))}
+      <div class="field-row">
+        ${field(t('fw.casting.resultTags'), textInput('fwc-tags', 'c:ingots/lead', { v: 'idList' }), t('fw.casting.resultTagsHint'))}
+        ${field(t('fw.casting.prefer'), textInput('fwc-prefer', 'mekanism, create', { v: '' }), t('fw.casting.preferHint'))}
+      </div>
+      <div class="field-row">
+        ${field(t('fw.casting.priority'), numInput('fwc-priority', '-1', 'int'))}
+        <div class="field">
+          <span class="field-label">&nbsp;</span>
+          <label class="check"><input type="checkbox" id="fwc-consumes"><span class="check-label">${t('fw.casting.consumes')}</span></label>
+          <label class="check"><input type="checkbox" id="fwc-result-in-input"><span class="check-label">${t('fw.casting.resultInInput')}</span></label>
+        </div>
+      </div>
+      ${addonActions('fwc', 'fw.casting.generate')}
+    `;
+    bindExample('fwc-example', 'fwc-generate', () => {
+      $('#fwc-id').value = 'mypack:iron_pickaxe_head';
+      $('#fwc-station').value = 'table';
+      $('#fwc-amount').value = '288';
+      $('#fwc-cast').value = 'forgeweave:cast_pickaxe_head';
+      $('#fwc-cast-tag').checked = false;
+      $('#fwc-fluid').value = 'forgeweave:molten_iron';
+      $('#fwc-time').value = '';
+      $('#fwc-result').value = 'forgeweave:pickaxe_head';
+      $('#fwc-tags').value = '';
+      $('#fwc-prefer').value = '';
+      $('#fwc-priority').value = '';
+      $('#fwc-consumes').checked = false;
+      $('#fwc-result-in-input').checked = false;
+    });
+    $('#fwc-generate').addEventListener('click', () => {
+      const id = $('#fwc-id').value.trim();
+      const amount = $('#fwc-amount').value.trim();
+      if (!id || !amount) { showToast(t('fw.errFields'), 'error'); return; }
+      const tags = splitCsv($('#fwc-tags').value);
+      const resultItem = $('#fwc-result').value.trim();
+      if (!tags.length && !resultItem) { showToast(t('fw.casting.errResult'), 'error'); $('#fwc-result').focus(); return; }
+      const data = { station: $('#fwc-station').value };
+      const cast = $('#fwc-cast').value.trim();
+      if (cast) data.cast = jsonIngredient(cast, $('#fwc-cast-tag').checked);
+      const fluid = $('#fwc-fluid').value.trim();
+      if (fluid) data.fluid = fluid;
+      data.amount = Number(amount);
+      if (tags.length) {
+        data.result = { common_tag: tags };
+        const prefer = splitCsv($('#fwc-prefer').value);
+        if (prefer.length) data.result.prefer = prefer;
+      } else {
+        data.result = { id: resultItem };
+      }
+      const time = $('#fwc-time').value.trim();
+      if (time) data.time = Number(time);
+      if ($('#fwc-consumes').checked) data.consumes_cast = true;
+      if ($('#fwc-result-in-input').checked) data.result_in_input = true;
+      const priority = $('#fwc-priority').value.trim();
+      if (priority !== '') data.priority = Number(priority);
+      fwGenerate(FW_REG.fwCasting, id, data);
+    });
+  }),
+
+  fwAlloy: fwScreen('fwAlloy', 'alloy', 'fw.alloy.accent', 'orange', (root) => {
+    root.innerHTML = `
+      ${field(t('fw.id'), textInput('fwa-id', t('fw.idPlaceholder')))}
+      <div class="section-divider"></div>
+      <div class="subsection-title">${t('fw.alloy.inputs')}</div>
+      <div id="fwa-inputs" class="output-rows"></div>
+      <div class="list-toolbar">
+        <button type="button" class="btn btn-secondary" id="fwa-add">${t('fw.alloy.addInput')}</button>
+      </div>
+      <div class="section-divider"></div>
+      <div class="field-row">
+        ${field(t('fw.alloy.resultFluid'), textInput('fwa-out-fluid', 'forgeweave:molten_brass', { v: 'id' }))}
+        ${field(t('fw.alloy.resultAmount'), numInput('fwa-out-amount', '288'))}
+      </div>
+      ${field(t('fw.alloy.priority'), numInput('fwa-priority', '1', 'int'))}
+      ${addonActions('fwa', 'fw.alloy.generate')}
+    `;
+    const list = $('#fwa-inputs');
+    function addRow(defaults = {}) {
+      const row = document.createElement('div');
+      row.className = 'fw-fluid-row output-row';
+      row.dataset.rowId = uid();
+      row.innerHTML = `
+        <input type="text" class="input mono fw-in-fluid" placeholder="forgeweave:molten_iron" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.fluid || '')}" aria-label="${escAttr(t('fw.fluid'))}">
+        <input type="text" inputmode="numeric" class="input mono fw-in-amount" placeholder="144" data-v="qty" value="${escAttr(defaults.amount || '')}" title="${escAttr(t('fw.mb'))}" aria-label="${escAttr(t('fw.mb'))}">
+        ${fwRowDel()}
+      `;
+      row.insertBefore(moveControls(list, row), row.querySelector('.fw-row-del'));
+      row.querySelector('.fw-row-del').addEventListener('click', () => {
+        if (list.children.length <= 1) {
+          row.querySelector('.fw-in-fluid').value = '';
+          row.querySelector('.fw-in-amount').value = '';
+          return;
+        }
+        row.remove();
+      });
+      list.appendChild(row);
+    }
+    addRow();
+    addRow();
+    $('#fwa-add').addEventListener('click', () => addRow());
+    bindExample('fwa-example', 'fwa-generate', () => {
+      list.innerHTML = '';
+      addRow({ fluid: 'forgeweave:molten_copper', amount: '144' });
+      addRow({ fluid: 'forgeweave:molten_zinc', amount: '144' });
+      $('#fwa-id').value = 'mypack:molten_brass';
+      $('#fwa-out-fluid').value = 'forgeweave:molten_brass';
+      $('#fwa-out-amount').value = '288';
+      $('#fwa-priority').value = '';
+    });
+    $('#fwa-generate').addEventListener('click', () => {
+      const id = $('#fwa-id').value.trim();
+      const outFluid = $('#fwa-out-fluid').value.trim();
+      const outAmount = $('#fwa-out-amount').value.trim();
+      if (!id || !outFluid || !outAmount) { showToast(t('fw.errFields'), 'error'); return; }
+      const inputs = [];
+      $$('.fw-fluid-row', list).forEach(row => {
+        const fluid = row.querySelector('.fw-in-fluid').value.trim();
+        const amount = row.querySelector('.fw-in-amount').value.trim();
+        if (fluid && amount) inputs.push({ fluid, amount: Number(amount) });
+      });
+      if (inputs.length < 2) { showToast(t('fw.alloy.errInputs'), 'error'); return; }
+      if (inputs.some(i => i.fluid === outFluid)) { showToast(t('fw.alloy.errSameFluid'), 'error'); $('#fwa-out-fluid').focus(); return; }
+      const data = { inputs, result: { fluid: outFluid, amount: Number(outAmount) } };
+      const priority = $('#fwa-priority').value.trim();
+      if (priority !== '') data.priority = Number(priority);
+      fwGenerate(FW_REG.fwAlloy, id, data);
+    });
+  }),
+
+  fwFuel: fwScreen('fwFuel', 'fuel', 'fw.fuel.accent', 'orange', (root) => {
+    root.innerHTML = `
+      ${field(t('fw.id'), textInput('fwf-id', t('fw.idPlaceholder')))}
+      <div class="field-row">
+        ${field(t('fw.fluid'), textInput('fwf-fluid', 'minecraft:lava', { v: 'id' }))}
+        ${field(t('fw.mb'), numInput('fwf-amount', '50'))}
+      </div>
+      <div class="field-row">
+        ${field(t('fw.fuel.duration'), numInput('fwf-duration', '100'), t('fw.fuel.durationHint'))}
+        ${field(t('fw.fuel.temp'), numInput('fwf-temp', '1300'))}
+      </div>
+      ${addonActions('fwf', 'fw.fuel.generate')}
+    `;
+    bindExample('fwf-example', 'fwf-generate', () => {
+      $('#fwf-id').value = 'mypack:lava_fuel';
+      $('#fwf-fluid').value = 'minecraft:lava';
+      $('#fwf-amount').value = '50';
+      $('#fwf-duration').value = '100';
+      $('#fwf-temp').value = '';
+    });
+    $('#fwf-generate').addEventListener('click', () => {
+      const id = $('#fwf-id').value.trim();
+      const fluid = $('#fwf-fluid').value.trim();
+      const amount = $('#fwf-amount').value.trim();
+      const duration = $('#fwf-duration').value.trim();
+      if (!id || !fluid || !amount || !duration) { showToast(t('fw.errFields'), 'error'); return; }
+      const data = { fluid, amount: Number(amount), duration: Number(duration) };
+      const temp = $('#fwf-temp').value.trim();
+      if (temp) data.temperature = Number(temp);
+      fwGenerate(FW_REG.fwFuel, id, data);
+    });
+  }),
+
+  fwEntityMelting: fwScreen('fwEntityMelting', 'entity', 'fw.entity.accent', 'orange', (root) => {
+    root.innerHTML = `
+      ${field(t('fw.id'), textInput('fwe-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.entity.entities'), textInput('fwe-entities', 'minecraft:blaze, minecraft:magma_cube', { v: 'idList' }), t('fw.entity.entitiesHint'))}
+      <div class="field-row">
+        ${field(t('fw.fluid'), textInput('fwe-fluid', 'forgeweave:blazing_blood', { v: 'id' }))}
+        ${field(t('fw.mb'), numInput('fwe-amount', '20'))}
+      </div>
+      ${addonActions('fwe', 'fw.entity.generate')}
+    `;
+    bindExample('fwe-example', 'fwe-generate', () => {
+      $('#fwe-id').value = 'mypack:blaze_melting';
+      $('#fwe-entities').value = 'minecraft:blaze, minecraft:magma_cube';
+      $('#fwe-fluid').value = 'forgeweave:blazing_blood';
+      $('#fwe-amount').value = '20';
+    });
+    $('#fwe-generate').addEventListener('click', () => {
+      const id = $('#fwe-id').value.trim();
+      const entities = splitCsv($('#fwe-entities').value);
+      const fluid = $('#fwe-fluid').value.trim();
+      const amount = $('#fwe-amount').value.trim();
+      if (!id || !entities.length || !fluid || !amount) { showToast(t('fw.errFields'), 'error'); return; }
+      fwGenerate(FW_REG.fwEntityMelting, id, { entities, fluid, amount: Number(amount) });
+    });
+  }),
+
+  fwCoreTransform: fwScreen('fwCoreTransform', 'core', 'fw.core.accent', 'purple', (root) => {
+    root.innerHTML = `
+      ${field(t('fw.id'), textInput('fwct-id', t('fw.idPlaceholder')))}
+      <div class="field-row">
+        ${field(t('fw.core.from'), textInput('fwct-from', 'forgeweave:end_core', { v: 'id' }))}
+        ${field(t('fw.core.to'), textInput('fwct-to', 'forgeweave:deep_core', { v: 'id' }))}
+      </div>
+      <div class="field-row">
+        ${field(t('fw.fluid'), textInput('fwct-fluid', 'forgeweave:deep_blood', { v: 'id' }))}
+        ${field(t('fw.mb'), numInput('fwct-amount', '2000'))}
+      </div>
+      ${addonActions('fwct', 'fw.core.generate', 'btn-purple')}
+    `;
+    bindExample('fwct-example', 'fwct-generate', () => {
+      $('#fwct-id').value = 'mypack:deep_core';
+      $('#fwct-from').value = 'forgeweave:end_core';
+      $('#fwct-to').value = 'forgeweave:deep_core';
+      $('#fwct-fluid').value = 'forgeweave:deep_blood';
+      $('#fwct-amount').value = '2000';
+    });
+    $('#fwct-generate').addEventListener('click', () => {
+      const id = $('#fwct-id').value.trim();
+      const fluid = $('#fwct-fluid').value.trim();
+      const fromBlock = $('#fwct-from').value.trim();
+      const toBlock = $('#fwct-to').value.trim();
+      const amount = $('#fwct-amount').value.trim();
+      if (!id || !fluid || !fromBlock || !toBlock || !amount) { showToast(t('fw.errFields'), 'error'); return; }
+      fwGenerate(FW_REG.fwCoreTransform, id, { fluid, from_block: fromBlock, to_block: toBlock, amount: Number(amount) });
+    });
+  }),
+
+  fwModifier: fwScreen('fwModifier', 'modifier', 'fw.modifier.accent', 'purple', (root) => {
+    root.innerHTML = `
+      ${field(t('fw.id'), textInput('fwmd-id', t('fw.idPlaceholder')))}
+      <div class="field-row">
+        ${field(t('fw.modifier.modifier'), textInput('fwmd-modifier', 'forgeweave:haste', { v: 'id' }))}
+        ${field(t('fw.modifier.maxLevel'), numInput('fwmd-max-level', '1', 'qty'))}
+      </div>
+      <div class="section-divider"></div>
+      <div class="subsection-title">${t('fw.modifier.reagents')}</div>
+      <div id="fwmd-reagents" class="output-rows"></div>
+      <div class="list-toolbar">
+        <button type="button" class="btn btn-secondary" id="fwmd-add">${t('fw.modifier.addReagent')}</button>
+      </div>
+      <div class="section-divider"></div>
+      <div class="field-row">
+        ${field(t('fw.modifier.cost'), numInput('fwmd-cost', '1'))}
+        ${field(t('fw.modifier.costPerLevel'), textInput('fwmd-cost-levels', '1, 2, 3', { v: 'posIntList' }), t('fw.modifier.costPerLevelHint'))}
+      </div>
+      <label class="check"><input type="checkbox" id="fwmd-require-all"><span class="check-label">${t('fw.modifier.requireAll')}</span></label>
+      ${addonActions('fwmd', 'fw.modifier.generate', 'btn-purple')}
+    `;
+    const list = $('#fwmd-reagents');
+    function addRow(defaults = {}) {
+      const row = document.createElement('div');
+      row.className = 'fw-reagent-row output-row';
+      row.dataset.rowId = uid();
+      row.innerHTML = `
+        <label class="check" title="${escAttr(t('fw.tagTitle'))}">
+          <input type="checkbox" class="fw-re-tag" ${defaults.tag ? 'checked' : ''}>
+          <span class="tag-pill">#</span>
+        </label>
+        <input type="text" class="input mono fw-re-ing" placeholder="minecraft:redstone" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.ingredient || '')}" aria-label="${escAttr(t('fw.ingredient'))}">
+        <input type="text" inputmode="numeric" class="input mono fw-re-units" placeholder="1" data-v="qty" value="${escAttr(defaults.units || '')}" title="${escAttr(t('fw.modifier.units'))}" aria-label="${escAttr(t('fw.modifier.units'))}">
+        ${fwRowDel()}
+      `;
+      row.insertBefore(moveControls(list, row), row.querySelector('.fw-row-del'));
+      row.querySelector('.fw-row-del').addEventListener('click', () => {
+        if (list.children.length <= 1) {
+          row.querySelector('.fw-re-ing').value = '';
+          row.querySelector('.fw-re-units').value = '';
+          row.querySelector('.fw-re-tag').checked = false;
+          return;
+        }
+        row.remove();
+      });
+      list.appendChild(row);
+    }
+    addRow();
+    $('#fwmd-add').addEventListener('click', () => addRow());
+    bindExample('fwmd-example', 'fwmd-generate', () => {
+      list.innerHTML = '';
+      addRow({ ingredient: 'minecraft:redstone' });
+      addRow({ ingredient: 'minecraft:redstone_block', units: '9' });
+      $('#fwmd-id').value = 'mypack:haste';
+      $('#fwmd-modifier').value = 'forgeweave:haste';
+      $('#fwmd-max-level').value = '250';
+      $('#fwmd-cost').value = '1';
+      $('#fwmd-cost-levels').value = '';
+      $('#fwmd-require-all').checked = false;
+    });
+    $('#fwmd-generate').addEventListener('click', () => {
+      const id = $('#fwmd-id').value.trim();
+      const modifier = $('#fwmd-modifier').value.trim();
+      const maxLevel = $('#fwmd-max-level').value.trim();
+      if (!id || !modifier || !maxLevel) { showToast(t('fw.errFields'), 'error'); return; }
+      const reagents = [];
+      $$('.fw-reagent-row', list).forEach(row => {
+        const ing = row.querySelector('.fw-re-ing').value.trim();
+        if (!ing) return;
+        const entry = { ingredient: jsonIngredient(ing, row.querySelector('.fw-re-tag').checked) };
+        const units = row.querySelector('.fw-re-units').value.trim();
+        if (units) entry.units = Number(units);
+        reagents.push(entry);
+      });
+      if (!reagents.length) { showToast(t('fw.modifier.errReagents'), 'error'); return; }
+      const data = { modifier, reagents };
+      const cost = $('#fwmd-cost').value.trim();
+      if (cost) data.cost = Number(cost);
+      data.max_level = Number(maxLevel);
+      const levels = splitCsv($('#fwmd-cost-levels').value);
+      if (levels.length) data.cost_per_level = levels.map(Number);
+      if ($('#fwmd-require-all').checked) data.require_all_reagents = true;
+      fwGenerate(FW_REG.fwModifier, id, data);
+    });
+  }),
+
+  fwEmbossing: fwScreen('fwEmbossing', 'embossing', 'fw.embossing.accent', 'purple', (root) => {
+    root.innerHTML = `
+      ${field(t('fw.id'), textInput('fwem-id', t('fw.idPlaceholder')))}
+      <div class="section-divider"></div>
+      <div class="subsection-title">${t('fw.embossing.reagents')}</div>
+      <div id="fwem-reagents" class="output-rows"></div>
+      <div class="list-toolbar">
+        <button type="button" class="btn btn-secondary" id="fwem-add">${t('fw.embossing.addReagent')}</button>
+      </div>
+      ${addonActions('fwem', 'fw.embossing.generate', 'btn-purple')}
+    `;
+    const list = $('#fwem-reagents');
+    function addRow(defaults = {}) {
+      const row = document.createElement('div');
+      row.className = 'fw-ing-row output-row';
+      row.dataset.rowId = uid();
+      row.innerHTML = `
+        <label class="check" title="${escAttr(t('fw.tagTitle'))}">
+          <input type="checkbox" class="fw-em-tag" ${defaults.tag ? 'checked' : ''}>
+          <span class="tag-pill">#</span>
+        </label>
+        <input type="text" class="input mono fw-em-ing" placeholder="minecraft:gold_block" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('fw.ingredient'))}">
+        ${fwRowDel()}
+      `;
+      row.insertBefore(moveControls(list, row), row.querySelector('.fw-row-del'));
+      row.querySelector('.fw-row-del').addEventListener('click', () => {
+        if (list.children.length <= 1) {
+          row.querySelector('.fw-em-ing').value = '';
+          row.querySelector('.fw-em-tag').checked = false;
+          return;
+        }
+        row.remove();
+      });
+      list.appendChild(row);
+    }
+    addRow();
+    $('#fwem-add').addEventListener('click', () => addRow());
+    bindExample('fwem-example', 'fwem-generate', () => {
+      list.innerHTML = '';
+      addRow({ item: 'forgeweave:green_slime_crystal' });
+      addRow({ item: 'forgeweave:blue_slime_crystal' });
+      addRow({ item: 'minecraft:gold_block' });
+      $('#fwem-id').value = 'mypack:slime_embossment';
+    });
+    $('#fwem-generate').addEventListener('click', () => {
+      const id = $('#fwem-id').value.trim();
+      if (!id) { showToast(t('fw.errFields'), 'error'); return; }
+      const reagents = [];
+      $$('.fw-ing-row', list).forEach(row => {
+        const ing = row.querySelector('.fw-em-ing').value.trim();
+        if (ing) reagents.push(jsonIngredient(ing, row.querySelector('.fw-em-tag').checked));
+      });
+      if (!reagents.length) { showToast(t('fw.embossing.errReagents'), 'error'); return; }
+      fwGenerate(FW_REG.fwEmbossing, id, { reagents });
+    });
+  }),
+
+  fwWorktable: fwScreen('fwWorktable', 'worktable', 'fw.worktable.accent', 'purple', (root) => {
+    root.innerHTML = `
+      ${field(t('fw.id'), textInput('fwwt-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.worktable.kind'), addonSelect('fwwt-kind', [
+        ['remove', 'fw.worktable.kindRemove'],
+        ['sort', 'fw.worktable.kindSort'],
+        ['hide_visuals', 'fw.worktable.kindHide'],
+        ['show_visuals', 'fw.worktable.kindShow']
+      ]))}
+      ${tagInputField('fwwt-tag', 'fwwt-in', t('fw.worktable.input'), 'minecraft:wet_sponge')}
+      <div class="section-divider"></div>
+      <div class="subsection-title">${t('fw.worktable.leftovers')}</div>
+      <div id="fwwt-leftovers" class="output-rows"></div>
+      <div class="list-toolbar">
+        <button type="button" class="btn btn-secondary" id="fwwt-add">${t('fw.worktable.addLeftover')}</button>
+      </div>
+      ${addonActions('fwwt', 'fw.worktable.generate', 'btn-purple')}
+    `;
+    const list = $('#fwwt-leftovers');
+    function addRow(defaults = {}) {
+      const row = document.createElement('div');
+      row.className = 'fw-item-row output-row';
+      row.dataset.rowId = uid();
+      row.innerHTML = `
+        <input type="text" class="input mono fw-lo-item" placeholder="minecraft:sponge" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('fw.item'))}">
+        ${fwRowDel()}
+      `;
+      row.insertBefore(moveControls(list, row), row.querySelector('.fw-row-del'));
+      row.querySelector('.fw-row-del').addEventListener('click', () => {
+        if (list.children.length <= 1) { row.querySelector('.fw-lo-item').value = ''; return; }
+        row.remove();
+      });
+      list.appendChild(row);
+    }
+    addRow();
+    $('#fwwt-add').addEventListener('click', () => addRow());
+    bindExample('fwwt-example', 'fwwt-generate', () => {
+      list.innerHTML = '';
+      addRow({ item: 'minecraft:sponge' });
+      $('#fwwt-id').value = 'mypack:remove_modifier_sponge';
+      $('#fwwt-kind').value = 'remove';
+      $('#fwwt-in').value = 'minecraft:wet_sponge';
+      $('#fwwt-tag').checked = false;
+    });
+    $('#fwwt-generate').addEventListener('click', () => {
+      const id = $('#fwwt-id').value.trim();
+      const inp = $('#fwwt-in').value.trim();
+      if (!id || !inp) { showToast(t('fw.errFields'), 'error'); return; }
+      const data = { kind: $('#fwwt-kind').value, input: jsonIngredient(inp, $('#fwwt-tag').checked) };
+      const leftovers = [];
+      $$('.fw-item-row', list).forEach(row => {
+        const item = row.querySelector('.fw-lo-item').value.trim();
+        if (item) leftovers.push({ id: item });
+      });
+      if (leftovers.length) data.leftovers = leftovers;
+      fwGenerate(FW_REG.fwWorktable, id, data);
+    });
+  })
+};
+
+/* ------------------------------------------------------------------ */
+/* Shared addon screens (Mekanism / AE2)                               */
+/* ------------------------------------------------------------------ */
+function addonScreen(key, ns, accentWord, badge, accent, render) {
+  return {
+    label: `nav.${key}.label`,
+    title: `${ns}.title`,
+    accentWord,
+    desc: `${ns}.desc`,
+    badge,
+    accent,
+    render
+  };
+}
+
+function itemOutputField(prefix, placeholder, label = t('common.output')) {
+  return `
+    <div class="field-row">
+      ${field(label, textInput(`${prefix}-out`, placeholder))}
+      <div class="field narrow">
+        <span class="field-label">${t('common.qty')}</span>
+        <input type="number" id="${prefix}-out-qty" class="input mono" min="1" data-v="qty" value="1">
+      </div>
+    </div>`;
+}
+
+function mekInputField(prefix, label, placeholder) {
+  return `
+    <div class="field-row">
+      ${tagInputField(`${prefix}-tag`, `${prefix}-in`, label, placeholder)}
+      <div class="field narrow">
+        <span class="field-label">${t('mek.inputQty')}</span>
+        <input type="number" id="${prefix}-qty" class="input mono" min="1" data-v="qty" value="1">
+      </div>
+    </div>`;
+}
+
+function mekItemStack(id, qty) {
+  return `Item.of('${esc(id)}', ${qty || '1'})`;
+}
+
+function mekItemValue(id, tag, qty) {
+  const clean = String(id || '').trim().replace(/^#/, '');
+  const amount = String(qty || '1');
+  return `${amount === '1' ? '' : `${amount}x `}${tag ? '#' : ''}${clean}`;
+}
+
+function mekChemicalValue(id, tag, amount) {
+  const clean = String(id || '').trim().replace(/^#/, '');
+  return `${amount}x ${tag ? '#' : ''}${clean}`;
+}
+
+function mekItemScreen(key, ns, method, prefix, example) {
+  return addonScreen(key, ns, 'mekanism.accent', 'common.mekanism', 'blue', (root) => {
+    root.innerHTML = `
+      ${itemOutputField(prefix, example.out)}
+      ${mekInputField(`${prefix}-input`, t('common.input'), example.input)}
+      ${addonActions(prefix, `${ns}.generate`, 'btn-blue')}
+    `;
+    bindExample(`${prefix}-example`, `${prefix}-generate`, () => {
+      $(`#${prefix}-out`).value = example.out;
+      $(`#${prefix}-out-qty`).value = example.outQty || '1';
+      $(`#${prefix}-input-in`).value = example.input;
+      $(`#${prefix}-input-qty`).value = example.inputQty || '1';
+      $(`#${prefix}-input-tag`).checked = Boolean(example.tag);
+    });
+    $(`#${prefix}-generate`).addEventListener('click', () => {
+      const out = $(`#${prefix}-out`).value.trim();
+      const input = $(`#${prefix}-input-in`).value.trim();
+      if (!out || !input) { showToast(t('common.inout'), 'error'); return; }
+      const inputValue = mekItemValue(input, $(`#${prefix}-input-tag`).checked, $(`#${prefix}-input-qty`).value);
+      generateAndCopy(`  event.recipes.mekanism.${method}(\n    ${mekItemStack(out, $(`#${prefix}-out-qty`).value)},\n    '${esc(inputValue)}'\n  )`);
+    });
+  });
+}
+
+function mekChemicalScreen(key, ns, method, prefix, example) {
+  return addonScreen(key, ns, 'mekanism.accent', 'common.mekanism', 'purple', (root) => {
+    root.innerHTML = `
+      ${itemOutputField(prefix, example.out)}
+      ${mekInputField(`${prefix}-input`, t('common.input'), example.input)}
+      <div class="field-row">
+        ${tagInputField(`${prefix}-chemical-tag`, `${prefix}-chemical`, t('mek.chemical'), example.chemical, t('mek.chemicalTagHint'))}
+        <div class="field narrow">
+          <span class="field-label">${t('mek.chemicalAmount')}</span>
+          <input type="number" id="${prefix}-chemical-amount" class="input mono" min="1" data-v="qty" value="10">
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="${prefix}-per-tick"><span class="check-label">${t('mek.perTick')}</span></label>
+      ${addonActions(prefix, `${ns}.generate`, 'btn-purple')}
+    `;
+    bindExample(`${prefix}-example`, `${prefix}-generate`, () => {
+      $(`#${prefix}-out`).value = example.out;
+      $(`#${prefix}-out-qty`).value = example.outQty || '1';
+      $(`#${prefix}-input-in`).value = example.input;
+      $(`#${prefix}-input-qty`).value = example.inputQty || '1';
+      $(`#${prefix}-input-tag`).checked = Boolean(example.tag);
+      $(`#${prefix}-chemical`).value = example.chemical;
+      $(`#${prefix}-chemical-tag`).checked = Boolean(example.chemicalTag);
+      $(`#${prefix}-chemical-amount`).value = example.amount || '10';
+      $(`#${prefix}-per-tick`).checked = Boolean(example.perTick);
+    });
+    $(`#${prefix}-generate`).addEventListener('click', () => {
+      const out = $(`#${prefix}-out`).value.trim();
+      const input = $(`#${prefix}-input-in`).value.trim();
+      const chemical = $(`#${prefix}-chemical`).value.trim();
+      const amount = $(`#${prefix}-chemical-amount`).value.trim();
+      if (!out || !input) { showToast(t('common.inout'), 'error'); return; }
+      if (!chemical || !amount) { showToast(t('mek.errChemical'), 'error'); return; }
+      const args = [
+        mekItemStack(out, $(`#${prefix}-out-qty`).value),
+        `'${esc(mekItemValue(input, $(`#${prefix}-input-tag`).checked, $(`#${prefix}-input-qty`).value))}'`,
+        `'${esc(mekChemicalValue(chemical, $(`#${prefix}-chemical-tag`).checked, amount))}'`
+      ];
+      if ($(`#${prefix}-per-tick`).checked) args.push('true');
+      generateAndCopy(`  event.recipes.mekanism.${method}(\n    ${args.join(',\n    ')}\n  )`);
+    });
+  });
+}
+
+const MEKANISM_SCREENS = {
+  mekEnriching: mekItemScreen('mekEnriching', 'mek.enriching', 'enriching', 'mek-enriching', {
+    out: 'minecraft:flint', outQty: '2', input: 'minecraft:gravel'
+  }),
+  mekCrushing: mekItemScreen('mekCrushing', 'mek.crushing', 'crushing', 'mek-crushing', {
+    out: 'minecraft:sand', input: 'minecraft:gravel'
+  }),
+  mekSmelting: mekItemScreen('mekSmelting', 'mek.smelting', 'smelting', 'mek-smelting', {
+    out: 'minecraft:iron_ingot', input: 'minecraft:raw_iron'
+  }),
+  mekCombining: addonScreen('mekCombining', 'mek.combining', 'mekanism.accent', 'common.mekanism', 'blue', (root) => {
+    const p = 'mek-combining';
+    root.innerHTML = `
+      ${itemOutputField(p, 'minecraft:obsidian')}
+      ${mekInputField(`${p}-main`, t('mek.mainInput'), 'minecraft:cobblestone')}
+      ${mekInputField(`${p}-extra`, t('mek.extraInput'), 'minecraft:water_bucket')}
+      ${addonActions(p, 'mek.combining.generate', 'btn-blue')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-out`).value = 'minecraft:obsidian';
+      $(`#${p}-out-qty`).value = '1';
+      $(`#${p}-main-in`).value = 'minecraft:cobblestone';
+      $(`#${p}-main-qty`).value = '1';
+      $(`#${p}-main-tag`).checked = false;
+      $(`#${p}-extra-in`).value = 'minecraft:water_bucket';
+      $(`#${p}-extra-qty`).value = '1';
+      $(`#${p}-extra-tag`).checked = false;
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const out = $(`#${p}-out`).value.trim();
+      const main = $(`#${p}-main-in`).value.trim();
+      const extra = $(`#${p}-extra-in`).value.trim();
+      if (!out || !main || !extra) { showToast(t('common.errFields'), 'error'); return; }
+      const args = [
+        mekItemStack(out, $(`#${p}-out-qty`).value),
+        `'${esc(mekItemValue(main, $(`#${p}-main-tag`).checked, $(`#${p}-main-qty`).value))}'`,
+        `'${esc(mekItemValue(extra, $(`#${p}-extra-tag`).checked, $(`#${p}-extra-qty`).value))}'`
+      ];
+      generateAndCopy(`  event.recipes.mekanism.combining(\n    ${args.join(',\n    ')}\n  )`);
+    });
+  }),
+  mekCompressing: mekChemicalScreen('mekCompressing', 'mek.compressing', 'compressing', 'mek-compressing', {
+    out: 'mekanism:osmium_ingot', input: 'mekanism:osmium_dust', chemical: 'mekanism:oxygen', amount: '10'
+  }),
+  mekPurifying: mekChemicalScreen('mekPurifying', 'mek.purifying', 'purifying', 'mek-purifying', {
+    out: 'mekanism:clump_iron', input: 'minecraft:raw_iron', chemical: 'mekanism:oxygen', amount: '10'
+  }),
+  mekInjecting: mekChemicalScreen('mekInjecting', 'mek.injecting', 'injecting', 'mek-injecting', {
+    out: 'mekanism:shard_iron', input: 'mekanism:clump_iron', chemical: 'mekanism:hydrogen_chloride', amount: '10'
+  }),
+  mekInfuser: mekChemicalScreen('mekInfuser', 'mek.infuser', 'metallurgic_infusing', 'mek-infuser', {
+    out: 'minecraft:gilded_blackstone', input: 'minecraft:blackstone', chemical: 'mekanism:gold', amount: '20'
+  }),
+  mekSawing: addonScreen('mekSawing', 'mek.sawing', 'mekanism.accent', 'common.mekanism', 'blue', (root) => {
+    const p = 'mek-sawing';
+    root.innerHTML = `
+      ${itemOutputField(p, 'minecraft:oak_planks', t('mek.mainOutput'))}
+      ${mekInputField(`${p}-input`, t('common.input'), 'minecraft:oak_log')}
+      <div class="section-divider"></div>
+      ${itemOutputField(`${p}-secondary`, 'mekanism:sawdust', t('mek.secondaryOutput'))}
+      <div class="field narrow">
+        <span class="field-label">${t('mek.secondaryChance')}</span>
+        <input type="text" inputmode="decimal" id="${p}-chance" class="input mono" data-v="chance" value="0.25">
+      </div>
+      ${addonActions(p, 'mek.sawing.generate', 'btn-blue')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-out`).value = 'minecraft:oak_planks';
+      $(`#${p}-out-qty`).value = '6';
+      $(`#${p}-input-in`).value = 'minecraft:oak_log';
+      $(`#${p}-input-qty`).value = '1';
+      $(`#${p}-input-tag`).checked = false;
+      $(`#${p}-secondary-out`).value = 'mekanism:sawdust';
+      $(`#${p}-secondary-out-qty`).value = '1';
+      $(`#${p}-chance`).value = '0.25';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const main = $(`#${p}-out`).value.trim();
+      const secondary = $(`#${p}-secondary-out`).value.trim();
+      const input = $(`#${p}-input-in`).value.trim();
+      const chanceRaw = $(`#${p}-chance`).value.trim();
+      const chance = Number(chanceRaw);
+      if (!input) { showToast(t('common.errInput'), 'error'); return; }
+      if (!main && !secondary) { showToast(t('mek.errOneOutput'), 'error'); return; }
+      if (secondary && (!chanceRaw || chance <= 0)) {
+        showToast(t('validation.chance'), 'error');
+        $(`#${p}-chance`).focus();
+        return;
+      }
+      if (!main && chance >= 1) { showToast(t('mek.errSecondaryChance'), 'error'); return; }
+      const inputValue = `'${esc(mekItemValue(input, $(`#${p}-input-tag`).checked, $(`#${p}-input-qty`).value))}'`;
+      let args;
+      if (main && secondary) {
+        args = [mekItemStack(main, $(`#${p}-out-qty`).value), mekItemStack(secondary, $(`#${p}-secondary-out-qty`).value), String(chance), inputValue];
+      } else if (main) {
+        args = [mekItemStack(main, $(`#${p}-out-qty`).value), inputValue];
+      } else {
+        args = [mekItemStack(secondary, $(`#${p}-secondary-out-qty`).value), String(chance), inputValue];
+      }
+      generateAndCopy(`  event.recipes.mekanism.sawing(\n    ${args.join(',\n    ')}\n  )`);
+    });
+  })
+};
+
+/* Applied Energistics 2 native recipe JSON (KubeJS event.custom) */
+function aeResult(id, qty) {
+  return { id, count: Number(qty || '1') };
+}
+
+function aeGenerate(data) {
+  generateAndCopy(`  event.custom(${jsLiteral(data, 1)})`);
+}
+
+const AE2_SCREENS = {
+  aeCharger: addonScreen('aeCharger', 'ae2.charger', 'ae2.accent', 'common.ae2', 'blue', (root) => {
+    const p = 'ae-charger';
+    root.innerHTML = `
+      ${tagInputField(`${p}-tag`, `${p}-in`, t('common.input'), 'ae2:certus_quartz_crystal')}
+      ${itemOutputField(p, 'ae2:charged_certus_quartz_crystal')}
+      ${addonActions(p, 'ae2.charger.generate', 'btn-blue')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-in`).value = 'ae2:certus_quartz_crystal';
+      $(`#${p}-tag`).checked = false;
+      $(`#${p}-out`).value = 'ae2:charged_certus_quartz_crystal';
+      $(`#${p}-out-qty`).value = '1';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const input = $(`#${p}-in`).value.trim();
+      const out = $(`#${p}-out`).value.trim();
+      if (!input || !out) { showToast(t('common.inout'), 'error'); return; }
+      aeGenerate({
+        type: 'ae2:charger',
+        ingredient: jsonIngredient(input, $(`#${p}-tag`).checked),
+        result: aeResult(out, $(`#${p}-out-qty`).value)
+      });
+    });
+  }),
+
+  aeInscriber: addonScreen('aeInscriber', 'ae2.inscriber', 'ae2.accent', 'common.ae2', 'purple', (root) => {
+    const p = 'ae-inscriber';
+    root.innerHTML = `
+      ${field(t('ae2.mode'), addonSelect(`${p}-mode`, [
+        ['press', 'ae2.modePress'],
+        ['inscribe', 'ae2.modeInscribe']
+      ]))}
+      ${tagInputField(`${p}-middle-tag`, `${p}-middle`, t('ae2.middle'), 'minecraft:diamond')}
+      <div class="field-row">
+        ${tagInputField(`${p}-top-tag`, `${p}-top`, t('ae2.top'), 'ae2:engineering_processor_press')}
+        ${tagInputField(`${p}-bottom-tag`, `${p}-bottom`, t('ae2.bottom'), 'ae2:printed_silicon')}
+      </div>
+      ${itemOutputField(p, 'ae2:printed_engineering_processor')}
+      ${addonActions(p, 'ae2.inscriber.generate', 'btn-purple')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-mode`).value = 'press';
+      $(`#${p}-middle`).value = 'minecraft:diamond';
+      $(`#${p}-middle-tag`).checked = false;
+      $(`#${p}-top`).value = 'ae2:engineering_processor_press';
+      $(`#${p}-top-tag`).checked = false;
+      $(`#${p}-bottom`).value = '';
+      $(`#${p}-bottom-tag`).checked = false;
+      $(`#${p}-out`).value = 'ae2:printed_engineering_processor';
+      $(`#${p}-out-qty`).value = '1';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const middle = $(`#${p}-middle`).value.trim();
+      const out = $(`#${p}-out`).value.trim();
+      if (!middle || !out) { showToast(t('ae2.errFields'), 'error'); return; }
+      const ingredients = { middle: jsonIngredient(middle, $(`#${p}-middle-tag`).checked) };
+      const top = $(`#${p}-top`).value.trim();
+      const bottom = $(`#${p}-bottom`).value.trim();
+      if (top) ingredients.top = jsonIngredient(top, $(`#${p}-top-tag`).checked);
+      if (bottom) ingredients.bottom = jsonIngredient(bottom, $(`#${p}-bottom-tag`).checked);
+      aeGenerate({
+        type: 'ae2:inscriber',
+        mode: $(`#${p}-mode`).value,
+        ingredients,
+        result: aeResult(out, $(`#${p}-out-qty`).value)
+      });
+    });
+  }),
+
+  aeTransform: addonScreen('aeTransform', 'ae2.transform', 'ae2.accent', 'common.ae2', 'blue', (root) => {
+    const p = 'ae-transform';
+    root.innerHTML = `
+      <div class="field-row">
+        ${field(t('ae2.circumstance'), addonSelect(`${p}-circumstance`, [
+          ['fluid', 'ae2.fluid'],
+          ['explosion', 'ae2.explosion']
+        ]))}
+        <div id="${p}-fluid-field" style="flex:1;">
+          ${field(t('ae2.fluidTag'), textInput(`${p}-fluid`, 'minecraft:water'), t('ae2.fluidTagHint'))}
+        </div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="subsection-title">${t('common.ingredients')}</div>
+      <div class="ing-list" id="${p}-list"></div>
+      <div class="list-toolbar"><button type="button" class="btn btn-secondary" id="${p}-add">${t('common.addIngredient')}</button></div>
+      <div class="section-divider"></div>
+      ${itemOutputField(p, 'ae2:fluix_crystal')}
+      ${addonActions(p, 'ae2.transform.generate', 'btn-blue')}
+    `;
+    $(`#${p}-circumstance`).classList.add('js-sync-visibility');
+    const list = $(`#${p}-list`);
+    function addIng(value = '', isTag = false) {
+      const row = document.createElement('div');
+      row.className = 'ing-row';
+      row.dataset.rowId = uid();
+      row.innerHTML = `
+        <label class="check" title="${escAttr(t('common.tagTitle'))}">
+          <input type="checkbox" class="ae-tr-tag" ${isTag ? 'checked' : ''}>
+          <span class="tag-pill">#</span>
+        </label>
+        <input type="text" class="input mono ae-tr-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+        <button type="button" class="btn-icon ae-tr-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.delIngredient'))}">&times;</button>
+      `;
+      row.insertBefore(moveControls(list, row), row.querySelector('.ae-tr-del'));
+      row.querySelector('.ae-tr-del').addEventListener('click', () => {
+        row.remove();
+        if (!list.children.length) addIng();
+      });
+      list.appendChild(row);
+    }
+    addIng();
+    $(`#${p}-add`).addEventListener('click', () => addIng());
+    function syncCircumstance() {
+      $(`#${p}-fluid-field`).hidden = $(`#${p}-circumstance`).value !== 'fluid';
+    }
+    $(`#${p}-circumstance`).addEventListener('change', syncCircumstance);
+    syncCircumstance();
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-circumstance`).value = 'fluid';
+      $(`#${p}-fluid`).value = 'minecraft:water';
+      syncCircumstance();
+      list.innerHTML = '';
+      addIng('ae2:charged_certus_quartz_crystal');
+      addIng('minecraft:redstone');
+      addIng('minecraft:quartz');
+      $(`#${p}-out`).value = 'ae2:fluix_crystal';
+      $(`#${p}-out-qty`).value = '2';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const out = $(`#${p}-out`).value.trim();
+      const ingredients = [];
+      $$('.ing-row', list).forEach(row => {
+        const value = row.querySelector('.ae-tr-val').value.trim();
+        if (value) ingredients.push(jsonIngredient(value, row.querySelector('.ae-tr-tag').checked));
+      });
+      if (!out || !ingredients.length) { showToast(t('ae2.errFields'), 'error'); return; }
+      const type = $(`#${p}-circumstance`).value;
+      const fluid = $(`#${p}-fluid`).value.trim();
+      if (type === 'fluid' && !fluid) { showToast(t('ae2.errFields'), 'error'); return; }
+      aeGenerate({
+        type: 'ae2:transform',
+        ingredients,
+        result: aeResult(out, $(`#${p}-out-qty`).value),
+        circumstance: type === 'fluid' ? { type: 'fluid', tag: fluid } : { type: 'explosion' }
+      });
+    });
+  }),
+
+  aeEntropy: addonScreen('aeEntropy', 'ae2.entropy', 'ae2.accent', 'common.ae2', 'purple', (root) => {
+    const p = 'ae-entropy';
+    root.innerHTML = `
+      <div class="field" style="max-width:280px;">
+        <span class="field-label">${t('ae2.mode')}</span>
+        <select id="${p}-mode" class="select"><option value="heat">Heat</option><option value="cool">Cool</option></select>
+      </div>
+      <div class="field-row">
+        ${field(t('ae2.inputType'), addonSelect(`${p}-in-type`, [['block', 'ae2.block'], ['fluid', 'ae2.fluid']]))}
+        ${field(t('ae2.outputType'), addonSelect(`${p}-out-type`, [['block', 'ae2.block'], ['fluid', 'ae2.fluid'], ['drops', 'ae2.drops']]))}
+      </div>
+      ${field(t('ae2.inputId'), textInput(`${p}-in`, 'minecraft:cobblestone'))}
+      <div class="field-row">
+        <div class="field" style="flex:1;">
+          <span class="field-label" id="${p}-out-label">${t('ae2.outputId')}</span>
+          <input type="text" id="${p}-out" class="input mono" placeholder="minecraft:stone" data-v="id" spellcheck="false" autocomplete="off">
+        </div>
+        <div class="field narrow" id="${p}-qty-field" hidden>
+          <span class="field-label">${t('common.qty')}</span>
+          <input type="number" id="${p}-out-qty" class="input mono" min="1" data-v="qty" value="1">
+        </div>
+      </div>
+      ${addonActions(p, 'ae2.entropy.generate', 'btn-purple')}
+    `;
+    $(`#${p}-in-type`).classList.add('js-sync-visibility');
+    $(`#${p}-out-type`).classList.add('js-sync-visibility');
+    function syncOutputType() {
+      const drops = $(`#${p}-out-type`).value === 'drops';
+      $(`#${p}-qty-field`).hidden = !drops;
+      $(`#${p}-out-label`).textContent = drops ? t('ae2.dropItem') : t('ae2.outputId');
+    }
+    $(`#${p}-out-type`).addEventListener('change', syncOutputType);
+    syncOutputType();
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-mode`).value = 'heat';
+      $(`#${p}-in-type`).value = 'block';
+      $(`#${p}-out-type`).value = 'block';
+      $(`#${p}-in`).value = 'minecraft:cobblestone';
+      $(`#${p}-out`).value = 'minecraft:stone';
+      $(`#${p}-out-qty`).value = '1';
+      syncOutputType();
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const input = $(`#${p}-in`).value.trim();
+      const output = $(`#${p}-out`).value.trim();
+      if (!input || !output) { showToast(t('ae2.errFields'), 'error'); return; }
+      const inputType = $(`#${p}-in-type`).value;
+      const outputType = $(`#${p}-out-type`).value;
+      const outputData = outputType === 'drops'
+        ? { drops: [aeResult(output, $(`#${p}-out-qty`).value)] }
+        : { [outputType]: { id: output } };
+      aeGenerate({
+        type: 'ae2:entropy',
+        mode: $(`#${p}-mode`).value,
+        input: { [inputType]: { id: input } },
+        output: outputData
+      });
+    });
+  }),
+
+  aeMatterCannon: addonScreen('aeMatterCannon', 'ae2.matterCannon', 'ae2.accent', 'common.ae2', 'blue', (root) => {
+    const p = 'ae-matter';
+    root.innerHTML = `
+      ${tagInputField(`${p}-tag`, `${p}-ammo`, t('ae2.ammo'), 'minecraft:iron_ingot')}
+      ${field(t('ae2.weight'), textInput(`${p}-weight`, '6.5', { v: 'amount', value: '6.5' }))}
+      ${addonActions(p, 'ae2.matterCannon.generate', 'btn-blue')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-ammo`).value = 'minecraft:iron_ingot';
+      $(`#${p}-tag`).checked = false;
+      $(`#${p}-weight`).value = '6.5';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const ammo = $(`#${p}-ammo`).value.trim();
+      const weight = $(`#${p}-weight`).value.trim();
+      if (!ammo || !weight) { showToast(t('ae2.errFields'), 'error'); return; }
+      aeGenerate({
+        type: 'ae2:matter_cannon',
+        ammo: jsonIngredient(ammo, $(`#${p}-tag`).checked),
+        weight: Number(weight)
+      });
+    });
+  })
+};
+
 const SCREENS = {
+  ...FORGEWEAVE_SCREENS,
+  ...MEKANISM_SCREENS,
+  ...AE2_SCREENS,
   shaped: {
     label: 'shaped.label',
     title: 'shaped.title',
@@ -1235,6 +2810,13 @@ const SCREENS = {
     accent: 'green',
     render(root, preserved) {
       root.innerHTML = `
+        <div class="field" style="max-width: 320px;">
+          <span class="field-label">${t('shaped.type')}</span>
+          <select id="sh-type" class="select js-sync-visibility">
+            <option value="shaped">${t('shaped.shaped')}</option>
+            <option value="shapeless">${t('shaped.shapeless')}</option>
+          </select>
+        </div>
         <div class="field-row">
           ${field(t('shaped.out'), textInput('sh-out', 'minecraft:chest', { mono: true }))}
           <div class="field narrow">
@@ -1247,6 +2829,7 @@ const SCREENS = {
 
         <div class="section-divider"></div>
 
+        <div id="sh-shaped-section">
         <div class="shaped-layout">
           <div class="grid-wrap">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;">
@@ -1270,6 +2853,15 @@ const SCREENS = {
               </label>
             </div>
             <div class="key-list" id="sh-keys"></div>
+          </div>
+        </div>
+        </div>
+
+        <div id="sh-shapeless-section" hidden>
+          <div class="subsection-title">${t('common.ingredients')}</div>
+          <div class="ing-list" id="sl-list"></div>
+          <div class="list-toolbar">
+            <button type="button" class="btn btn-secondary" id="sl-add">${t('common.addIngredient')}</button>
           </div>
         </div>
 
@@ -1373,11 +2965,56 @@ const SCREENS = {
         syncBadges();
       });
 
+      const typeSelect = $('#sh-type');
+      const shapelessList = $('#sl-list');
+      function addShapelessIng(value = '', isTag = false) {
+        const row = document.createElement('div');
+        row.className = 'ing-row';
+        row.dataset.rowId = uid();
+        row.innerHTML = `
+          <label class="check" title="${escAttr(t('common.tagTitle'))}">
+            <input type="checkbox" class="sl-tag" ${isTag ? 'checked' : ''}>
+            <span class="tag-pill">#</span>
+          </label>
+          <input type="text" class="input mono sl-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+          <button type="button" class="btn-icon sl-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.delIngredient'))}">&times;</button>
+        `;
+        row.insertBefore(moveControls(shapelessList, row), row.querySelector('.sl-del'));
+        row.querySelector('.sl-del').addEventListener('click', () => {
+          row.remove();
+          if (!shapelessList.children.length) addShapelessIng();
+        });
+        shapelessList.appendChild(row);
+      }
+      addShapelessIng();
+      addShapelessIng();
+      $('#sl-add').addEventListener('click', () => addShapelessIng());
+
+      function syncCraftingType() {
+        const shapedMode = typeSelect.value !== 'shapeless';
+        $('#sh-shaped-section').hidden = !shapedMode;
+        $('#sh-shapeless-section').hidden = shapedMode;
+      }
+      typeSelect.addEventListener('change', syncCraftingType);
+      syncCraftingType();
+
       $('#sh-generate').addEventListener('click', () => {
         const out = $('#sh-out').value.trim();
         const qtyRaw = $('#sh-qty').value.trim();
         const qty = qtyRaw === '' ? '1' : qtyRaw;
         if (!out) { showToast(t('shaped.errOut'), 'error'); $('#sh-out').focus(); return; }
+
+        if (typeSelect.value === 'shapeless') {
+          const items = [];
+          $$('.ing-row', shapelessList).forEach(row => {
+            const val = row.querySelector('.sl-val').value.trim().replace(/^#/, '');
+            const isTag = row.querySelector('.sl-tag').checked;
+            if (val) items.push(`      '${isTag ? '#' : ''}${esc(val)}'`);
+          });
+          if (!items.length) { showToast(t('common.errIngredients'), 'error'); return; }
+          generateAndCopy(`  event.shapeless(\n    Item.of('${esc(out)}', ${qty}),\n    [\n${items.join(',\n')}\n    ]\n  )`);
+          return;
+        }
 
         const rows = [0,1,2].map(r => `'${grid[r][0]}${grid[r][1]}${grid[r][2]}'`);
         const pairs = [];
@@ -1404,6 +3041,16 @@ const SCREENS = {
       });
 
       bindExample('sh-example', 'sh-generate', () => {
+        if (typeSelect.value === 'shapeless') {
+          $('#sh-out').value = 'minecraft:crafting_table';
+          $('#sh-qty').value = '1';
+          const rows = $$('.ing-row', shapelessList);
+          rows[0].querySelector('.sl-val').value = 'minecraft:oak_planks';
+          rows[0].querySelector('.sl-tag').checked = false;
+          rows[1].querySelector('.sl-val').value = 'minecraft:stick';
+          rows[1].querySelector('.sl-tag').checked = false;
+          return;
+        }
         $('#sh-out').value = 'minecraft:chest';
         $('#sh-qty').value = '1';
         $('#sh-key-A').value = 'minecraft:stick';
@@ -2539,13 +4186,19 @@ function fieldPath(el, root) {
 }
 
 const DYNAMIC_LISTS = [
+  { list: '#sl-list', item: '.ing-row', add: '#sl-add' },
   { list: '#mx-list', item: '.ing-row', add: '#mx-add' },
   { list: '#cp-list', item: '.ing-row', add: '#cp-add' },
   { list: '#cr-primary-list', item: '.output-card', add: '#cr-add-primary' },
   { list: '#cr-secondary-list', item: '.output-card', add: '#cr-add-secondary' },
   { list: '#sp-list', item: '.output-row', add: '#sp-add' },
   { list: '#ha-list', item: '.output-row', add: '#ha-add' },
-  { list: '#sq-steps', item: '.step-row', add: '#sq-add-step' }
+  { list: '#sq-steps', item: '.step-row', add: '#sq-add-step' },
+  { list: '#ae-transform-list', item: '.ing-row', add: '#ae-transform-add' },
+  { list: '#fwa-inputs', item: '.fw-fluid-row', add: '#fwa-add' },
+  { list: '#fwmd-reagents', item: '.fw-reagent-row', add: '#fwmd-add' },
+  { list: '#fwem-reagents', item: '.fw-ing-row', add: '#fwem-add' },
+  { list: '#fwwt-leftovers', item: '.fw-item-row', add: '#fwwt-add' }
 ];
 
 function captureFormState() {
@@ -2612,6 +4265,7 @@ function restoreFormState(snapshot) {
   const failToggle = $('#sq-fail-toggle');
   if (failToggle) failToggle.dispatchEvent(new Event('change'));
   $$('.sq-type', root).forEach(sel => sel.dispatchEvent(new Event('change')));
+  $$('.js-sync-visibility', root).forEach(el => el.dispatchEvent(new Event('change')));
 }
 
 function clearCurrentScreen() {

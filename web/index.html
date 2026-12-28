@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KubeJS Master Tool</title>
-  <meta name="description" content="Gerador de receitas KubeJS para Minecraft (Create e vanilla).">
+  <meta name="description" content="Gerador de receitas KubeJS para Minecraft (vanilla, Create, Mekanism, Applied Energistics 2 e ForgeWeave).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,10 +22,7 @@
       </div>
       <nav class="nav" id="nav" aria-label="Tipos de receita" data-i18n-aria="nav.aria">
         <button class="nav-item active" data-screen="shaped" style="--accent: var(--green)">
-          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.shaped.label">Shaped</span><span class="nav-hint" data-i18n="nav.shaped.hint">Bancada</span>
-        </button>
-        <button class="nav-item" data-screen="shapeless" style="--accent: var(--green)">
-          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.shapeless.label">Shapeless</span><span class="nav-hint" data-i18n="nav.shapeless.hint">Bancada</span>
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.shaped.label">Crafting Table</span><span class="nav-hint" data-i18n="nav.shaped.hint">Vanilla</span>
         </button>
         <button class="nav-item" data-screen="furnace" style="--accent: var(--orange)">
           <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.furnace.label">Fornalha</span><span class="nav-hint" data-i18n="nav.furnace.hint">Smelting</span>
@@ -78,6 +75,79 @@
         <button class="nav-item" data-screen="sequenced" style="--accent: var(--orange)">
           <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.sequenced.label">Sequenced</span><span class="nav-hint" data-i18n="nav.sequenced.hint">Assembly</span>
         </button>
+        <div class="nav-section" data-i18n="nav.mek.section">Mekanism</div>
+        <button class="nav-item" data-screen="mekEnriching" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekEnriching.label">Enriching</span><span class="nav-hint" data-i18n="nav.mekEnriching.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekCrushing" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekCrushing.label">Crushing</span><span class="nav-hint" data-i18n="nav.mekCrushing.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekSmelting" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekSmelting.label">Smelting</span><span class="nav-hint" data-i18n="nav.mekSmelting.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekCombining" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekCombining.label">Combining</span><span class="nav-hint" data-i18n="nav.mekCombining.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekCompressing" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekCompressing.label">Compressing</span><span class="nav-hint" data-i18n="nav.mekCompressing.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekPurifying" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekPurifying.label">Purifying</span><span class="nav-hint" data-i18n="nav.mekPurifying.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekInjecting" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekInjecting.label">Injecting</span><span class="nav-hint" data-i18n="nav.mekInjecting.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekInfuser" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekInfuser.label">Infuser</span><span class="nav-hint" data-i18n="nav.mekInfuser.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekSawing" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekSawing.label">Sawmill</span><span class="nav-hint" data-i18n="nav.mekSawing.hint">Mekanism</span>
+        </button>
+        <div class="nav-section" data-i18n="nav.ae2.section">Applied Energistics 2</div>
+        <button class="nav-item" data-screen="aeCharger" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.aeCharger.label">Charger</span><span class="nav-hint" data-i18n="nav.aeCharger.hint">AE2</span>
+        </button>
+        <button class="nav-item" data-screen="aeInscriber" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.aeInscriber.label">Inscriber</span><span class="nav-hint" data-i18n="nav.aeInscriber.hint">AE2</span>
+        </button>
+        <button class="nav-item" data-screen="aeTransform" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.aeTransform.label">Transform</span><span class="nav-hint" data-i18n="nav.aeTransform.hint">AE2</span>
+        </button>
+        <button class="nav-item" data-screen="aeEntropy" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.aeEntropy.label">Entropy</span><span class="nav-hint" data-i18n="nav.aeEntropy.hint">AE2</span>
+        </button>
+        <button class="nav-item" data-screen="aeMatterCannon" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.aeMatterCannon.label">Matter Cannon</span><span class="nav-hint" data-i18n="nav.aeMatterCannon.hint">AE2</span>
+        </button>
+        <div class="nav-section" data-i18n="nav.fw.section">ForgeWeave</div>
+        <button class="nav-item" data-screen="fwMelting" style="--accent: var(--orange)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.fwMelting.label">Fusão</span><span class="nav-hint" data-i18n="nav.fwMelting.hint">ForgeWeave</span>
+        </button>
+        <button class="nav-item" data-screen="fwCasting" style="--accent: var(--orange)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.fwCasting.label">Fundição</span><span class="nav-hint" data-i18n="nav.fwCasting.hint">ForgeWeave</span>
+        </button>
+        <button class="nav-item" data-screen="fwAlloy" style="--accent: var(--orange)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.fwAlloy.label">Ligas</span><span class="nav-hint" data-i18n="nav.fwAlloy.hint">ForgeWeave</span>
+        </button>
+        <button class="nav-item" data-screen="fwFuel" style="--accent: var(--orange)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.fwFuel.label">Combustível</span><span class="nav-hint" data-i18n="nav.fwFuel.hint">ForgeWeave</span>
+        </button>
+        <button class="nav-item" data-screen="fwEntityMelting" style="--accent: var(--orange)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.fwEntityMelting.label">Entidades</span><span class="nav-hint" data-i18n="nav.fwEntityMelting.hint">ForgeWeave</span>
+        </button>
+        <button class="nav-item" data-screen="fwCoreTransform" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.fwCoreTransform.label">Núcleos</span><span class="nav-hint" data-i18n="nav.fwCoreTransform.hint">ForgeWeave</span>
+        </button>
+        <button class="nav-item" data-screen="fwModifier" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.fwModifier.label">Modificadores</span><span class="nav-hint" data-i18n="nav.fwModifier.hint">ForgeWeave</span>
+        </button>
+        <button class="nav-item" data-screen="fwEmbossing" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.fwEmbossing.label">Gravação</span><span class="nav-hint" data-i18n="nav.fwEmbossing.hint">ForgeWeave</span>
+        </button>
+        <button class="nav-item" data-screen="fwWorktable" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.fwWorktable.label">Bancada mod.</span><span class="nav-hint" data-i18n="nav.fwWorktable.hint">ForgeWeave</span>
+        </button>
+        <div class="nav-section" data-i18n="nav.util.section">Utilitário</div>
         <button class="nav-item" data-screen="remove" style="--accent: var(--red)">
           <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.remove.label">Remover</span><span class="nav-hint" data-i18n="nav.remove.hint">Receita</span>
         </button>
@@ -88,8 +158,8 @@
       <header class="topbar">
         <div>
           <p class="eyebrow" data-i18n="topbar.eyebrow">KubeJS recipe builder</p>
-          <h1 id="screen-title">Receita Shaped <span class="title-accent">(Bancada)</span></h1>
-          <p class="topbar-desc" id="screen-desc">Monte a grade 3x3 e gere o código <code>event.shaped</code>.</p>
+          <h1 id="screen-title">Receita Crafting Table <span class="title-accent">(Vanilla)</span></h1>
+          <p class="topbar-desc" id="screen-desc">Gere receitas <code>event.shaped</code> ou <code>event.shapeless</code> na mesma tela.</p>
         </div>
         <div class="topbar-right">
           <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="lang.label">

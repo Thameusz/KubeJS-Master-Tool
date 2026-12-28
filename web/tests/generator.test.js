@@ -390,7 +390,7 @@ const $ = (sel) => ctx.document.querySelector(sel);
 const $$ = (sel) => ctx.document.querySelectorAll(sel);
 
 check('app.js parses and initializes', () => {
-  assert.strictEqual($('#screen-title').textContent.trim(), 'Receita Shaped (Bancada)');
+  assert.strictEqual($('#screen-title').textContent.trim(), 'Receita Crafting Table (Vanilla)');
 });
 
 check('PT/EN translation keys match', () => {
@@ -406,6 +406,7 @@ check('every nav item has a screen, translations, example, generate and clear bu
   const I18N = app('I18N');
   const screens = $$('.nav-item').map(b => b.dataset.screen);
   assert(!screens.includes('emptying'), 'Emptying screen should be removed');
+  assert(!screens.includes('shapeless'), 'Shapeless must be merged into the Crafting Table tab');
   const def = SCREENS[screens[0]];
   assert(def, 'SCREENS must be defined');
   for (const key of screens) {
@@ -425,7 +426,6 @@ function clickExampleFor(screenKey) {
 
 const expectedMethods = {
   shaped: 'event.shaped(',
-  shapeless: 'event.shapeless(',
   furnace: 'event.smelting(',
   blasting: 'event.blasting(',
   stonecutting: 'event.stonecutting(',
@@ -446,7 +446,7 @@ const expectedMethods = {
   remove: 'event.remove('
 };
 
-check('all 20 screens generate valid KubeJS snippets (PT)', () => {
+check('all 19 vanilla/Create screens generate valid KubeJS snippets (PT)', () => {
   for (const [key, method] of Object.entries(expectedMethods)) {
     const code = clickExampleFor(key);
     assert(code.includes(method), `${key}: expected ${method}, got:\n${code}\ntoast: ${$('#toast-msg').textContent}`);
@@ -456,7 +456,7 @@ check('all 20 screens generate valid KubeJS snippets (PT)', () => {
   }
 });
 
-check('all 20 screens generate valid KubeJS snippets (EN)', () => {
+check('all 19 vanilla/Create screens generate valid KubeJS snippets (EN)', () => {
   $('.lang-btn[data-lang="en"]').click();
   for (const [key, method] of Object.entries(expectedMethods)) {
     const code = clickExampleFor(key);
@@ -473,6 +473,39 @@ check('Shaped key # toggle generates tag', () => {
   $('#sh-generate').click();
   assert($('#code-output-text').textContent.includes("A: '#minecraft:stick'"));
   $('#sh-tag-A').checked = false;
+});
+
+check('Crafting Table switches between shaped and shapeless and preserves drafts', () => {
+  const shapedCode = clickExampleFor('shaped');
+  assert(shapedCode.includes('event.shaped('));
+  $('#sh-type').value = 'shapeless';
+  $('#sh-type').dispatchEvent(new ctx.Event('change'));
+  assert.strictEqual($('#sh-shaped-section').hidden, true);
+  assert.strictEqual($('#sh-shapeless-section').hidden, false);
+  const shapelessCode = clickExampleFor('shaped');
+  assert(shapelessCode.includes('event.shapeless('));
+  assert(shapelessCode.includes("'minecraft:oak_planks'"));
+  assert(shapelessCode.includes("'minecraft:stick'"));
+
+  $('#sl-add').click();
+  const rows = $$('#sl-list .ing-row');
+  rows[rows.length - 1].querySelector('.sl-val').value = 'minecraft:string';
+  app('saveDraft("shaped")');
+  $('.nav-item[data-screen="furnace"]').click();
+  $('.nav-item[data-screen="shaped"]').click();
+  assert.strictEqual($('#sh-type').value, 'shapeless');
+  assert.strictEqual($('#sh-shapeless-section').hidden, false);
+  assert.strictEqual($$('#sl-list .ing-row').length, 3);
+  assert.strictEqual($$('#sl-list .ing-row')[2].querySelector('.sl-val').value, 'minecraft:string');
+  $('#sh-generate').click();
+  assert($('#code-output-text').textContent.includes("'minecraft:string'"));
+});
+
+check('legacy Shapeless entries remain loadable after the tab merge', () => {
+  app('renderScreen("shapeless")');
+  $('.actions .btn-secondary').click();
+  assert($('#code-output-text').textContent.includes('event.shapeless('));
+  $('.nav-item[data-screen="shaped"]').click();
 });
 
 check('validation rejects bad IDs, quantities, chances and amounts', () => {
@@ -622,6 +655,430 @@ check('history filter narrows entries by recipe type', () => {
   $('.lang-btn[data-lang="pt"]').click();
   $('#btn-history-clear').click();
   assert.strictEqual($('#history-filter').value, 'all');
+});
+
+/* ------------------------------------------------------------------ */
+/* ForgeWeave tests                                                    */
+/* ------------------------------------------------------------------ */
+const expectedRegistries = {
+  fwMelting: 'forgeweave:melting_recipe',
+  fwCasting: 'forgeweave:casting_recipe',
+  fwAlloy: 'forgeweave:alloy_recipe',
+  fwFuel: 'forgeweave:smeltery_fuel',
+  fwEntityMelting: 'forgeweave:entity_melting_recipe',
+  fwCoreTransform: 'forgeweave:core_transform_recipe',
+  fwModifier: 'forgeweave:modifier_recipe',
+  fwEmbossing: 'forgeweave:embossing_recipe',
+  fwWorktable: 'forgeweave:worktable_recipe'
+};
+
+check('all 9 ForgeWeave screens generate valid registry snippets (PT/EN)', () => {
+  const navKeys = $$('.nav-item').map(b => b.dataset.screen);
+  assert.strictEqual(Object.keys(expectedRegistries).length, 9);
+  for (const key of Object.keys(expectedRegistries)) assert(navKeys.includes(key), `missing nav item: ${key}`);
+  for (const [langCode, clearLabel] of [['pt', 'Limpar'], ['en', 'Clear']]) {
+    $(`.lang-btn[data-lang="${langCode}"]`).click();
+    for (const [key, reg] of Object.entries(expectedRegistries)) {
+      const code = clickExampleFor(key);
+      assert(code.startsWith(`ServerEvents.registry('${reg}', event => {\n`), `${key} (${langCode}): wrong registry block:\n${code}`);
+      assert(code.includes("\n  event.createFromJson('mypack:"), `${key} (${langCode}): missing createFromJson`);
+      assert(!/\bundefined\b|\bNaN\b/.test(code), `${key} (${langCode}): invalid value in generated code`);
+      assert.doesNotThrow(() => new vm.Script(code), `${key} (${langCode}): invalid JavaScript`);
+      assert.strictEqual($('.actions .js-clear-screen').textContent.trim(), clearLabel, `${key}: missing Clear button`);
+    }
+  }
+  $('.lang-btn[data-lang="pt"]').click();
+});
+
+check('ForgeWeave melting handles tags, ore flags, temperature and byproduct', () => {
+  const code = clickExampleFor('fwMelting');
+  assert(code.includes("input: { tag: 'c:ingots/mythril' }"));
+  assert(code.includes('temperature: 1200'));
+  assert(!code.includes('byproduct:'));
+  assert(!code.includes('ore: true'));
+  $('#fwm-tag').checked = false;
+  $('#fwm-yield').value = 'processed_ore';
+  $('#fwm-bp-fluid').value = 'forgeweave:steam';
+  $('#fwm-bp-amount').value = '30';
+  $('#fwm-generate').click();
+  const next = $('#code-output-text').textContent;
+  assert(next.includes("input: { item: 'c:ingots/mythril' }"));
+  assert(next.includes('processed_ore: true'));
+  assert(!next.includes('\n  ore: true'));
+  assert(next.includes("byproduct: { fluid: 'forgeweave:steam', amount: 30 }"));
+  assert.doesNotThrow(() => new vm.Script(next));
+  // Partial byproduct is rejected
+  $('#fwm-bp-amount').value = '';
+  $('#fwm-generate').click();
+  assert.strictEqual($('#fwm-bp-amount').classList.contains('input-error'), false);
+  assert($('#toast-msg').textContent.length > 0);
+});
+
+check('ForgeWeave casting handles stations, common_tag results and optional flags', () => {
+  clickExampleFor('fwCasting');
+  $('#fwc-station').value = 'basin';
+  $('#fwc-cast').value = '';
+  $('#fwc-fluid').value = '';
+  $('#fwc-result').value = '';
+  $('#fwc-tags').value = 'c:ingots/lead, c:ingots/aluminum';
+  $('#fwc-prefer').value = 'mekanism, create';
+  $('#fwc-consumes').checked = true;
+  $('#fwc-result-in-input').checked = true;
+  $('#fwc-priority').value = '-2';
+  $('#fwc-generate').click();
+  const code = $('#code-output-text').textContent;
+  assert(code.includes("station: 'basin'"), code);
+  assert(!code.includes('\n    cast:'));
+  assert(!code.includes('\n    fluid:'));
+  assert(code.includes("common_tag: ['c:ingots/lead', 'c:ingots/aluminum']"));
+  assert(code.includes("prefer: ['mekanism', 'create']"));
+  assert(code.includes('consumes_cast: true'));
+  assert(code.includes('result_in_input: true'));
+  assert(code.includes('priority: -2'));
+  assert.doesNotThrow(() => new vm.Script(code));
+});
+
+check('ForgeWeave alloy requires two distinct input fluids', () => {
+  const before = clickExampleFor('fwAlloy');
+  $('#fwa-out-fluid').value = 'forgeweave:molten_copper';
+  $('#fwa-generate').click();
+  assert.strictEqual($('#code-output-text').textContent.trim(), before);
+  $('#fwa-out-fluid').value = 'forgeweave:molten_brass';
+  $('#fwa-generate').click();
+  const code = $('#code-output-text').textContent;
+  assert(code.includes("inputs: [\n"));
+  assert(code.includes("result: { fluid: 'forgeweave:molten_brass', amount: 288 }"));
+  assert.doesNotThrow(() => new vm.Script(code));
+});
+
+check('ForgeWeave modifier, embossing and worktable emit codec-faithful fields', () => {
+  const mod = clickExampleFor('fwModifier');
+  assert(mod.includes('reagents: [\n'));
+  assert(mod.includes("ingredient: { item: 'minecraft:redstone_block' }"));
+  assert(mod.includes('units: 9'));
+  assert(mod.includes('max_level: 250'));
+  $('#fwmd-cost-levels').value = '1, 2, 4';
+  $('#fwmd-require-all').checked = true;
+  $('#fwmd-generate').click();
+  const mod2 = $('#code-output-text').textContent;
+  assert(mod2.includes('cost_per_level: [1, 2, 4]'));
+  assert(mod2.includes('require_all_reagents: true'));
+  assert.doesNotThrow(() => new vm.Script(mod2));
+
+  const emb = clickExampleFor('fwEmbossing');
+  assert(emb.includes("reagents: [\n      { item: 'forgeweave:green_slime_crystal' }"));
+  assert.doesNotThrow(() => new vm.Script(emb));
+
+  const wt = clickExampleFor('fwWorktable');
+  assert(wt.includes("kind: 'remove'"));
+  assert(wt.includes("input: { item: 'minecraft:wet_sponge' }"));
+  assert(wt.includes('leftovers:'));
+  assert(wt.includes("{ id: 'minecraft:sponge' }"));
+  $('#fwwt-kind').value = 'sort';
+  $('#fwwt-leftovers .fw-lo-item').value = '';
+  $('#fwwt-generate').click();
+  const wt2 = $('#code-output-text').textContent;
+  assert(wt2.includes("kind: 'sort'"));
+  assert(!wt2.includes('leftovers:'));
+  assert.doesNotThrow(() => new vm.Script(wt2));
+});
+
+check('ForgeWeave validation rejects invalid entity lists and integers', () => {
+  clickExampleFor('fwEntityMelting');
+  $('#fwe-entities').value = 'blaze';
+  $('#fwe-generate').click();
+  assert($('#fwe-entities').classList.contains('input-error'));
+  $('#fwe-entities').value = 'minecraft:blaze, minecraft:magma_cube';
+  $('#fwe-generate').click();
+  assert($('#code-output-text').textContent.includes("entities: ['minecraft:blaze', 'minecraft:magma_cube']"));
+
+  clickExampleFor('fwCasting');
+  $('#fwc-priority').value = 'abc';
+  $('#fwc-generate').click();
+  assert($('#fwc-priority').classList.contains('input-error'));
+  $('#fwc-priority').value = '';
+});
+
+check('ForgeWeave dynamic lists survive draft restore', () => {
+  ctx.localStorage.clear();
+  const cases = [
+    ['fwAlloy', '#fwa-inputs', '#fwa-add', '.fw-fluid-row', '.fw-in-fluid'],
+    ['fwModifier', '#fwmd-reagents', '#fwmd-add', '.fw-reagent-row', '.fw-re-ing'],
+    ['fwEmbossing', '#fwem-reagents', '#fwem-add', '.fw-ing-row', '.fw-em-ing'],
+    ['fwWorktable', '#fwwt-leftovers', '#fwwt-add', '.fw-item-row', '.fw-lo-item']
+  ];
+  for (const [screen, list, add, row, input] of cases) {
+    $(`.nav-item[data-screen="${screen}"]`).click();
+    const initial = $$(row, $(list)).length;
+    $(add).click();
+    const rows = $$(row, $(list));
+    assert.strictEqual(rows.length, initial + 1, `${screen}: add row failed`);
+    rows[rows.length - 1].querySelector(input).value = 'minecraft:iron_ingot';
+    app(`saveDraft(${JSON.stringify(screen)})`);
+    const snapshot = app('loadDraft(currentScreen)');
+    assert.strictEqual(snapshot.lists[list], initial + 1, `${screen}: row count not captured`);
+    $('.nav-item[data-screen="shaped"]').click();
+    $(`.nav-item[data-screen="${screen}"]`).click();
+    const restored = $$(row, $(list));
+    assert.strictEqual(restored.length, initial + 1, `${screen}: row count not restored`);
+    assert.strictEqual(restored[restored.length - 1].querySelector(input).value, 'minecraft:iron_ingot', `${screen}: row value not restored`);
+  }
+});
+
+check('ForgeWeave requires positive integer amounts and normalizes # tags', () => {
+  const before = clickExampleFor('fwFuel');
+  $('#fwf-amount').value = '1.5';
+  $('#fwf-generate').click();
+  assert($('#fwf-amount').classList.contains('input-error'));
+  assert.strictEqual($('#code-output-text').textContent.trim(), before);
+
+  clickExampleFor('fwMelting');
+  $('#fwm-in').value = '#c:ingots/mythril';
+  $('#fwm-tag').checked = true;
+  $('#fwm-generate').click();
+  assert($('#code-output-text').textContent.includes("input: { tag: 'c:ingots/mythril' }"));
+});
+
+check('script builder groups ForgeWeave entries by registry and supports editing', () => {
+  ctx.localStorage.clear();
+  clickExampleFor('shaped');
+  $('#btn-add-script').click();
+  clickExampleFor('fwMelting');
+  $('#btn-add-script').click();
+  clickExampleFor('fwMelting');
+  $('#fwm-id').value = 'mypack:molten_gold';
+  $('#fwm-generate').click();
+  $('#btn-add-script').click();
+  clickExampleFor('fwCasting');
+  $('#btn-add-script').click();
+  clickExampleFor('furnace');
+  $('#btn-add-script').click();
+
+  const built = app('buildScript()');
+  assert.doesNotThrow(() => new vm.Script(built), 'combined script must be valid JavaScript');
+  assert.strictEqual(built.split('ServerEvents.recipes(event => {').length - 1, 2);
+  assert.strictEqual(built.split("ServerEvents.registry('forgeweave:melting_recipe', event => {").length - 1, 1);
+  assert.strictEqual(built.split("ServerEvents.registry('forgeweave:casting_recipe', event => {").length - 1, 1);
+  const meltingBlock = built.split("ServerEvents.registry('forgeweave:melting_recipe', event => {\n")[1].split('\n})')[0];
+  assert.strictEqual(meltingBlock.split("event.createFromJson('mypack:").length - 1, 2);
+  assert(built.indexOf("ServerEvents.registry('forgeweave:casting_recipe'") > built.indexOf("ServerEvents.registry('forgeweave:melting_recipe'"));
+
+  const entries = app('loadScript()');
+  assert.strictEqual(entries.length, 5);
+  assert.strictEqual(entries[1].registry, 'forgeweave:melting_recipe');
+  assert(!entries[1].code.startsWith('ServerEvents.registry'), 'stored entry must not include the wrapper');
+
+  // Update a ForgeWeave entry in place
+  app('startEditScriptItem(' + JSON.stringify(entries[1].id) + ')');
+  assert.strictEqual(app('currentScreen'), 'fwMelting');
+  assert($('#code-output-text').textContent.startsWith("ServerEvents.registry('forgeweave:melting_recipe'"));
+  $('#fwm-fluid').value = 'forgeweave:molten_gold';
+  $('#fwm-generate').click();
+  $('#btn-add-script').click();
+  const updated = app('loadScript()');
+  assert.strictEqual(updated.length, 5);
+  assert.strictEqual(updated[1].id, entries[1].id);
+  assert(updated[1].code.includes('forgeweave:molten_gold'));
+  assert.doesNotThrow(() => new vm.Script(app('buildScript()')));
+  app('cancelScriptEdit()');
+});
+
+check('ForgeWeave entries appear in history and history filter', () => {
+  ctx.localStorage.clear();
+  clickExampleFor('fwFuel');
+  clickExampleFor('shaped');
+  $('#btn-history').click();
+  assert.strictEqual($$('#history-list .history-item').length, 2);
+  $('[data-screen="fwFuel"]').click();
+  const opts = $$('#history-filter option').map(o => o.getAttribute('value'));
+  assert(opts.includes('fwFuel'));
+  $('#history-filter').value = 'fwFuel';
+  $('#history-filter').dispatchEvent(new ctx.Event('change'));
+  assert.strictEqual($$('#history-list .history-item').length, 1);
+  assert($('#history-list .history-item-code').textContent.includes("ServerEvents.registry('forgeweave:smeltery_fuel'"));
+  $('#btn-history-clear').click();
+});
+
+/* ------------------------------------------------------------------ */
+/* Mekanism and Applied Energistics 2 tests                            */
+/* ------------------------------------------------------------------ */
+const expectedMekanism = {
+  mekEnriching: 'enriching',
+  mekCrushing: 'crushing',
+  mekSmelting: 'smelting',
+  mekCombining: 'combining',
+  mekCompressing: 'compressing',
+  mekPurifying: 'purifying',
+  mekInjecting: 'injecting',
+  mekInfuser: 'metallurgic_infusing',
+  mekSawing: 'sawing'
+};
+
+check('all 9 Mekanism screens generate valid recipes (PT/EN)', () => {
+  for (const langCode of ['pt', 'en']) {
+    $(`.lang-btn[data-lang="${langCode}"]`).click();
+    for (const [key, method] of Object.entries(expectedMekanism)) {
+      const code = clickExampleFor(key);
+      const expected = `event.recipes.mekanism.${method}(`;
+      assert(code.includes(expected), `${key} (${langCode}): expected ${expected}, got:\n${code}\ntoast: ${$('#toast-msg').textContent}`);
+      assert(!/\bundefined\b|\bNaN\b/.test(code), `${key} (${langCode}): invalid generated value`);
+      assert.doesNotThrow(() => new vm.Script(`ServerEvents.recipes(event => {\n${code}\n})`), `${key} (${langCode}): invalid JavaScript`);
+    }
+  }
+  $('.lang-btn[data-lang="pt"]').click();
+});
+
+check('Mekanism supports sized tags, chemical per-tick usage and sawmill variants', () => {
+  clickExampleFor('mekEnriching');
+  $('#mek-enriching-input-tag').checked = true;
+  $('#mek-enriching-input-qty').value = '3';
+  $('#mek-enriching-generate').click();
+  assert($('#code-output-text').textContent.includes("'3x #minecraft:gravel'"));
+
+  clickExampleFor('mekInfuser');
+  assert($('#code-output-text').textContent.includes("'20x mekanism:gold'"));
+  $('#mek-infuser-chemical-tag').checked = true;
+  $('#mek-infuser-per-tick').checked = true;
+  $('#mek-infuser-generate').click();
+  const infuser = $('#code-output-text').textContent;
+  assert(infuser.includes("'20x #mekanism:gold'"));
+  assert(infuser.includes('true'));
+  assert.doesNotThrow(() => new vm.Script(infuser));
+
+  const both = clickExampleFor('mekSawing');
+  assert(both.includes("Item.of('minecraft:oak_planks', 6)"));
+  assert(both.includes("Item.of('mekanism:sawdust', 1)"));
+  assert(both.includes('0.25'));
+  $('#mek-sawing-out').value = '';
+  $('#mek-sawing-generate').click();
+  const secondaryOnly = $('#code-output-text').textContent;
+  assert(!secondaryOnly.includes("Item.of('minecraft:oak_planks'"));
+  assert(secondaryOnly.includes("Item.of('mekanism:sawdust', 1),\n    0.25,"));
+  $('#mek-sawing-chance').value = '1';
+  $('#mek-sawing-generate').click();
+  assert.strictEqual($('#code-output-text').textContent, secondaryOnly);
+  $('#mek-sawing-chance').value = '0';
+  $('#mek-sawing-generate').click();
+  assert.strictEqual($('#code-output-text').textContent, secondaryOnly);
+  $('#mek-sawing-out').value = 'minecraft:oak_planks';
+  $('#mek-sawing-secondary-out').value = '';
+  $('#mek-sawing-generate').click();
+  const mainOnly = $('#code-output-text').textContent;
+  assert(mainOnly.includes("Item.of('minecraft:oak_planks', 6)"));
+  assert(!mainOnly.includes('0.25'));
+});
+
+const expectedAE2 = {
+  aeCharger: 'charger',
+  aeInscriber: 'inscriber',
+  aeTransform: 'transform',
+  aeEntropy: 'entropy',
+  aeMatterCannon: 'matter_cannon'
+};
+
+check('all 5 AE2 screens generate native JSON recipes (PT/EN)', () => {
+  for (const langCode of ['pt', 'en']) {
+    $(`.lang-btn[data-lang="${langCode}"]`).click();
+    for (const [key, type] of Object.entries(expectedAE2)) {
+      const code = clickExampleFor(key);
+      assert(code.includes('event.custom('), `${key} (${langCode}): missing event.custom`);
+      assert(code.includes(`type: 'ae2:${type}'`), `${key} (${langCode}): wrong recipe type:\n${code}\ntoast: ${$('#toast-msg').textContent}`);
+      assert(!/\bundefined\b|\bNaN\b/.test(code), `${key} (${langCode}): invalid generated value`);
+      assert.doesNotThrow(() => new vm.Script(`ServerEvents.recipes(event => {\n${code}\n})`), `${key} (${langCode}): invalid JavaScript`);
+    }
+  }
+  $('.lang-btn[data-lang="pt"]').click();
+});
+
+check('AE2 charger, inscriber and matter cannon emit codec-faithful fields', () => {
+  clickExampleFor('aeCharger');
+  $('#ae-charger-tag').checked = true;
+  $('#ae-charger-out-qty').value = '2';
+  $('#ae-charger-generate').click();
+  const charger = $('#code-output-text').textContent;
+  assert(charger.includes("ingredient: { tag: 'ae2:certus_quartz_crystal' }"));
+  assert(charger.includes("result: { id: 'ae2:charged_certus_quartz_crystal', count: 2 }"));
+
+  const inscriber = clickExampleFor('aeInscriber');
+  assert(inscriber.includes("mode: 'press'"));
+  assert(inscriber.includes("middle: { item: 'minecraft:diamond' }"));
+  assert(inscriber.includes("top: { item: 'ae2:engineering_processor_press' }"));
+  assert(!inscriber.includes('bottom:'));
+  $('#ae-inscriber-bottom').value = 'ae2:printed_silicon';
+  $('#ae-inscriber-mode').value = 'inscribe';
+  $('#ae-inscriber-generate').click();
+  const withBottom = $('#code-output-text').textContent;
+  assert(withBottom.includes("mode: 'inscribe'"));
+  assert(withBottom.includes("bottom: { item: 'ae2:printed_silicon' }"));
+
+  clickExampleFor('aeMatterCannon');
+  $('#ae-matter-tag').checked = true;
+  $('#ae-matter-generate').click();
+  const ammo = $('#code-output-text').textContent;
+  assert(ammo.includes("ammo: { tag: 'minecraft:iron_ingot' }"));
+  assert(ammo.includes('weight: 6.5'));
+});
+
+check('AE2 transform and entropy handle circumstances, drops and dynamic drafts', () => {
+  const fluid = clickExampleFor('aeTransform');
+  assert(fluid.includes("type: 'fluid'"));
+  assert(fluid.includes("tag: 'minecraft:water'"));
+  assert(fluid.includes("result: { id: 'ae2:fluix_crystal', count: 2 }"));
+  $('#ae-transform-add').click();
+  const rows = $$('#ae-transform-list .ing-row');
+  rows[rows.length - 1].querySelector('.ae-tr-val').value = 'minecraft:amethyst_shard';
+  app('saveDraft("aeTransform")');
+  $('.nav-item[data-screen="aeCharger"]').click();
+  $('.nav-item[data-screen="aeTransform"]').click();
+  assert.strictEqual($$('#ae-transform-list .ing-row').length, 4);
+  assert.strictEqual($$('#ae-transform-list .ing-row')[3].querySelector('.ae-tr-val').value, 'minecraft:amethyst_shard');
+  $('#ae-transform-circumstance').value = 'explosion';
+  $('#ae-transform-circumstance').dispatchEvent(new ctx.Event('change'));
+  assert.strictEqual($('#ae-transform-fluid-field').hidden, true);
+  $('#ae-transform-generate').click();
+  const explosion = $('#code-output-text').textContent;
+  assert(explosion.includes("circumstance: { type: 'explosion' }"));
+  assert(!explosion.includes("tag: 'minecraft:water'"));
+  assert(explosion.includes("minecraft:amethyst_shard"));
+
+  const heat = clickExampleFor('aeEntropy');
+  assert(heat.includes("mode: 'heat'"));
+  assert(heat.includes('input: {'));
+  assert(heat.includes("block: { id: 'minecraft:cobblestone' }"));
+  assert(heat.includes('output: {'));
+  assert(heat.includes("block: { id: 'minecraft:stone' }"));
+  $('#ae-entropy-in-type').value = 'fluid';
+  $('#ae-entropy-in').value = 'minecraft:water';
+  $('#ae-entropy-out-type').value = 'drops';
+  $('#ae-entropy-out-type').dispatchEvent(new ctx.Event('change'));
+  $('#ae-entropy-out').value = 'minecraft:ice';
+  $('#ae-entropy-out-qty').value = '2';
+  $('#ae-entropy-mode').value = 'cool';
+  $('#ae-entropy-generate').click();
+  const drops = $('#code-output-text').textContent;
+  assert(drops.includes("mode: 'cool'"));
+  assert(drops.includes('input: {'));
+  assert(drops.includes("fluid: { id: 'minecraft:water' }"));
+  assert(drops.includes("drops: ["));
+  assert(drops.includes("{ id: 'minecraft:ice', count: 2 }"));
+});
+
+check('Mekanism and AE2 entries share the regular Script builder', () => {
+  ctx.localStorage.clear();
+  clickExampleFor('mekEnriching');
+  $('#btn-add-script').click();
+  clickExampleFor('aeCharger');
+  $('#btn-add-script').click();
+  clickExampleFor('shaped');
+  $('#btn-add-script').click();
+  const built = app('buildScript()');
+  assert.strictEqual((built.match(/ServerEvents\.recipes\(event => \{/g) || []).length, 1);
+  assert(built.includes('event.recipes.mekanism.enriching('));
+  assert(built.includes("type: 'ae2:charger'"));
+  assert(built.includes('event.shaped('));
+  assert(!built.includes('ServerEvents.registry'));
+  assert.doesNotThrow(() => new vm.Script(built));
+  assert.strictEqual(app('loadScript()').length, 3);
 });
 
 console.log(`\n${passed} tests passed.`);
