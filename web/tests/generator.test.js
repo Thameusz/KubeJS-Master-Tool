@@ -147,7 +147,7 @@ class FakeElement {
   set innerHTML(html) {
     this.childNodes = [];
     this._text = '';
-    for (const node of parseHTML(String(html))) {
+    for (const node of [...parseHTML(String(html))]) {
       if (typeof node === 'string') {
         const last = this.childNodes[this.childNodes.length - 1];
         if (typeof last === 'string') this.childNodes[this.childNodes.length - 1] += node;
@@ -576,6 +576,52 @@ check('script reorder and backup export/import work', () => {
   ctx.FileReader = class { readAsText() { this.result = 'not json'; this.onload(); } };
   app('importBackupFile({})');
   assert($('#toast-msg').textContent.length > 0);
+});
+
+check('editing a script recipe updates it in place without duplicating or reordering', () => {
+  ctx.localStorage.clear();
+  clickExampleFor('furnace');
+  $('#btn-add-script').click();
+  clickExampleFor('shaped');
+  $('#btn-add-script').click();
+  const ids = app('loadScript().map(e => e.id)');
+  const shapedCode = app('loadScript()[1].code');
+  app('startEditScriptItem(' + JSON.stringify(ids[0]) + ')');
+  assert.strictEqual(app('currentScreen'), 'furnace');
+  assert.strictEqual($('#btn-add-script span[data-i18n]').textContent, 'Atualizar no script');
+  assert.strictEqual($('#btn-cancel-edit').hidden, false);
+  $('#fu-out').value = 'minecraft:gold_ingot';
+  $('#fu-generate').click();
+  $('#btn-add-script').click();
+  const list = app('loadScript()');
+  assert.strictEqual(list.length, 2);
+  assert.strictEqual(list[0].id, ids[0]);
+  assert(list[0].code.includes('minecraft:gold_ingot'));
+  assert.strictEqual(list[1].code, shapedCode);
+  assert.strictEqual($('#btn-add-script span[data-i18n]').textContent, 'Adicionar ao script');
+  assert.strictEqual($('#btn-cancel-edit').hidden, true);
+  app('startEditScriptItem(' + JSON.stringify(ids[1]) + ')');
+  app('cancelScriptEdit()');
+  assert.strictEqual($('#btn-add-script span[data-i18n]').textContent, 'Adicionar ao script');
+});
+
+check('history filter narrows entries by recipe type', () => {
+  ctx.localStorage.clear();
+  clickExampleFor('shaped');
+  clickExampleFor('furnace');
+  $('#fu-out').value = 'minecraft:gold_ingot';
+  $('#fu-generate').click();
+  $('#btn-history').click();
+  assert.strictEqual($$('#history-list .history-item').length, 3);
+  assert.strictEqual($$('#history-filter option').length, 3);
+  $('#history-filter').value = 'furnace';
+  $('#history-filter').dispatchEvent(new ctx.Event('change'));
+  assert.strictEqual($$('#history-list .history-item').length, 2);
+  $('.lang-btn[data-lang="en"]').click();
+  assert.strictEqual($$('#history-list .history-item').length, 2);
+  $('.lang-btn[data-lang="pt"]').click();
+  $('#btn-history-clear').click();
+  assert.strictEqual($('#history-filter').value, 'all');
 });
 
 console.log(`\n${passed} tests passed.`);

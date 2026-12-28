@@ -57,10 +57,18 @@ const I18N = {
     'script.exported': 'Backup exportado.',
     'script.imported': 'Backup importado.',
     'script.importError': 'Não foi possível importar o backup.',
+    'script.edit': 'Editar',
+    'script.update': 'Atualizar no script',
+    'script.updated': 'Receita atualizada no script.',
+    'script.cancelEdit': 'Cancelar edição',
+    'script.editUnavailable': 'Não há dados salvos para editar esta receita.',
     'history.title': 'Histórico',
     'history.clear': 'Limpar',
     'history.load': 'Carregar',
     'history.empty': 'Nenhuma receita gerada.',
+    'history.filter': 'Filtrar por tipo',
+    'history.filterAll': 'Todos os tipos',
+    'history.filterEmpty': 'Nenhuma receita desse tipo.',
     'history.pin': 'Fixar',
     'history.unpin': 'Desafixar',
     'nav.compacting.label': 'Compacting', 'nav.compacting.hint': 'Create',
@@ -69,7 +77,7 @@ const I18N = {
     'nav.itemApplication.label': 'Item Application', 'nav.itemApplication.hint': 'Create',
     'nav.shapeless.label': 'Shapeless', 'nav.shapeless.hint': 'Bancada',
     'nav.stonecutting.label': 'Stonecutting', 'nav.stonecutting.hint': 'Vanilla',
-    'nav.blasting.label': 'Blasting/Smoking', 'nav.blasting.hint': 'Vanilla',
+    'nav.blasting.label': 'Blasting/Smoking/Campfire', 'nav.blasting.hint': 'Vanilla',
     'nav.smithing.label': 'Smithing', 'nav.smithing.hint': 'Vanilla',
     'nav.milling.label': 'Milling', 'nav.milling.hint': 'Create',
     'nav.cutting.label': 'Cutting', 'nav.cutting.hint': 'Create',
@@ -132,7 +140,7 @@ const I18N = {
     'stonecutting.desc': 'Gera <code>event.stonecutting</code> (bancada de pedra).',
     'stonecutting.generate': 'Gerar Stonecutting',
 
-    'blasting.label': 'Blasting/Smoking',
+    'blasting.label': 'Blasting/Smoking/Campfire',
     'blasting.title': 'Blasting / Smoking / Campfire',
     'blasting.desc': 'Gera <code>event.blasting</code>, <code>event.smoking</code> ou <code>event.campfireCooking</code>.',
     'blasting.type': 'Tipo',
@@ -346,10 +354,18 @@ const I18N = {
     'script.exported': 'Backup exported.',
     'script.imported': 'Backup imported.',
     'script.importError': 'Could not import backup.',
+    'script.edit': 'Edit',
+    'script.update': 'Update in script',
+    'script.updated': 'Recipe updated in script.',
+    'script.cancelEdit': 'Cancel edit',
+    'script.editUnavailable': 'No saved form data to edit this recipe.',
     'history.title': 'History',
     'history.clear': 'Clear',
     'history.load': 'Load',
     'history.empty': 'No recipes generated yet.',
+    'history.filter': 'Filter by type',
+    'history.filterAll': 'All types',
+    'history.filterEmpty': 'No recipes of this type.',
     'history.pin': 'Pin',
     'history.unpin': 'Unpin',
     'nav.compacting.label': 'Compacting', 'nav.compacting.hint': 'Create',
@@ -358,7 +374,7 @@ const I18N = {
     'nav.itemApplication.label': 'Item Application', 'nav.itemApplication.hint': 'Create',
     'nav.shapeless.label': 'Shapeless', 'nav.shapeless.hint': 'Crafting',
     'nav.stonecutting.label': 'Stonecutting', 'nav.stonecutting.hint': 'Vanilla',
-    'nav.blasting.label': 'Blasting/Smoking', 'nav.blasting.hint': 'Vanilla',
+    'nav.blasting.label': 'Blasting/Smoking/Campfire', 'nav.blasting.hint': 'Vanilla',
     'nav.smithing.label': 'Smithing', 'nav.smithing.hint': 'Vanilla',
     'nav.milling.label': 'Milling', 'nav.milling.hint': 'Create',
     'nav.cutting.label': 'Cutting', 'nav.cutting.hint': 'Create',
@@ -421,7 +437,7 @@ const I18N = {
     'stonecutting.desc': 'Generates <code>event.stonecutting</code> (stonecutter).',
     'stonecutting.generate': 'Generate Stonecutting',
 
-    'blasting.label': 'Blasting/Smoking',
+    'blasting.label': 'Blasting/Smoking/Campfire',
     'blasting.title': 'Blasting / Smoking / Campfire',
     'blasting.desc': 'Generates <code>event.blasting</code>, <code>event.smoking</code>, or <code>event.campfireCooking</code>.',
     'blasting.type': 'Type',
@@ -721,14 +737,29 @@ function loadHistoryEntry(entry) {
   saveDraft(entry.screen);
 }
 
+let historyFilter = 'all';
+
 function renderHistory() {
   const list = $('#history-list');
   const items = loadHistory();
+  const filterSel = $('#history-filter');
+  if (filterSel) {
+    const types = [...new Set(items.map(entry => entry.screen))];
+    if (historyFilter !== 'all' && !types.includes(historyFilter)) historyFilter = 'all';
+    filterSel.innerHTML = `<option value="all">${escAttr(t('history.filterAll'))}</option>` +
+      types.map(screen => `<option value="${escAttr(screen)}">${escAttr(SCREENS[screen] ? t(SCREENS[screen].label) : screen)}</option>`).join('');
+    filterSel.value = historyFilter;
+  }
   if (!items.length) {
     list.innerHTML = `<div class="history-empty">${t('history.empty')}</div>`;
     return;
   }
-  list.innerHTML = items.map(entry => {
+  const filtered = historyFilter === 'all' ? items : items.filter(entry => entry.screen === historyFilter);
+  if (!filtered.length) {
+    list.innerHTML = `<div class="history-empty">${t('history.filterEmpty')}</div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(entry => {
     const label = SCREENS[entry.screen] ? t(SCREENS[entry.screen].label) : entry.screen;
     const preview = escAttr(entry.code.replace(/\s+/g, ' ').trim().slice(0, 140));
     const pinTitle = escAttr(t(entry.pinned ? 'history.unpin' : 'history.pin'));
@@ -780,18 +811,89 @@ function buildScript() {
   return `ServerEvents.recipes(event => {\n${body}\n})\n`;
 }
 
+let editingScriptId = null;
+let editPrevDraft = null;
+
+function syncScriptEditUI() {
+  const label = $('#btn-add-script span[data-i18n]');
+  if (label) {
+    label.dataset.i18n = editingScriptId ? 'script.update' : 'script.add';
+    label.textContent = t(label.dataset.i18n);
+  }
+  const btn = $('#btn-add-script');
+  if (btn) btn.title = t(editingScriptId ? 'script.update' : 'script.add');
+  const cancel = $('#btn-cancel-edit');
+  if (cancel) cancel.hidden = !editingScriptId;
+}
+
+function cancelScriptEdit() {
+  if (!editingScriptId) return;
+  if (editPrevDraft) {
+    const drafts = loadDrafts();
+    [editPrevDraft.current, editPrevDraft.target].forEach(prev => {
+      if (!prev) return;
+      if (prev.snapshot) drafts[prev.screen] = prev.snapshot;
+      else delete drafts[prev.screen];
+    });
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch (_) {}
+  }
+  editingScriptId = null;
+  editPrevDraft = null;
+  syncScriptEditUI();
+}
+
 function addToScript() {
   const code = window.__lastCode || '';
   if (!code || code.startsWith('//')) { showToast(t('toast.generateFirst'), 'error'); return; }
+  const snapshot = captureFormState();
+  if (editingScriptId) {
+    const list = loadScript();
+    const entry = list.find(item => item.id === editingScriptId);
+    if (!entry) { cancelScriptEdit(); showToast(t('script.editUnavailable'), 'error'); return; }
+    if (list.some(item => item.id !== editingScriptId && item.code === code)) {
+      showToast(t('script.duplicate'), 'error');
+      return;
+    }
+    entry.code = code;
+    entry.snapshot = snapshot;
+    saveScript(list);
+    editingScriptId = null;
+    editPrevDraft = null;
+    syncScriptEditUI();
+    renderScript();
+    showToast(t('script.updated'));
+    return;
+  }
   const list = loadScript();
   if (list.some(entry => entry.code === code)) { showToast(t('script.duplicate'), 'error'); return; }
-  list.push({ id: uid(), screen: currentScreen, code });
+  list.push({ id: uid(), screen: currentScreen, code, snapshot });
   saveScript(list);
   renderScript();
   showToast(t('script.added'));
 }
 
+function startEditScriptItem(id) {
+  const entry = loadScript().find(item => item.id === id);
+  if (!entry) return;
+  const snapshot = entry.snapshot || loadHistory().find(item => item.code === entry.code)?.snapshot;
+  if (!snapshot || !SCREENS[entry.screen]) {
+    showToast(t('script.editUnavailable'), 'error');
+    return;
+  }
+  if (!$('#script-popover').hidden) closeScript();
+  editPrevDraft = {
+    current: { screen: currentScreen, snapshot: loadDraft(currentScreen) },
+    target: { screen: entry.screen, snapshot: loadDraft(entry.screen) }
+  };
+  editingScriptId = id;
+  renderScreen(entry.screen, snapshot);
+  setOutput(entry.code);
+  saveDraft(entry.screen);
+  syncScriptEditUI();
+}
+
 function removeScriptItem(id) {
+  if (editingScriptId === id) cancelScriptEdit();
   saveScript(loadScript().filter(entry => entry.id !== id));
   renderScript();
 }
@@ -809,6 +911,7 @@ function moveScriptItem(id, dir) {
 
 function clearScript() {
   if (!loadScript().length) { showToast(t('script.empty'), 'error'); return; }
+  cancelScriptEdit();
   saveScript([]);
   renderScript();
   showToast(t('script.cleared'));
@@ -829,21 +932,24 @@ function renderScript() {
   list.innerHTML = items.map((entry, idx) => {
     const label = SCREENS[entry.screen] ? t(SCREENS[entry.screen].label) : entry.screen;
     const preview = escAttr(entry.code.replace(/\s+/g, ' ').trim().slice(0, 140));
+    const editTitle = escAttr(t('script.edit'));
     return `
-      <div class="history-item" data-id="${escAttr(entry.id)}">
+      <div class="history-item${editingScriptId === entry.id ? ' editing' : ''}" data-id="${escAttr(entry.id)}">
         <div class="history-item-main">
           <span class="history-item-title">${escAttr(label)}</span>
           <code class="history-item-code">${preview}</code>
         </div>
         <div class="history-actions">
+          <button type="button" class="btn-icon" data-action="edit" title="${editTitle}" aria-label="${editTitle}">&#9998;</button>
           <button type="button" class="btn-icon" data-action="up" title="${escAttr(t('script.moveUp'))}" aria-label="${escAttr(t('script.moveUp'))}" ${idx === 0 ? 'disabled' : ''}>↑</button>
           <button type="button" class="btn-icon" data-action="down" title="${escAttr(t('script.moveDown'))}" aria-label="${escAttr(t('script.moveDown'))}" ${idx === items.length - 1 ? 'disabled' : ''}>↓</button>
-          <button type="button" class="btn-icon" data-action="remove" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.remove'))}">&times;</button>
+          <button type="button" class="btn-icon remove-btn" data-action="remove" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.remove'))}">&times;</button>
         </div>
       </div>`;
   }).join('');
   $$('.history-item', list).forEach(el => {
     const id = el.dataset.id;
+    el.querySelector('[data-action="edit"]').addEventListener('click', () => startEditScriptItem(id));
     el.querySelector('[data-action="remove"]').addEventListener('click', () => removeScriptItem(id));
     el.querySelector('[data-action="up"]').addEventListener('click', () => moveScriptItem(id, -1));
     el.querySelector('[data-action="down"]').addEventListener('click', () => moveScriptItem(id, 1));
@@ -895,6 +1001,7 @@ function importBackupFile(file) {
       if (Array.isArray(data.history)) { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(data.history)); } catch (_) {} }
       if (data.drafts && typeof data.drafts === 'object' && !Array.isArray(data.drafts)) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data.drafts)); } catch (_) {} }
       if (data.lang === 'pt' || data.lang === 'en') { lang = data.lang; try { localStorage.setItem(LANG_KEY, lang); } catch (_) {} }
+      cancelScriptEdit();
       applyStaticI18n();
       renderScript();
       renderHistory();
@@ -2508,10 +2615,19 @@ function restoreFormState(snapshot) {
 }
 
 function clearCurrentScreen() {
+  cancelScriptEdit();
   const drafts = loadDrafts();
   delete drafts[currentScreen];
   try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch (_) {}
   renderScreen(currentScreen, {});
+}
+
+function revealActiveNav(active) {
+  const nav = $('#nav');
+  if (!nav || !active || nav.scrollWidth <= nav.clientWidth) return;
+  if (typeof active.getBoundingClientRect !== 'function' || typeof nav.getBoundingClientRect !== 'function') return;
+  const left = active.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft;
+  nav.scrollLeft = Math.max(0, left - (nav.clientWidth - active.offsetWidth) / 2);
 }
 
 function renderScreen(key, preserved = null) {
@@ -2521,11 +2637,14 @@ function renderScreen(key, preserved = null) {
   currentScreen = key;
 
   // Nav active state
+  let activeNav = null;
   $$('.nav-item').forEach(btn => {
     const active = btn.dataset.screen === key;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-current', active ? 'page' : 'false');
+    if (active) activeNav = btn;
   });
+  revealActiveNav(activeNav);
 
   // Header
   $('#screen-title').innerHTML = `${t(def.title)} ${def.accentWord ? `<span class="title-accent">${t(def.accentWord)}</span>` : ''}`;
@@ -2551,6 +2670,7 @@ function applyStaticI18n() {
   $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   $$('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
   if (!showToast._shown) $('#toast-msg').textContent = t('toast.copied');
+  syncScriptEditUI();
   renderHistory();
   renderScript();
 }
@@ -2572,7 +2692,10 @@ function init() {
   $$('.nav-item').forEach(btn => {
     btn.addEventListener('click', () => {
       const key = btn.dataset.screen;
-      if (key && key !== currentScreen) renderScreen(key);
+      if (key && key !== currentScreen) {
+        cancelScriptEdit();
+        renderScreen(key);
+      }
     });
   });
 
@@ -2595,8 +2718,13 @@ function init() {
   $('#btn-history-clear').addEventListener('click', () => {
     if (!loadHistory().length) { showToast(t('toast.historyEmpty'), 'error'); return; }
     saveHistory([]);
+    historyFilter = 'all';
     renderHistory();
     showToast(t('toast.historyCleared'));
+  });
+  $('#history-filter').addEventListener('change', (e) => {
+    historyFilter = e.target.value;
+    renderHistory();
   });
   // Script popover
   $('#btn-script').addEventListener('click', () => {
@@ -2625,7 +2753,7 @@ function init() {
     if (!$('#script-popover').hidden && !e.target.closest('.script-wrap')) closeScript();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closeHistory(); closeScript(); }
+    if (e.key === 'Escape') { closeHistory(); closeScript(); cancelScriptEdit(); }
   });
 
   // Clear current screen
@@ -2664,6 +2792,7 @@ function init() {
     copyText(code);
   });
   $('#btn-add-script').addEventListener('click', addToScript);
+  $('#btn-cancel-edit').addEventListener('click', cancelScriptEdit);
 
   // Keyboard shortcut: Ctrl/Cmd+Enter to click primary generate button
   document.addEventListener('keydown', (e) => {

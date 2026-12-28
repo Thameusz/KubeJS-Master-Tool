@@ -124,6 +124,9 @@
                 <span data-i18n="history.title">Histórico</span>
                 <button type="button" class="btn-ghost btn-sm" id="btn-history-clear" data-i18n="history.clear">Limpar</button>
               </div>
+              <div class="history-filter-bar">
+                <select id="history-filter" class="select input-sm" data-i18n-aria="history.filter" aria-label="Filtrar por tipo"></select>
+              </div>
               <div class="history-list" id="history-list"></div>
             </div>
           </div>
@@ -146,6 +149,7 @@
           <div class="panel-head">
             <span class="panel-label" data-i18n="panel.output">Código gerado</span>
             <div class="panel-head-actions">
+              <button class="btn-ghost" id="btn-cancel-edit" type="button" hidden title="Cancelar edição" data-i18n-title="script.cancelEdit" data-i18n="script.cancelEdit">Cancelar edição</button>
               <button class="btn-ghost" id="btn-add-script" type="button" title="Adicionar ao script" data-i18n-title="script.add">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
                 <span data-i18n="script.add">Adicionar ao script</span>
