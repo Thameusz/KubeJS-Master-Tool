@@ -1,6 +1,6 @@
 # 🛠️ KubeJS Master Tool
 
-Gerador de receitas KubeJS para Minecraft (vanilla, Create, Mekanism, Applied Energistics 2 e ForgeWeave) em site estático — sem build e sem dependências.
+Gerador de receitas KubeJS para Minecraft (vanilla, Create, Mekanism, Applied Energistics 2 e ForgeWeave) em site estático — sem build, e a única dependência já vem no repositório ([TanStack Form](#-dependência)).
 
 **Acesso:** https://thameusz.github.io/KubeJS-Master-Tool/
 
@@ -21,7 +21,8 @@ Gerador de receitas KubeJS para Minecraft (vanilla, Create, Mekanism, Applied En
 - Mechanical Crafting com grade de 1×1 até 9×9 e até 81 ingredientes distintos: escolha a chave e clique nos slots. Ao diminuir a grade, os slots de fora ficam guardados e voltam quando ela aumenta. Usa `event.recipes.create.mechanical_crafting` (KubeJS Create).
 - Item Drain (drenagem) com JSON nativo `create:emptying` via `event.custom`: item ou tag, fluido em mB e item devolvido opcional.
 - Crusher com múltiplos outputs principais e secundários; Sequenced com passo `Filling` (mB, padrão 250).
-- Reordenação de linhas, validação de campos, `Ctrl/Cmd+Enter` para gerar.
+- Reordenação de linhas e `Ctrl/Cmd+Enter` para gerar.
+- **Validação enquanto você preenche**: ao parar de digitar ou sair do campo, o problema aparece embaixo dele. Em vermelho, o que impede gerar (obrigatório vazio, formato errado). Em amarelo, um aviso que não bloqueia nada: o ID não existe no modpack carregado, ou é de outro tipo.
 - **Adicionar ao script**: reúne receitas comuns em `ServerEvents.recipes(event => { ... })` e entradas ForgeWeave em blocos `ServerEvents.registry`, com **edição no lugar**, reordenação (↑/↓), cópia e download de `recipes.js`.
 - Layout responsivo para celular e tablet (navegação em faixa rolável e popovers em formato de painel).
 
@@ -49,9 +50,17 @@ Tudo é lido no navegador e nada é enviado. O resultado fica no IndexedDB deste
 
 **Ícones**: são montados a partir dos `.jar`. Os do vanilla não vêm no site, porque as texturas são da Mojang: para vê-los, escolha também o `.jar` do Minecraft (`.minecraft/versions/1.21.1/1.21.1.jar`). Ele também completa os ícones de mods que usam texturas do jogo. Itens desenhados por código (baús, camas, ovos de spawn, modelos OBJ, baldes de mods, fluidos e químicos que o mod só tinge) mostram um cubo neutro.
 
+**Avisos em amarelo**: só aparecem para mods que o modpack carregado contém (sem modpack, só para `minecraft:`). Tags e IDs `kubejs:` nunca são conferidos.
+
 **Limitações**: itens criados por scripts do KubeJS e nomes gerados em tempo de execução não aparecem; itens que o mod só registra quando outro mod está instalado podem aparecer mesmo assim. Com o site aberto por `file://`, o Chrome não deixa ler pastas arrastadas: use o botão **Escolher pasta**.
 
 `web/vanilla-data.js` é gerado do `.jar` oficial do cliente e do idioma pt_br da Mojang, mais as tags `c:` do NeoForge. Para refazer: `node scripts/build-vanilla-data.js 1.21.1`.
+
+## 📚 Dependência
+
+`web/vendor/tanstack-form.js` é o [TanStack Form](https://tanstack.com/form) (`@tanstack/form-core` 1.33.6, licença MIT) empacotado em um script comum, para o site continuar abrindo sem build e por `file://`. As versões exatas, os hashes e as licenças de tudo que está dentro ficam em `scripts/build-tanstack-form.js` e no topo do próprio arquivo. Para refazer ou atualizar: `node scripts/build-tanstack-form.js`.
+
+`web/form-adapter.js` liga qualquer tela a ele, e `web/field-rules.js` diz o que é erro ou aviso. Uma tela nova só precisa entrar na tabela `REQUIRED`.
 
 ## 🧪 Testes
 
@@ -59,10 +68,11 @@ Tudo é lido no navegador e nada é enviado. O resultado fica no IndexedDB deste
 node web/tests/generator.test.js
 node web/tests/golden.test.js
 node web/tests/storage.test.js
+node web/tests/validation.test.js
 node web/tests/pack.test.js
 ```
 
-Os testes validam as 55 abas em PT e EN, os dois modos da Crafting Table, o código JavaScript gerado, as integrações Mekanism/AE2/ForgeWeave, o pacote químico, categorias recolhíveis, busca e favoritos, listas dinâmicas e rascunhos, validação de campos, script completo e botão Limpar. `golden.test.js` confere que cada tela continua gerando o código gravado em `golden.json`; depois de uma mudança intencional, rode com `--update` e revise o diff. `storage.test.js` cobre rascunhos, histórico, script e backup, inclusive os salvos por versões antigas. `pack.test.js` cobre a leitura de zip, a extração e a filtragem de IDs, a busca e os ícones.
+Os testes validam as 55 abas em PT e EN, os dois modos da Crafting Table, o código JavaScript gerado, as integrações Mekanism/AE2/ForgeWeave, o pacote químico, categorias recolhíveis, busca e favoritos, listas dinâmicas e rascunhos, validação de campos, script completo e botão Limpar. `golden.test.js` confere que cada tela continua gerando o código gravado em `golden.json`; depois de uma mudança intencional, rode com `--update` e revise o diff. `storage.test.js` cobre rascunhos, histórico, script e backup, inclusive os salvos por versões antigas. `validation.test.js` cobre os erros e avisos dos campos, com um relógio controlado pelo teste. `pack.test.js` cobre a leitura de zip, a extração e a filtragem de IDs, a busca e os ícones.
 
 Para comparar todas as telas com outra versão em cerca de 5000 variações (leva alguns minutos): `node web/tests/compare.js <revisão do git>`.
 
@@ -82,7 +92,7 @@ Para executar: vá até `dist/` e rode `KubeJS_Master_Tool.exe`, ou execute `pyt
 
 # 🛠️ KubeJS Master Tool (EN)
 
-Static KubeJS recipe generator for Minecraft (vanilla, Create, Mekanism, Applied Energistics 2 and ForgeWeave) — no build, no dependencies.
+Static KubeJS recipe generator for Minecraft (vanilla, Create, Mekanism, Applied Energistics 2 and ForgeWeave) — no build, and the only dependency ships in the repository ([TanStack Form](#-dependency)).
 
 **Live:** https://thameusz.github.io/KubeJS-Master-Tool/
 
@@ -103,7 +113,8 @@ Static KubeJS recipe generator for Minecraft (vanilla, Create, Mekanism, Applied
 - Mechanical Crafting with a grid from 1×1 to 9×9 and up to 81 distinct ingredients: pick a key, then click the slots. Shrinking the grid keeps the outer slots saved, and they come back when it grows. Uses `event.recipes.create.mechanical_crafting` (KubeJS Create).
 - Item Drain (draining) with native `create:emptying` JSON through `event.custom`: item or tag, fluid in mB and an optional returned item.
 - Crusher with multiple primary/secondary outputs; Sequenced `Filling` step (mB, default 250).
-- Row reordering, field validation, `Ctrl/Cmd+Enter` to generate.
+- Row reordering and `Ctrl/Cmd+Enter` to generate.
+- **Validation as you fill in**: when you stop typing or leave a field, the problem shows up below it. Red means it cannot generate (required and blank, wrong format). Amber is a warning that never blocks: the ID is not in the loaded modpack, or is of another kind.
 - **Add to script** collects regular recipes into `ServerEvents.recipes(event => { ... })` and ForgeWeave entries into `ServerEvents.registry` blocks, with **in-place editing**, reordering (↑/↓), copy and `recipes.js` download.
 - Responsive layout for phones and tablets (scrollable nav strip and sheet-style popovers).
 
@@ -125,13 +136,21 @@ Everything is read in the browser and nothing is uploaded. The result is kept in
 
 **Icons** are built from the jars. Vanilla ones do not ship with the site because the textures belong to Mojang: to see them, also choose the Minecraft `.jar` (`.minecraft/versions/1.21.1/1.21.1.jar`). It also completes mod icons that use the game's textures. Items drawn by code (chests, beds, spawn eggs, OBJ models, mod buckets, fluids and chemicals a mod only tints) show a neutral cube.
 
+**Amber warnings** only appear for mods the loaded modpack contains (without one, only for `minecraft:`). Tags and `kubejs:` IDs are never checked.
+
 **Limitations**: items created by KubeJS scripts and names generated at runtime are not listed; items a mod only registers when another mod is installed may still show up. When the site is opened over `file://`, Chrome does not allow reading dropped folders: use the **Choose folder** button.
 
 `web/vanilla-data.js` is generated from Mojang's official client jar and pt_br language file, plus NeoForge's `c:` tags. To rebuild it: `node scripts/build-vanilla-data.js 1.21.1`.
 
+## 📚 Dependency
+
+`web/vendor/tanstack-form.js` is [TanStack Form](https://tanstack.com/form) (`@tanstack/form-core` 1.33.6, MIT) bundled as one classic script, so the site still opens without a build and over `file://`. The exact versions, hashes and licenses of everything inside are in `scripts/build-tanstack-form.js` and at the top of the file itself. To rebuild or update it: `node scripts/build-tanstack-form.js`.
+
+`web/form-adapter.js` connects any screen to it, and `web/field-rules.js` decides what is an error or a warning. A new screen only needs its entry in the `REQUIRED` table.
+
 ## 🧪 Tests
 
-`node web/tests/generator.test.js`, `golden.test.js`, `storage.test.js` and `pack.test.js` in the same folder. `golden.test.js` checks that every screen still generates the code recorded in `golden.json`; after an intended change, run it with `--update` and review the diff.
+`node web/tests/generator.test.js`, `golden.test.js`, `storage.test.js`, `validation.test.js` and `pack.test.js` in the same folder. `golden.test.js` checks that every screen still generates the code recorded in `golden.json`; after an intended change, run it with `--update` and review the diff.
 
 To compare every screen with another version over about 5000 variations (takes minutes): `node web/tests/compare.js <git revision>`.
 

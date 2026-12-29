@@ -113,7 +113,7 @@ function withRows(page, L, rows) {
     page.reopen({ fields: { '#sq-out': 'mod:x' }, lists: {} });
     assert.strictEqual(page.$$('.step-row').length, 2);
     page.reopen({ fields: {}, lists: { '#sq-steps': 1e9 } });
-    assert.strictEqual(page.$$('.step-row').length, 200);
+    assert.strictEqual(page.$$('.step-row').length, 100);
   });
 
   await check('Example works after rows were removed', () => {

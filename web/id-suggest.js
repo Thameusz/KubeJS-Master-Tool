@@ -41,7 +41,8 @@ var IdSuggest = (() => {
       }
       // Shortest first: scanning in this order already yields the best matches first in each rank.
       const all = [...byId.values()].sort((a, b) => a.npath.length - b.npath.length || (a.nid < b.nid ? -1 : 1));
-      const result = { all, byId };
+      const spaces = new Set(all.map(e => e.id.slice(0, e.id.indexOf(':'))));
+      const result = { all, byId, spaces };
       lists.set(kind, result);
       return result;
     }
@@ -65,9 +66,41 @@ var IdSuggest = (() => {
       return ranks.flat().slice(0, limit);
     }
 
+    /** Edits needed to turn one text into the other, or `max` + 1 once it is certain to take more. */
+    function distance(a, b, max) {
+      let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) {
+        const next = [i];
+        for (let j = 1; j <= b.length; j++) {
+          next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+        if (Math.min(...next) > max) return max + 1;
+        row = next;
+      }
+      return row[b.length];
+    }
+
+    /** The ID of the same mod that looks like a typo of this one, or ''. */
+    function nearest(kind, id) {
+      const at = id.indexOf(':') + 1;
+      const path = id.slice(at);
+      let limit = path.length < 5 ? 1 : 2;
+      let best = '';
+      for (const e of list(kind).all) {
+        if (Math.abs(e.npath.length - path.length) > limit || !e.id.startsWith(id.slice(0, at))) continue;
+        const d = distance(path, e.npath, limit);
+        if (d <= limit) { best = e.id; limit = d - 1; }
+        if (limit < 1) break;
+      }
+      return best;
+    }
+
     return {
       search,
+      nearest,
       get: (kind, id) => list(kind).byId.get(id) || null,
+      /** Whether anything of this kind is known for a mod; if not, a missing ID means nothing. */
+      covers: (kind, ns) => list(kind).spaces.has(ns),
       setSources(next) { sources = next.filter(Boolean); lists = new Map(); }
     };
   }
@@ -198,9 +231,11 @@ var IdSuggest = (() => {
     if (!input) return;
     input.setAttribute('aria-expanded', 'false');
     input.removeAttribute('aria-activedescendant');
+    const closed = input;
     input = null;
     options = [];
     box.hidden = true;
+    RecipeForm.resume(closed);
   }
 
   function move(step) {
@@ -315,7 +350,7 @@ var IdSuggest = (() => {
     refresh();
   }
 
-  return { createIndex, init, refresh, close };
+  return { createIndex, init, refresh, close, describe, isOpenFor: el => input === el };
 })();
 
 if (typeof module !== 'undefined') module.exports = IdSuggest;

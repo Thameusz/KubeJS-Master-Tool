@@ -358,7 +358,7 @@ check('ForgeWeave melting handles tags, ore flags, temperature and byproduct', (
   // Partial byproduct is rejected
   $('#fwm-bp-amount').value = '';
   $('#fwm-generate').click();
-  assert.strictEqual($('#fwm-bp-amount').classList.contains('input-error'), false);
+  assert.strictEqual($('#fwm-bp-amount').classList.contains('input-error'), true);
   assert($('#toast-msg').textContent.length > 0);
 });
 

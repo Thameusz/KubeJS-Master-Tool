@@ -232,8 +232,9 @@ const PackImport = (() => {
      * Lang files mix real entries with tooltips and descriptions, and models/item mixes items
      * with model parts. An item therefore needs an item model (the game requires one) plus
      * either a name or a mention in an item tag.
+     * `vanilla` holds the game's own IDs, which are left out: mods retexture and rename them.
      */
-    finalize({ skip = new Set() } = {}) {
+    finalize({ vanilla = new Set() } = {}) {
       const items = [], fluids = [], chemicals = [];
       const refsOf = (kind) => {
         const out = new Map();
@@ -248,7 +249,7 @@ const PackImport = (() => {
       const none = new Set();
 
       for (const [ns, s] of this.spaces) {
-        if (skip.has(ns) || !NS_RE.test(ns)) continue;
+        if (!NS_RE.test(ns)) continue;
         const hasModels = s.models.size + s.defs.size > 0;
         if (!hasModels && !s.ownLang) continue;
         const isItem = path => s.models.has(path) || s.defs.has(path);
@@ -277,7 +278,7 @@ const PackImport = (() => {
         }
         for (const path of s.defs) put(path, ['', ''], 1);
         for (const path of itemRefs.get(ns) || none) if (isItem(path)) put(path, ['', ''], 1);
-        for (const [path, e] of found) items.push([`${ns}:${path}`, e.names[0], e.names[1], e.flags]);
+        for (const [path, e] of found) if (!vanilla.has(`${ns}:${path}`)) items.push([`${ns}:${path}`, e.names[0], e.names[1], e.flags]);
 
         const fluidPaths = new Set();
         const isFluid = p => fluidRefs.get(ns)?.has(p) || s.still.has(p) || s.models.has(`${p}_bucket`) || s.defs.has(`${p}_bucket`);
@@ -289,7 +290,7 @@ const PackImport = (() => {
           if (s.models.has(`${p}_bucket`) || s.defs.has(`${p}_bucket`)) fluidPaths.add(p);
         }
         for (const p of fluidPaths) {
-          if (!PATH_RE.test(p) || FLOWING_RE.test(p)) continue;
+          if (!PATH_RE.test(p) || FLOWING_RE.test(p) || vanilla.has(`${ns}:${p}`)) continue;
           const names = s.lang.fluid_type.get(p) || s.lang.fluid.get(p) || s.lang.block.get(p) || ['', ''];
           fluids.push([`${ns}:${p}`, names[0], names[1]]);
         }
@@ -388,8 +389,10 @@ const PackImport = (() => {
    * inputs: [{ path, blob }]. Returns { index, resources, client, manifests, problems, jarCount }.
    * `client` is set when the official Minecraft client jar is among the inputs; its IDs are left
    * out (the bundled vanilla data covers them) and only its models and textures are used.
+   * `vanilla` is a Set with the game's own IDs. Mods that bring back newer Minecraft items add to the
+   * same namespace, so it cannot be skipped as a whole.
    */
-  async function importPack(inputs, { onProgress = () => {}, signal } = {}) {
+  async function importPack(inputs, { onProgress = () => {}, signal, vanilla } = {}) {
     const collector = new Collector();
     const problems = [];
     const manifests = [];
@@ -475,7 +478,7 @@ const PackImport = (() => {
     checkAbort(signal);
 
     const client = clients.find(c => c.version === '1.21.1') || clients[0] || null;
-    const index = collector.finalize({ skip: new Set(['minecraft']) });
+    const index = collector.finalize({ vanilla });
     return { index, resources: collector.resources, client, manifests, problems, jarCount };
   }
 

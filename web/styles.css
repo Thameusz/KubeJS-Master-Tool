@@ -627,6 +627,43 @@ p, h1, h2, h3, h4 { margin: 0; }
   border-color: #b85c5c;
   box-shadow: 0 0 0 3px rgba(224, 106, 106, 0.14);
 }
+.input.input-warning {
+  border-color: #a8843f;
+  box-shadow: 0 0 0 3px rgba(230, 163, 74, 0.12);
+}
+/* Message of one field. In a row it goes after the last control, so the row keeps its shape. */
+.field-issue {
+  display: flex;
+  gap: 7px;
+  min-width: 0;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.field-issue > span:last-child { min-width: 0; }
+.field-issue-icon { flex-shrink: 0; font-weight: 700; }
+.field-issue-error { color: #f09a9a; }
+.field-issue-warning { color: #e6c07a; }
+label.field + .field-issue { margin-bottom: 18px; }
+label.field + .field-issue:last-child { margin-bottom: 0; }
+.field-row > .field-issue, .ing-row > .field-issue, .output-row > .field-issue, .key-row > .field-issue {
+  order: 1;
+  flex: 1 0 100%;
+  margin: 0;
+}
+.field-row > .field-issue { margin-top: -6px; }
+.field-row:has(> .field-issue) { margin-bottom: 14px; }
+.field-row:has(> .field-issue):last-child { margin-bottom: 0; }
+.ing-row:has(> .field-issue), .output-row:has(> .field-issue), .key-row:has(> .field-issue) { flex-wrap: wrap; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .select {
   appearance: none;
@@ -1293,6 +1330,7 @@ button.key-badge.active { outline: 2px solid #8fb89a; outline-offset: 2px; }
   .step-value-wrap { grid-area: input; }
   .step-actions { grid-area: actions; align-self: start; margin-top: 4px; }
   .field-row { flex-direction: column; align-items: stretch; }
+  .field-row > .field-issue { order: 0; flex: none; }
   .field-row .field.narrow { flex: 1; width: 100%; }
   .topbar h1 { font-size: 24px; }
   .btn-primary { min-width: 0; }

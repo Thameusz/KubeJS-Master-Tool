@@ -44,6 +44,18 @@ const I18N = {
     'validation.qty': 'Quantidade deve ser um inteiro maior ou igual a 1.',
     'validation.chance': 'Chance deve ser um número entre 0 e 1.',
     'validation.amount': 'Informe um número válido maior que 0.',
+    'validation.required': 'Preencha este campo.',
+    'issue.error': 'Erro:',
+    'issue.warning': 'Aviso:',
+    'warn.pack': '{id} não foi encontrado no modpack carregado.',
+    'warn.vanilla': '{id} não foi encontrado no Minecraft {v}.',
+    'warn.near': 'Quis dizer {id}?',
+    'warn.noItem': '{id} é um bloco que não tem item.',
+    'warn.kind': '{id} é {found}, e este campo pede {wanted}.',
+    'warn.a.item': 'um item',
+    'warn.a.block': 'um bloco',
+    'warn.a.fluid': 'um fluido',
+    'warn.a.chemical': 'um químico',
     'validation.amountNeeded': 'Informe a quantidade: o ID deste campo está preenchido.',
     'storage.failed': 'O navegador não deixou salvar. Libere espaço ou exporte um backup antes de fechar a página.',
     'script.title': 'Script',
@@ -747,6 +759,18 @@ const I18N = {
     'validation.qty': 'Quantity must be an integer greater than or equal to 1.',
     'validation.chance': 'Chance must be a number between 0 and 1.',
     'validation.amount': 'Enter a valid number greater than 0.',
+    'validation.required': 'Fill in this field.',
+    'issue.error': 'Error:',
+    'issue.warning': 'Warning:',
+    'warn.pack': '{id} was not found in the loaded modpack.',
+    'warn.vanilla': '{id} was not found in Minecraft {v}.',
+    'warn.near': 'Did you mean {id}?',
+    'warn.noItem': '{id} is a block that has no item.',
+    'warn.kind': '{id} is {found}, but this field takes {wanted}.',
+    'warn.a.item': 'an item',
+    'warn.a.block': 'a block',
+    'warn.a.fluid': 'a fluid',
+    'warn.a.chemical': 'a chemical',
     'validation.amountNeeded': 'Enter the amount: the ID of this field is filled in.',
     'storage.failed': 'The browser did not allow saving. Free some space or export a backup before closing the page.',
     'script.title': 'Script',
@@ -1974,33 +1998,13 @@ const VALIDATION_MSG = {
   posIntList: 'validation.amount'
 };
 
-/* data-needs points to the ID an amount belongs to: once that ID is filled, the amount cannot stay blank. */
-function amountMissing(el) {
-  if (!el.dataset.needs || el.value.trim()) return false;
-  return Boolean($(el.dataset.needs, el.closest('[data-row-id]') || $('#screen-root'))?.value.trim());
-}
-
-function validateForm(root) {
-  let first = null;
-  let msgKey = null;
-  $$('[data-v]', root).forEach(el => {
-    el.classList.remove('input-error');
-    if (el.closest('[hidden]') || first) return;
-    if (amountMissing(el)) { first = el; msgKey = 'validation.amountNeeded'; }
-    if (!el.value.trim()) return;
-    const kind = el.dataset.v;
-    if (VALIDATORS[kind] && !VALIDATORS[kind](el)) {
-      first = el;
-      msgKey = VALIDATION_MSG[kind];
-    }
-  });
-  if (first) {
-    showToast(t(msgKey), 'error');
-    first.classList.add('input-error');
-    first.focus();
-    return false;
-  }
-  return true;
+/* Generate checks the page again on the spot, so it never waits for a check still pending from typing. */
+function validateForm() {
+  const first = RecipeForm.submit();
+  if (!first) return true;
+  showToast(first.text === t('validation.required') ? t('common.errFields') : first.text, 'error');
+  first.el.focus();
+  return false;
 }
 
 function moveControls(list, row, onReorder = () => {}) {
@@ -2239,6 +2243,8 @@ const FORGEWEAVE_SCREENS = {
       </div>
       ${addonActions('fwm', 'fw.melting.generate')}
     `;
+    $('#fwm-bp-fluid').dataset.needs = '#fwm-bp-amount';
+    $('#fwm-bp-amount').dataset.needs = '#fwm-bp-fluid';
     bindExample('fwm-example', 'fwm-generate', () => {
       $('#fwm-id').value = 'mypack:molten_mythril';
       $('#fwm-in').value = 'c:ingots/mythril';
@@ -2900,7 +2906,7 @@ const MEKANISM_SCREENS = {
       ${itemOutputField(`${p}-secondary`, 'mekanism:sawdust', t('mek.secondaryOutput'))}
       <div class="field narrow">
         <span class="field-label">${t('mek.secondaryChance')}</span>
-        <input type="text" inputmode="decimal" id="${p}-chance" class="input mono" data-v="chance" value="0.25">
+        <input type="text" inputmode="decimal" id="${p}-chance" class="input mono" data-v="chance" data-needs="#${p}-secondary-out" value="0.25">
       </div>
       ${addonActions(p, 'mek.sawing.generate', 'btn-blue')}
     `;
@@ -5124,7 +5130,6 @@ const SCREENS = {
           if (kind === 'Filling') valInput.dataset.ids = 'fluid';
           else if (kind === 'Deploying') valInput.dataset.ids = 'item|tag';
           else delete valInput.dataset.ids;
-          valInput.classList.remove('input-error');
         }
         typeSelect.addEventListener('change', () => { amount.hidden = typeSelect.value !== 'Filling'; syncStepValidation(); });
         syncStepValidation();
@@ -5365,7 +5370,7 @@ const DYNAMIC_LISTS = [
   { list: '#fwem-reagents', item: '.fw-ing-row', add: '#fwem-add', old: ['div[2]'], fields: { 'fw-em-tag': TAG_FIELD, 'fw-em-ing': 'input[0]' } },
   { list: '#fwwt-leftovers', item: '.fw-item-row', add: '#fwwt-add', old: ['div[3]'], fields: { 'fw-lo-item': 'input[0]' } }
 ];
-const MAX_ROWS = 200;
+const MAX_ROWS = 100;
 
 /* Every value of the open form as [key, control, keys older snapshots used for it]. */
 function formControls(root) {
@@ -5483,6 +5488,7 @@ function renderScreen(key, preserved = null) {
   const snapshot = preserved || loadDraft(key);
   def.render(root, snapshot);
   if (snapshot) restoreFormState(snapshot);
+  RecipeForm.start(root);
 
   // Reset output
   setOutput(t('output.placeholder'));
@@ -5665,10 +5671,12 @@ function setLanguage(next) {
   if (next !== 'pt' && next !== 'en') return;
   if (next === lang) return;
   const snapshot = captureFormState();
+  const edited = formControls($('#screen-root')).filter(([, el]) => RecipeForm.isEdited(el)).map(([key]) => key);
   lang = next;
   storeSet(LANG_KEY, lang);
   applyStaticI18n();
   renderScreen(currentScreen, snapshot);
+  formControls($('#screen-root')).forEach(([key, el]) => { if (edited.includes(key)) RecipeForm.markEdited(el); });
 }
 
 function init() {
@@ -5751,14 +5759,17 @@ function init() {
   // Validate fields before generating (capture phase, before generate handlers)
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('#screen-root .btn-primary');
-    if (btn && !validateForm($('#screen-root'))) {
+    if (btn && !validateForm()) {
       e.preventDefault();
       e.stopPropagation();
     }
   }, true);
-  document.addEventListener('input', (e) => {
-    if (e.target.dataset?.v) e.target.classList.remove('input-error');
-  });
+  ['input', 'change'].forEach(evt => document.addEventListener(evt, (e) => {
+    if (e.target.closest('#screen-root')) RecipeForm.change(e.target, evt);
+  }));
+  document.addEventListener('focusout', (e) => RecipeForm.blur(e.target));
+  // Runs after the buttons' own handlers, so it sees the rows and slots they changed.
+  $('#screen-root').addEventListener('click', RecipeForm.click);
 
   // Draft autosave (typing, selects, checkboxes, grid clicks, add/remove/reorder, examples)
   ['input', 'change', 'click'].forEach(evt => {

@@ -58,7 +58,11 @@ var PackPanel = (() => {
     return { items: full(items), fluids: full(fluids), chemicals: [], tags: { item: [...tags.item.map(id), ...commonTags.item], fluid: [...tags.fluid.map(id), ...commonTags.fluid], chemical: [] } };
   })();
 
+  const vanillaIds = new Set([...vanillaIndex.items, ...vanillaIndex.fluids].map(e => e[0]));
+
   let pack = null;
+  /** False until the saved modpack was looked up, so its IDs are not called unknown while it loads. */
+  let ready = false;
   const icons = { pack: null, vanilla: null };
   let vanillaGame = null;
   let job = null;
@@ -178,6 +182,7 @@ var PackPanel = (() => {
   function applySources() {
     index.setSources([vanillaIndex, pack]);
     IdSuggest.refresh();
+    RecipeForm.recheck();
   }
 
   async function run(work) {
@@ -209,7 +214,7 @@ var PackPanel = (() => {
 
   async function importInputs(inputs, label, signal, extraProblems = [], downloaded = false) {
     pendingDownload = null;
-    const result = await importPack(inputs, { onProgress: progress, signal });
+    const result = await importPack(inputs, { onProgress: progress, signal, vanilla: vanillaIds });
     const problems = [...extraProblems, ...result.problems];
     const { index: found, manifests, client } = result;
     const hasIds = found.items.length + found.fluids.length + found.chemicals.length > 0
@@ -227,6 +232,7 @@ var PackPanel = (() => {
     if (problems.length) notices.push({ type: 'warn', key: 'pack.problems', vars: { n: num(problems.length) }, problems });
 
     if (hasIds) {
+      ready = true;
       pack = { ...found, label, jars: result.jarCount, savedAt: Date.now() };
       // Clear the old pack first: if saving fails, a reload must not bring it back.
       await drop('index', 'index');
@@ -485,6 +491,7 @@ var PackPanel = (() => {
 
     await openStore();
     const [savedIndex, savedGame, packIcons, gameIcons] = await Promise.all(['index', 'game', 'icons:pack', 'icons:vanilla'].map(load));
+    ready = true;
     if (job) return;
     pack = savedIndex || null;
     vanillaGame = savedGame || null;
@@ -494,5 +501,8 @@ var PackPanel = (() => {
     render();
   }
 
-  return { init, render, close };
+  /** What the warnings check against; label is null without a modpack, when only vanilla is known. */
+  const known = () => (ready ? { index, label: pack ? pack.label || '' : null } : null);
+
+  return { init, render, close, known };
 })();

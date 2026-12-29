@@ -178,6 +178,28 @@ check('recognises the Minecraft jar and never lists it as a mod', async () => {
   assert.strictEqual(JSON.parse(await PackImport.entryText(stick.zip, stick.entry)).parent, 'item/handheld');
 });
 
+check('keeps what mods add to the minecraft namespace, without the game\'s own items', async () => {
+  const backport = zip({
+    'assets/minecraft/lang/en_us.json': { 'item.minecraft.stick': 'Better Stick', 'block.minecraft.pale_oak_log': 'Pale Oak Log' },
+    'assets/minecraft/models/item/stick.json': {},
+    'assets/minecraft/models/item/pale_oak_log.json': {},
+    'assets/minecraft/blockstates/pale_oak_log.json': {}
+  });
+  const own = new Set(VANILLA.items.map(e => `minecraft:${e[0]}`));
+  const { index } = await PackImport.importPack([input('mods/backport.jar', backport)], { vanilla: own });
+  assert.deepStrictEqual(index.items, [['minecraft:pale_oak_log', 'Pale Oak Log', '', 3]]);
+});
+
+check('only suggests a close ID when it is likely a typo', () => {
+  const index = IdSuggest.createIndex(normalize);
+  index.setSources([{ items: [['a:iron_ingot', '', '', 1], ['a:gold_ingot', '', '', 1], ['b:iron_ingots', '', '', 1], ['a:ice', '', '', 1]], fluids: [], chemicals: [], tags: { item: [], fluid: [], chemical: [] } }]);
+  assert.strictEqual(index.nearest('item', 'a:iron_ingto'), 'a:iron_ingot');
+  assert.strictEqual(index.nearest('item', 'b:iron_ingot'), 'b:iron_ingots');
+  assert.strictEqual(index.nearest('item', 'a:copper_ingot'), '');
+  assert.strictEqual(index.nearest('item', 'a:fire'), '');
+  assert(index.covers('item', 'a') && !index.covers('item', 'c') && !index.covers('fluid', 'a'));
+});
+
 check('chooses mods and the game jar from a folder, not libraries', () => {
   assert.deepStrictEqual(PackImport.selectJars([
     '.minecraft/libraries/a/lib.jar', '.minecraft/mods/one.jar', '.minecraft/mods/old.jar.disabled',

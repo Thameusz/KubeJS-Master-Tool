@@ -198,7 +198,11 @@ class FakeElement {
     return !event.defaultPrevented;
   }
   click() { this.dispatchEvent(new FakeEvent('click')); }
-  focus() { if (this._doc) this._doc.activeElement = this; }
+  focus() {
+    let top = this;
+    while (top.parentElement) top = top.parentElement;
+    if (top._doc) top._doc.activeElement = this;
+  }
 
   matches(selector) { return matchesSelector(this, selector); }
   contains(node) {
@@ -338,6 +342,7 @@ class FakeDocument {
     return el;
   }
   contains(node) { return this.documentElement.contains(node); }
+  getElementById(id) { return this.documentElement.querySelector(`#${id}`); }
   querySelector(sel) { return this.documentElement.querySelector(sel); }
   querySelectorAll(sel) { return this.documentElement.querySelectorAll(sel); }
 }
