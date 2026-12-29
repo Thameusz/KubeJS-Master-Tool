@@ -207,10 +207,8 @@ check('blasting screen supports smoking and campfireCooking', () => {
   assert.doesNotThrow(() => new vm.Script('ServerEvents.recipes(event => {\n' + code + '\n})'));
 });
 
-check('script reorder and backup export/import work', () => {
+check('script recipes can be reordered', () => {
   ctx.localStorage.clear();
-  app("setNavFavorites(['shaped', 'aeCharger'])");
-  app("setNavCollapsed(['mek', 'util'])");
   clickExampleFor('shaped');
   $('#btn-add-script').click();
   clickExampleFor('furnace');
@@ -219,44 +217,6 @@ check('script reorder and backup export/import work', () => {
   const ids = app('loadScript().map(e => e.id)');
   app('moveScriptItem(' + JSON.stringify(ids[1]) + ', -1)');
   assert.strictEqual(app('loadScript().map(e => e.screen)').join(','), 'furnace,shaped');
-  let downloaded = null;
-  const origCreate = ctx.document.createElement.bind(ctx.document);
-  ctx.document.createElement = (tag) => {
-    const el = origCreate(tag);
-    if (String(tag).toLowerCase() === 'a') {
-      const _click = el.click.bind(el);
-      el.click = () => { downloaded = el.download; _click(); };
-    }
-    return el;
-  };
-  ctx.Blob = class Blob { constructor(parts, opts) { this.parts = parts; this.type = opts && opts.type || ''; } };
-  const blobs = [];
-  ctx.URL = { createObjectURL: (b) => { blobs.push(b); return 'blob:test'; }, revokeObjectURL: () => {} };
-  app('exportBackup()');
-  assert.strictEqual(downloaded, 'kubejs-master-tool-backup.json');
-  const backup = JSON.parse(blobs[blobs.length - 1].parts.join(''));
-  assert.strictEqual(backup.version, 1);
-  assert.strictEqual(backup.script.length, 2);
-  assert(backup.history.length >= 1);
-  assert.deepStrictEqual(backup.favorites.sort(), ['aeCharger', 'shaped']);
-  assert.deepStrictEqual(backup.collapsed.sort(), ['mek', 'util']);
-  ctx.localStorage.clear();
-  app('setNavFavorites([])');
-  app('setNavCollapsed([])');
-  app('saveScript([])');
-  app("localStorage.setItem('kubejs-master-tool-history','[]')");
-  ctx.FileReader = class { readAsText() { this.onload(); } get result() { return JSON.stringify(backup); } };
-  app('importBackupFile({})');
-  assert.strictEqual(app('loadScript().length'), 2);
-  assert.strictEqual(app('loadScript().map(e => e.screen)').join(','), 'furnace,shaped');
-  assert(app('loadHistory().length') >= 1);
-  assert.strictEqual(app('[...navFavorites].sort().join(",")'), 'aeCharger,shaped');
-  assert.strictEqual(app('[...navCollapsed].sort().join(",")'), 'mek,util');
-  app('setNavFavorites([])');
-  app('setNavCollapsed([])');
-  ctx.FileReader = class { readAsText() { this.result = 'not json'; this.onload(); } };
-  app('importBackupFile({})');
-  assert($('#toast-msg').textContent.length > 0);
 });
 
 check('editing a script recipe updates it in place without duplicating or reordering', () => {
@@ -1195,11 +1155,11 @@ check('old ID-only drafts, history, script entries and backups still load on rem
 
   leaveWith(() => {});
   const backup = { version: 1, script: [], history: [], drafts: { remove: snapshot } };
-  ctx.FileReader = class { readAsText() { this.result = JSON.stringify(backup); this.onload(); } };
-  app('importBackupFile({})');
+  app(`ProjectPanel.openText(${JSON.stringify(JSON.stringify(backup))}, 'backup.json')`);
   $('.nav-item[data-screen="remove"]').click();
   assertLoaded();
   ctx.localStorage.clear();
+  app('Projects.open("default")');
 });
 
 check('replace generates replaceInput and replaceOutput with (filter, find, replacement)', () => {

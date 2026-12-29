@@ -218,6 +218,30 @@
             <button type="button" class="lang-btn active" data-lang="pt">PT</button>
             <button type="button" class="lang-btn" data-lang="en">EN</button>
           </div>
+          <div class="project-wrap">
+            <button type="button" class="pack-btn project-btn" id="btn-project" aria-expanded="false" title="Projetos" data-i18n-title="project.open">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+              <span class="project-btn-name" id="project-name"></span>
+            </button>
+            <div class="script-popover pack-popover" id="project-popover" hidden>
+              <div class="history-head">
+                <span data-i18n="project.title">Projetos</span>
+                <button type="button" class="btn-ghost btn-sm" id="btn-project-close" data-i18n="pack.close">Fechar</button>
+              </div>
+              <div class="pack-body">
+                <div class="pack-notices" id="project-notices" role="status"></div>
+                <ul class="project-list" id="project-list"></ul>
+                <div class="project-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-project-new" data-i18n="project.new">Novo projeto</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-project-open" data-i18n="project.openFile">Abrir arquivo</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-project-save" data-i18n="project.save" data-i18n-title="project.saveTitle">Salvar este projeto</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-project-backup" data-i18n="project.backup" data-i18n-title="project.backupTitle">Backup de tudo</button>
+                </div>
+                <p class="field-hint" data-i18n="project.hint"></p>
+                <input type="file" id="project-file" accept=".json,.js,application/json,text/javascript" hidden>
+              </div>
+            </div>
+          </div>
           <div class="pack-wrap">
             <button type="button" class="pack-btn" id="btn-pack" aria-expanded="false" title="Carregar itens do modpack" data-i18n-title="pack.open">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg>
@@ -247,7 +271,7 @@
                   <progress id="pack-progress-bar" max="1" value="0"></progress>
                   <code id="pack-progress-name"></code>
                 </div>
-                <div id="pack-notices" role="status"></div>
+                <div class="pack-notices" id="pack-notices" role="status"></div>
                 <div id="pack-status"></div>
               </div>
             </div>
@@ -263,11 +287,8 @@
               </div>
               <div class="history-list" id="script-list"></div>
               <div class="script-foot">
-                <button type="button" class="btn btn-secondary btn-sm" id="btn-script-export" data-i18n="script.export">Exportar backup</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="btn-script-import" data-i18n="script.import">Importar backup</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-script-copy" data-i18n="script.copyAll">Copiar tudo</button>
                 <button type="button" class="btn btn-primary btn-green btn-sm" id="btn-script-download" data-i18n="script.download">Baixar .js</button>
-                <input type="file" id="script-import-file" accept="application/json,.json" hidden>
               </div>
             </div>
           </div>
@@ -339,6 +360,8 @@
   <script src="vendor/tanstack-form.js"></script>
   <script src="field-rules.js"></script>
   <script src="form-adapter.js"></script>
+  <script src="projects.js"></script>
+  <script src="project-panel.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

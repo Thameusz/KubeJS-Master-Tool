@@ -136,7 +136,8 @@ var FieldRules = (() => {
 
   /**
    * Stays silent whenever the index cannot really tell: tags, IDs from KubeJS scripts, mods outside
-   * the loaded pack, and kinds the pack's files say nothing about for that mod.
+   * the loaded pack, kinds the pack's files say nothing about for that mod, and projects made with
+   * another modpack.
    */
   function warningOf(el) {
     const known = window.PackPanel?.known();
@@ -145,6 +146,8 @@ var FieldRules = (() => {
     const id = el.value.trim();
     if (list || check?.checked || id.startsWith('#') || !CHECKED_KINDS.includes(kind)) return '';
     const { index, label } = known;
+    // Made with another modpack: its IDs say nothing about the loaded one.
+    if (Projects.packDiffers(label)) return '';
     const ns = id.slice(0, id.indexOf(':'));
     if (ns === 'kubejs' || index.get(kind, id) || isUnlisted(kind, id)) return '';
 

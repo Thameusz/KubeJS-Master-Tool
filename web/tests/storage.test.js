@@ -1,5 +1,5 @@
 /**
- * Tests for what is kept between visits: drafts, history, script entries and backups.
+ * Tests for what is kept between visits: drafts, history and script entries. projects.test.js covers files.
  * Run with: node web/tests/storage.test.js
  */
 'use strict';
@@ -185,22 +185,6 @@ function withRows(page, L, rows) {
     page.type('#fu-in', 'mod:kept');
     await page.ctx.clock.tick(1000);
     assert.strictEqual(page.stored('drafts').furnace.fields['#fu-in'], 'mod:kept');
-  });
-
-  await check('importing during an edit keeps what was imported, language included', () => {
-    const page = open();
-    page.go('furnace');
-    page.type('#fu-in', 'mod:before');
-    page.$('#fu-example').click();
-    page.app('addToScript()');
-    page.app('startEditScriptItem(loadScript()[0].id)');
-    const backup = { version: 1, lang: 'en', script: [], history: [], drafts: { furnace: { fields: { '#fu-in': 'mod:imported' }, lists: {} } } };
-    page.ctx.FileReader = class { readAsText() { this.result = JSON.stringify(backup); this.onload(); } };
-    page.app('importBackupFile({})');
-    assert.strictEqual(page.$('#fu-in').value, 'mod:imported');
-    assert.strictEqual(page.stored('drafts').furnace.fields['#fu-in'], 'mod:imported');
-    assert.strictEqual(page.ctx.localStorage.getItem('kubejs-master-tool-lang'), 'en');
-    assert.strictEqual(open({ storage: page.ctx.storage }).$('#btn-add-script span[data-i18n]').textContent, 'Add to script');
   });
 
   console.log(`\n${passed} tests passed.`);

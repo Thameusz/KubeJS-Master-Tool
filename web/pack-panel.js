@@ -244,6 +244,7 @@ var PackPanel = (() => {
         if (!persistent) note('warn', 'pack.notSaved');
       } catch (_) { note('warn', 'pack.notSaved'); }
       applySources();
+      ProjectPanel.packImported();
       showToast(t('pack.loaded', { n: num(found.items.filter(e => e[3] & 1).length) }));
     }
     render();
@@ -268,6 +269,19 @@ var PackPanel = (() => {
 
   const relative = file => file.webkitRelativePath || file.name;
 
+  /** Scripts in the instance that were downloaded from this site: they can be opened as projects. */
+  const SCRIPT_PATH = /(^|\/)kubejs\/server_scripts\/.+\.js$/i;
+
+  async function findProjects(files) {
+    const found = [];
+    for (const { path, blob } of files.filter(f => SCRIPT_PATH.test(f.path) && f.blob.size < 20e6)) {
+      const source = await blob.text();
+      if (Projects.isMarked(source)) found.push({ name: path.split('/').pop(), source });
+    }
+    if (found.length) notices.push({ type: 'info', key: 'project.found', found });
+    return found.length > 0;
+  }
+
   /** Files from a picker or drop: [{ path, blob }] -> only the jars and archives worth reading. */
   function importFiles(files) {
     if (!files.length) return;
@@ -276,7 +290,8 @@ var PackPanel = (() => {
     const root = files[0].path.split('/');
     const label = root.length > 1 ? root[0] : files.length === 1 ? files[0].path : '';
     run(async (signal) => {
-      if (!inputs.length) { note('error', 'pack.noJars'); return; }
+      const hasProjects = await findProjects(files);
+      if (!inputs.length) { if (!hasProjects) note('error', 'pack.noJars'); return; }
       await importInputs(inputs, label, signal);
     });
   }
@@ -301,6 +316,7 @@ var PackPanel = (() => {
     forgetIcons();
     applySources();
     render();
+    ProjectPanel.render();
     showToast(t('pack.removed'));
   }
 
@@ -319,7 +335,7 @@ var PackPanel = (() => {
   /* ---------------------------------------------------------------- */
   async function walk(entry, path, out) {
     if (entry.isFile) {
-      if (!/\.(jar|zip|mrpack)$/i.test(entry.name)) return;
+      if (!/\.(jar|zip|mrpack)$/i.test(entry.name) && !SCRIPT_PATH.test(path + entry.name)) return;
       const blob = await new Promise((resolve, reject) => entry.file(resolve, reject));
       out.push({ path: path + entry.name, blob });
       return;
@@ -382,7 +398,9 @@ var PackPanel = (() => {
       </details>` : '';
     const action = n.key === 'pack.mrpack' && pendingDownload ? `
       <button type="button" class="btn btn-secondary btn-sm" id="btn-pack-download">${t('pack.download', { n: num(pendingDownload.files.length), size: megabytes(pendingDownload.size) })}</button>` : '';
-    return `<div class="pack-notice pack-notice-${n.type}"><span>${t(n.key, n.vars)}</span>${detail}${action}</div>`;
+    const projects = (n.found || []).map((f, i) => `
+      <button type="button" class="btn btn-secondary btn-sm" data-found="${i}">${escAttr(f.name)}</button>`).join('');
+    return `<div class="pack-notice pack-notice-${n.type}"><span>${t(n.key, n.vars)}</span>${detail}${action}${projects}</div>`;
   }
 
   function packHtml() {
@@ -425,6 +443,12 @@ var PackPanel = (() => {
     $('#pack-status').innerHTML = packHtml() + vanillaHtml();
     $('#btn-pack-download')?.addEventListener('click', startDownload);
     $('#btn-pack-remove')?.addEventListener('click', removePack);
+    $$('[data-found]', $('#pack-notices')).forEach(button => button.addEventListener('click', (e) => {
+      const { name, source } = notices.find(n => n.found).found[Number(button.dataset.found)];
+      e.stopPropagation();
+      close();
+      ProjectPanel.openText(source, name);
+    }));
     $('#btn-pack-remove-game')?.addEventListener('click', removeGame);
     $('#btn-pack-folder').disabled = $('#btn-pack-files').disabled = Boolean(job);
     renderProgress();
@@ -499,6 +523,7 @@ var PackPanel = (() => {
     icons.vanilla = gameIcons || null;
     applySources();
     render();
+    ProjectPanel.render();
   }
 
   /** What the warnings check against; label is null without a modpack, when only vanilla is known. */

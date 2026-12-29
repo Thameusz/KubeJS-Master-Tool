@@ -39,6 +39,7 @@ class FakeEvent {
   }
   preventDefault() { this.defaultPrevented = true; }
   stopPropagation() { this._stop = true; }
+  composedPath() { return this._path || []; }
   stopImmediatePropagation() { this._stopImm = true; }
 }
 
@@ -186,6 +187,7 @@ class FakeElement {
     for (let n = this; n; n = n.parentElement) path.push(n);
     const root = path[path.length - 1];
     if (root._doc) path.push(root._doc);
+    event._path = path;
     const invoke = (node, capture) => {
       for (const item of (node._listeners?.get(event.type) || [])) {
         if (item.capture !== capture || event._stopImm) continue;

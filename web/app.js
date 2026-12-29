@@ -69,11 +69,43 @@ const I18N = {
     'script.cleared': 'Script limpo.',
     'script.moveUp': 'Mover para cima',
     'script.moveDown': 'Mover para baixo',
-    'script.export': 'Exportar backup',
-    'script.import': 'Importar backup',
-    'script.exported': 'Backup exportado.',
-    'script.imported': 'Backup importado.',
-    'script.importError': 'Não foi possível importar o backup.',
+    'project.title': 'Projetos',
+    'project.open': 'Projetos: trocar, salvar e abrir',
+    'project.default': 'Meu projeto',
+    'project.new': 'Novo projeto',
+    'project.name': 'Nome do projeto',
+    'project.saveName': 'OK',
+    'project.rename': 'Renomear',
+    'project.delete': 'Excluir',
+    'project.isOpen': 'Aberto',
+    'project.recipes': '{n} receita|{n} receitas',
+    'project.openFile': 'Abrir arquivo',
+    'project.save': 'Salvar este projeto',
+    'project.backup': 'Backup de tudo',
+    'project.hint': 'Abrir um arquivo sempre cria um projeto novo. Serve um projeto salvo, um backup ou um recipes.js baixado daqui.',
+    'project.saveTitle': 'Baixa um arquivo só com as receitas e os rascunhos do projeto aberto',
+    'project.backupTitle': 'Baixa um arquivo com todos os projetos, o histórico, os favoritos e o idioma',
+    'project.confirmDelete': 'Excluir "{name}" ({n})? Não dá para desfazer.',
+    'project.deleted': 'Projeto excluído.',
+    'project.fileSaved': 'Projeto salvo em arquivo.',
+    'project.backupSaved': 'Backup de tudo salvo em arquivo.',
+    'project.opened': 'Aberto como projeto novo: {name}, com {n}.',
+    'project.openedMany': '{n} projetos adicionados. Os que você já tinha não mudaram.',
+    'project.edited': 'O código de {file} foi editado depois de baixado. Essas edições não estão nos formulários: só veio o que foi gerado aqui.',
+    'project.newer': '{file} foi salvo por uma versão mais nova deste site. Pode faltar alguma coisa.',
+    'project.noForms': '{file} não pode ser aberto como formulário. Só um recipes.js baixado por este site guarda os dados dos formulários.',
+    'project.badFile': '{file} não é um projeto nem um backup válido.',
+    'project.noRoom': 'O navegador não teve espaço para abrir {file}. Nada foi alterado.',
+    'project.shared': 'O backup também traz histórico, favoritos e idioma. Os seus não foram alterados.',
+    'project.sharedAdded': 'Histórico e favoritos adicionados.',
+    'project.twoTabs': 'Este projeto está aberto em outra aba. As duas salvam nos mesmos rascunhos: feche uma delas ou abra outro projeto aqui.',
+    'project.twoTabsShort': 'Este projeto está aberto em outra aba.',
+    'project.otherPack': 'Este projeto foi feito com o modpack {made}, e o carregado é {loaded}. Os avisos de ID ficam desligados.',
+    'project.packUnnamed': 'sem nome',
+    'project.deletedElsewhere': 'Este projeto foi excluído em outra aba.',
+    'project.found': 'A pasta tem scripts feitos neste site. Abra como projeto para continuar editando:',
+    'project.action.addShared': 'Juntar aos meus e usar o idioma do backup',
+    'project.action.usePack': 'Usar o modpack carregado neste projeto',
     'pack.title': 'Modpack',
     'pack.open': 'Carregar itens do modpack',
     'pack.intro': 'Carregue os mods do seu modpack para preencher os campos pelo nome dos itens. Os arquivos são lidos no seu navegador e nada é enviado.',
@@ -784,11 +816,43 @@ const I18N = {
     'script.cleared': 'Script cleared.',
     'script.moveUp': 'Move up',
     'script.moveDown': 'Move down',
-    'script.export': 'Export backup',
-    'script.import': 'Import backup',
-    'script.exported': 'Backup exported.',
-    'script.imported': 'Backup imported.',
-    'script.importError': 'Could not import backup.',
+    'project.title': 'Projects',
+    'project.open': 'Projects: switch, save and open',
+    'project.default': 'My project',
+    'project.new': 'New project',
+    'project.name': 'Project name',
+    'project.saveName': 'OK',
+    'project.rename': 'Rename',
+    'project.delete': 'Delete',
+    'project.isOpen': 'Open',
+    'project.recipes': '{n} recipe|{n} recipes',
+    'project.openFile': 'Open file',
+    'project.save': 'Save this project',
+    'project.backup': 'Back up everything',
+    'project.hint': 'Opening a file always creates a new project. It can be a saved project, a backup or a recipes.js downloaded here.',
+    'project.saveTitle': 'Downloads a file with only the recipes and drafts of the open project',
+    'project.backupTitle': 'Downloads a file with every project, the history, the favorites and the language',
+    'project.confirmDelete': 'Delete "{name}" ({n})? This cannot be undone.',
+    'project.deleted': 'Project deleted.',
+    'project.fileSaved': 'Project saved to a file.',
+    'project.backupSaved': 'Backup of everything saved to a file.',
+    'project.opened': 'Opened as a new project: {name}, with {n}.',
+    'project.openedMany': '{n} projects added. The ones you already had did not change.',
+    'project.edited': 'The code in {file} was edited after it was downloaded. Those edits are not in the forms: only what was generated here came along.',
+    'project.newer': '{file} was saved by a newer version of this site. Something may be missing.',
+    'project.noForms': '{file} cannot be opened as forms. Only a recipes.js downloaded from this site keeps the form data.',
+    'project.badFile': '{file} is not a valid project or backup.',
+    'project.noRoom': 'The browser had no room to open {file}. Nothing was changed.',
+    'project.shared': 'The backup also has history, favorites and language. Yours were not changed.',
+    'project.sharedAdded': 'History and favorites added.',
+    'project.twoTabs': 'This project is open in another tab. Both save to the same drafts: close one of them or open another project here.',
+    'project.twoTabsShort': 'This project is open in another tab.',
+    'project.otherPack': 'This project was made with the modpack {made}, and the loaded one is {loaded}. ID warnings are off.',
+    'project.packUnnamed': 'unnamed',
+    'project.deletedElsewhere': 'This project was deleted in another tab.',
+    'project.found': 'The folder has scripts made on this site. Open one as a project to keep editing it:',
+    'project.action.addShared': 'Add to mine and use the backup\'s language',
+    'project.action.usePack': 'Use the loaded modpack in this project',
     'pack.title': 'Modpack',
     'pack.open': 'Load modpack items',
     'pack.intro': 'Load your modpack\'s mods to fill in fields by item name. Files are read in your browser and nothing is uploaded.',
@@ -1451,7 +1515,7 @@ let lang = (() => {
 
 function t(key, vars) {
   let s = I18N[lang]?.[key] ?? I18N.pt[key] ?? key;
-  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, () => String(v));
   return s;
 }
 
@@ -1692,17 +1756,9 @@ function renderHistory() {
 /* ------------------------------------------------------------------ */
 /* Script builder (multiple recipes in one file)                      */
 /* ------------------------------------------------------------------ */
-const SCRIPT_KEY = 'kubejs-master-tool-script';
+function loadScript() { return Projects.load('script'); }
 
-function loadScript() {
-  try {
-    const raw = localStorage.getItem(SCRIPT_KEY);
-    const list = raw ? JSON.parse(raw) : [];
-    return Array.isArray(list) ? list : [];
-  } catch (_) { return []; }
-}
-
-function saveScript(list) { return storeSet(SCRIPT_KEY, list); }
+function saveScript(list) { return Projects.save('script', list); }
 
 function buildScript() {
   const items = loadScript();
@@ -1790,6 +1846,8 @@ function addToScript() {
   list.push({ id: uid(), screen: currentScreen, registry, code, snapshot });
   if (!savedOrWarn(saveScript(list))) return;
   renderScript();
+  ProjectPanel.adoptPack();
+  ProjectPanel.render();
   showToast(t('script.added'));
 }
 
@@ -1879,70 +1937,6 @@ function renderScript() {
     el.querySelector('[data-action="up"]').addEventListener('click', () => moveScriptItem(id, -1));
     el.querySelector('[data-action="down"]').addEventListener('click', () => moveScriptItem(id, 1));
   });
-}
-
-function downloadScript() {
-  const content = buildScript();
-  if (!content) { showToast(t('script.empty'), 'error'); return; }
-  const blob = new Blob([content], { type: 'text/javascript;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'recipes.js';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function exportBackup() {
-  const data = {
-    version: 1,
-    exportedAt: new Date().toISOString(),
-    lang,
-    drafts: loadDrafts(),
-    history: loadHistory(),
-    script: loadScript(),
-    favorites: [...navFavorites],
-    collapsed: [...navCollapsed]
-  };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'kubejs-master-tool-backup.json';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast(t('script.exported'));
-}
-
-function importBackupFile(file) {
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const data = JSON.parse(String(reader.result || ''));
-      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('bad');
-      // First: ending an edit puts back the drafts from before it, which must not land on the imported ones.
-      cancelScriptEdit();
-      const saved = [];
-      if (Array.isArray(data.script)) saved.push(saveScript(data.script.filter(e => e && typeof e.code === 'string' && typeof e.id === 'string')));
-      if (Array.isArray(data.history)) saved.push(saveHistory(data.history));
-      if (data.drafts && typeof data.drafts === 'object' && !Array.isArray(data.drafts)) saved.push(saveDrafts(data.drafts));
-      if (data.lang === 'pt' || data.lang === 'en') { lang = data.lang; saved.push(storeSet(LANG_KEY, lang)); }
-      if (Array.isArray(data.favorites)) setNavFavorites(data.favorites);
-      if (Array.isArray(data.collapsed)) setNavCollapsed(data.collapsed);
-      applyStaticI18n();
-      renderScript();
-      renderHistory();
-      renderScreen(currentScreen, loadDraft(currentScreen));
-      if (savedOrWarn(saved.every(Boolean))) showToast(t('script.imported'));
-    } catch (_) {
-      showToast(t('script.importError'), 'error');
-    }
-  };
-  reader.readAsText(file);
 }
 
 /* ------------------------------------------------------------------ */
@@ -5296,19 +5290,11 @@ const SCREENS = {
 /* ------------------------------------------------------------------ */
 /* Per-screen drafts                                                  */
 /* ------------------------------------------------------------------ */
-const DRAFT_KEY = 'kubejs-master-tool-drafts';
-
-function loadDrafts() {
-  try {
-    const raw = localStorage.getItem(DRAFT_KEY);
-    const obj = raw ? JSON.parse(raw) : {};
-    return obj && typeof obj === 'object' ? obj : {};
-  } catch (_) { return {}; }
-}
+function loadDrafts() { return Projects.load('drafts'); }
 
 function loadDraft(key) { return loadDrafts()[key] || null; }
 
-function saveDrafts(drafts) { return storeSet(DRAFT_KEY, drafts); }
+function saveDrafts(drafts) { return Projects.save('drafts', drafts); }
 
 /* After an edit is cancelled the form still shows the script entry, which is not the user's draft. */
 let discardForm = false;
@@ -5326,6 +5312,20 @@ function scheduleDraftSave() {
   discardForm = false;
   clearTimeout(draftTimer);
   draftTimer = setTimeout(() => saveDraft(currentScreen), 300);
+}
+
+/* What a project switch needs from the open form; projects.js calls these in order. */
+function leaveProject({ discard }) {
+  cancelScriptEdit();
+  if (discard) discardForm = true;
+  saveDraft(currentScreen);
+  clearTimeout(draftTimer);
+}
+
+function enterProject() {
+  renderScreen(currentScreen);
+  renderScript();
+  ProjectPanel.render();
 }
 
 /* ------------------------------------------------------------------ */
@@ -5665,6 +5665,7 @@ function applyStaticI18n() {
   syncNavFavoriteButtons();
   filterNav();
   window.PackPanel?.render();
+  ProjectPanel.render();
 }
 
 function setLanguage(next) {
@@ -5680,8 +5681,10 @@ function setLanguage(next) {
 }
 
 function init() {
+  Projects.init({ leave: leaveProject, enter: enterProject, refresh: ProjectPanel.refresh });
   initNavTools();
   applyStaticI18n();
+  ProjectPanel.init();
 
   // Nav clicks
   $$('.nav-item').forEach(btn => {
@@ -5734,14 +5737,7 @@ function init() {
   });
   $('#btn-script-clear').addEventListener('click', clearScript);
   $('#btn-script-copy').addEventListener('click', () => copyText(buildScript()));
-  $('#btn-script-download').addEventListener('click', downloadScript);
-  $('#btn-script-export').addEventListener('click', exportBackup);
-  $('#btn-script-import').addEventListener('click', () => $('#script-import-file').click());
-  $('#script-import-file').addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0];
-    e.target.value = '';
-    if (file) importBackupFile(file);
-  });
+  $('#btn-script-download').addEventListener('click', ProjectPanel.saveScriptFile);
 
   document.addEventListener('click', (e) => {
     if (!$('#history-popover').hidden && !e.target.closest('.history-wrap')) closeHistory();
