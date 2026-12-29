@@ -548,6 +548,8 @@ const I18N = {
     'nav.unfavorite': 'Desfavoritar',
     'nav.emptySearch': 'Nenhuma aba encontrada.',
     'nav.emptyFavorites': 'Nenhum favorito ainda. Use a estrela ao lado de uma aba.',
+    'nav.collapse': 'Recolher categoria',
+    'nav.expand': 'Expandir categoria',
 
     /* Mekanism chemical machines */
     'nav.mekChemicalInfusing.label': 'Chemical Infuser', 'nav.mekChemicalInfusing.hint': 'Mekanism',
@@ -1142,6 +1144,8 @@ const I18N = {
     'nav.unfavorite': 'Unfavorite',
     'nav.emptySearch': 'No matching tabs.',
     'nav.emptyFavorites': 'No favorites yet. Use the star next to a tab.',
+    'nav.collapse': 'Collapse category',
+    'nav.expand': 'Expand category',
 
     /* Mekanism chemical machines */
     'nav.mekChemicalInfusing.label': 'Chemical Infuser', 'nav.mekChemicalInfusing.hint': 'Mekanism',
@@ -1641,7 +1645,8 @@ function exportBackup() {
     drafts: loadDrafts(),
     history: loadHistory(),
     script: loadScript(),
-    favorites: [...navFavorites]
+    favorites: [...navFavorites],
+    collapsed: [...navCollapsed]
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
   const url = URL.createObjectURL(blob);
@@ -1666,6 +1671,7 @@ function importBackupFile(file) {
       if (data.drafts && typeof data.drafts === 'object' && !Array.isArray(data.drafts)) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data.drafts)); } catch (_) {} }
       if (data.lang === 'pt' || data.lang === 'en') { lang = data.lang; try { localStorage.setItem(LANG_KEY, lang); } catch (_) {} }
       if (Array.isArray(data.favorites)) setNavFavorites(data.favorites);
+      if (Array.isArray(data.collapsed)) setNavCollapsed(data.collapsed);
       cancelScriptEdit();
       applyStaticI18n();
       renderScript();
@@ -4835,10 +4841,18 @@ function renderScreen(key, preserved = null) {
 /* Sidebar search and favorites                                       */
 /* ------------------------------------------------------------------ */
 const NAV_FAVORITES_KEY = 'kubejs-master-tool-favorites';
+const NAV_COLLAPSED_KEY = 'kubejs-master-tool-collapsed';
+const NAV_CATEGORIES = new Set($$('.nav-section').map(section => section.dataset.category));
 let navFavorites = (() => {
   try {
     const values = JSON.parse(localStorage.getItem(NAV_FAVORITES_KEY) || '[]');
     return new Set(Array.isArray(values) ? values.filter(key => typeof key === 'string' && SCREENS[key]) : []);
+  } catch (_) { return new Set(); }
+})();
+let navCollapsed = (() => {
+  try {
+    const values = JSON.parse(localStorage.getItem(NAV_COLLAPSED_KEY) || '[]');
+    return new Set(Array.isArray(values) ? values.filter(key => NAV_CATEGORIES.has(key)) : []);
   } catch (_) { return new Set(); }
 })();
 let navFavoritesOnly = false;
@@ -4849,6 +4863,10 @@ function normalizeNavText(value) {
 
 function saveNavFavorites() {
   try { localStorage.setItem(NAV_FAVORITES_KEY, JSON.stringify([...navFavorites])); } catch (_) {}
+}
+
+function saveNavCollapsed() {
+  try { localStorage.setItem(NAV_COLLAPSED_KEY, JSON.stringify([...navCollapsed])); } catch (_) {}
 }
 
 function syncNavFavoriteButtons() {
@@ -4876,27 +4894,33 @@ function filterNav() {
   const nav = $('#nav');
   if (!nav) return;
   const query = normalizeNavText($('#nav-search-input')?.value);
+  const filtering = Boolean(query || navFavoritesOnly);
   let visible = 0;
-  $$('.nav-entry', nav).forEach(entry => {
-    const btn = entry.querySelector('.nav-item');
-    const screen = btn.dataset.screen;
-    const def = SCREENS[screen];
-    const searchText = `${btn.textContent} ${screen} ${def ? `${t(def.title)} ${t(def.badge)}` : ''}`;
-    const matchesQuery = !query || normalizeNavText(searchText).includes(query);
-    const matchesFavorite = !navFavoritesOnly || navFavorites.has(screen);
-    entry.hidden = !(matchesQuery && matchesFavorite);
-    if (!entry.hidden) visible++;
-  });
   $$('.nav-section', nav).forEach(section => {
-    let hasVisible = false;
+    const collapsed = !filtering && navCollapsed.has(section.dataset.category);
+    section.setAttribute('aria-expanded', String(!collapsed));
+    const label = section.querySelector('[data-i18n]')?.textContent || section.textContent.trim();
+    const action = t(collapsed ? 'nav.expand' : 'nav.collapse');
+    section.title = `${action}: ${label}`;
+    section.setAttribute('aria-label', `${action}: ${label}`);
+    let hasMatches = false;
     for (let node = section.nextElementSibling; node && !node.classList.contains('nav-section'); node = node.nextElementSibling) {
-      if (node.classList.contains('nav-entry') && !node.hidden) { hasVisible = true; break; }
+      if (!node.classList.contains('nav-entry')) continue;
+      const btn = node.querySelector('.nav-item');
+      const screen = btn.dataset.screen;
+      const def = SCREENS[screen];
+      const searchText = `${btn.textContent} ${screen} ${def ? `${t(def.title)} ${t(def.badge)}` : ''}`;
+      const matches = (!query || normalizeNavText(searchText).includes(query)) && (!navFavoritesOnly || navFavorites.has(screen));
+      if (matches) hasMatches = true;
+      node.hidden = !(matches && !collapsed);
+      if (!node.hidden) visible++;
     }
-    section.hidden = !hasVisible;
+    section.hidden = !hasMatches;
   });
   const empty = $('#nav-empty');
   if (empty) {
-    empty.hidden = visible > 0;
+    const hasSections = $$('.nav-section', nav).some(section => !section.hidden);
+    empty.hidden = visible > 0 || hasSections;
     empty.textContent = t(navFavoritesOnly && !navFavorites.size ? 'nav.emptyFavorites' : 'nav.emptySearch');
   }
   const clear = $('#nav-search-clear');
@@ -4907,6 +4931,12 @@ function setNavFavorites(values) {
   navFavorites = new Set((Array.isArray(values) ? values : []).filter(key => typeof key === 'string' && SCREENS[key]));
   saveNavFavorites();
   syncNavFavoriteButtons();
+  filterNav();
+}
+
+function setNavCollapsed(values) {
+  navCollapsed = new Set((Array.isArray(values) ? values : []).filter(key => NAV_CATEGORIES.has(key)));
+  saveNavCollapsed();
   filterNav();
 }
 
@@ -4942,6 +4972,21 @@ function initNavTools() {
     navFavoritesOnly = !navFavoritesOnly;
     syncNavFavoriteButtons();
     filterNav();
+  });
+  $$('.nav-section', nav).forEach(section => {
+    section.addEventListener('click', () => {
+      const input = $('#nav-search-input');
+      if (input.value || navFavoritesOnly) {
+        input.value = '';
+        navFavoritesOnly = false;
+        syncNavFavoriteButtons();
+      }
+      const category = section.dataset.category;
+      const next = new Set(navCollapsed);
+      if (next.has(category)) next.delete(category);
+      else next.add(category);
+      setNavCollapsed([...next]);
+    });
   });
   syncNavFavoriteButtons();
   filterNav();

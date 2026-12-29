@@ -572,6 +572,7 @@ check('blasting screen supports smoking and campfireCooking', () => {
 check('script reorder and backup export/import work', () => {
   ctx.localStorage.clear();
   app("setNavFavorites(['shaped', 'aeCharger'])");
+  app("setNavCollapsed(['mek', 'util'])");
   clickExampleFor('shaped');
   $('#btn-add-script').click();
   clickExampleFor('furnace');
@@ -600,8 +601,10 @@ check('script reorder and backup export/import work', () => {
   assert.strictEqual(backup.script.length, 2);
   assert(backup.history.length >= 1);
   assert.deepStrictEqual(backup.favorites.sort(), ['aeCharger', 'shaped']);
+  assert.deepStrictEqual(backup.collapsed.sort(), ['mek', 'util']);
   ctx.localStorage.clear();
   app('setNavFavorites([])');
+  app('setNavCollapsed([])');
   app('saveScript([])');
   app("localStorage.setItem('kubejs-master-tool-history','[]')");
   ctx.FileReader = class { readAsText() { this.onload(); } get result() { return JSON.stringify(backup); } };
@@ -610,7 +613,9 @@ check('script reorder and backup export/import work', () => {
   assert.strictEqual(app('loadScript().map(e => e.screen)').join(','), 'furnace,shaped');
   assert(app('loadHistory().length') >= 1);
   assert.strictEqual(app('[...navFavorites].sort().join(",")'), 'aeCharger,shaped');
+  assert.strictEqual(app('[...navCollapsed].sort().join(",")'), 'mek,util');
   app('setNavFavorites([])');
+  app('setNavCollapsed([])');
   ctx.FileReader = class { readAsText() { this.result = 'not json'; this.onload(); } };
   app('importBackupFile({})');
   assert($('#toast-msg').textContent.length > 0);
@@ -1271,6 +1276,63 @@ check('favorites persist, filter navigation and survive language changes', () =>
   $('#nav-favorites-filter').click();
   assert.strictEqual($$('.nav-entry').filter(entry => !entry.hidden).length, 50);
   app('setNavFavorites([])');
+});
+
+check('category headers collapse and expand, persisting the state', () => {
+  app('setNavCollapsed([])');
+  const vanillaHeader = $('.nav-section[data-category="vanilla"]');
+  const createHeader = $('.nav-section[data-category="create"]');
+  const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).length;
+  assert.strictEqual(visible(), 50);
+  vanillaHeader.click();
+  assert.strictEqual(vanillaHeader.getAttribute('aria-expanded'), 'false');
+  assert.strictEqual(vanillaHeader.hidden, false);
+  assert.strictEqual($('.nav-fav[data-screen="shaped"]').closest('.nav-entry').hidden, true);
+  assert.strictEqual(visible(), 45);
+  assert.deepStrictEqual(JSON.parse(ctx.localStorage.getItem('kubejs-master-tool-collapsed')), ['vanilla']);
+  assert(vanillaHeader.getAttribute('aria-label').includes('Expandir'));
+  assert(createHeader.getAttribute('aria-expanded'), 'true');
+  vanillaHeader.click();
+  assert.strictEqual(vanillaHeader.getAttribute('aria-expanded'), 'true');
+  assert.strictEqual(visible(), 50);
+  assert.deepStrictEqual(JSON.parse(ctx.localStorage.getItem('kubejs-master-tool-collapsed')), []);
+});
+
+check('search and favorites expand collapsed categories without hiding matches', () => {
+  app('setNavCollapsed(["vanilla", "fw"])');
+  const input = $('#nav-search-input');
+  const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).map(entry => entry.dataset.screen);
+  assert.strictEqual(visible().length, 36);
+  input.value = 'smithing';
+  input.dispatchEvent(new ctx.Event('input'));
+  assert.deepStrictEqual(visible(), ['smithing']);
+  assert.strictEqual($('.nav-section[data-category="vanilla"]').getAttribute('aria-expanded'), 'true');
+  assert.strictEqual($('.nav-empty').hidden, true);
+  input.value = '';
+  input.dispatchEvent(new ctx.Event('input'));
+  assert.strictEqual(visible().length, 36);
+  assert.strictEqual($('.nav-section[data-category="vanilla"]').getAttribute('aria-expanded'), 'false');
+
+  app("setNavFavorites(['fwMelting'])");
+  $('#nav-favorites-filter').click();
+  assert.deepStrictEqual(visible(), ['fwMelting']);
+  $('.nav-section[data-category="fw"]').click();
+  assert.strictEqual(input.value, '');
+  assert.strictEqual($('#nav-favorites-filter').getAttribute('aria-pressed'), 'false');
+  assert.strictEqual($('.nav-section[data-category="fw"]').getAttribute('aria-expanded'), 'true');
+  assert.strictEqual(visible().length, 45);
+  $('#nav-favorites-filter').click();
+  $('#nav-favorites-filter').click();
+  app('setNavFavorites([])');
+  app('setNavCollapsed([])');
+});
+
+check('collapsing every category keeps headers visible without empty-state message', () => {
+  app("setNavCollapsed(['vanilla', 'create', 'mek', 'ae2', 'fw', 'util'])");
+  assert.strictEqual($$('.nav-entry').filter(entry => !entry.hidden).length, 0);
+  assert.strictEqual($$('.nav-section').filter(section => !section.hidden).length, 6);
+  assert.strictEqual($('#nav-empty').hidden, true);
+  app('setNavCollapsed([])');
 });
 
 console.log(`\n${passed} tests passed.`);

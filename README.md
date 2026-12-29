@@ -11,10 +11,10 @@ Gerador de receitas KubeJS para Minecraft (vanilla, Create, Mekanism, Applied En
 - 5 telas para Applied Energistics 2: Charger, Inscriber, Transform, Entropy e Matter Cannon, gerando o JSON nativo do AE2 com `event.custom`, sem addon adicional.
 - 9 telas para os registros de receita do [ForgeWeave](https://github.com/gkissel/forgeweave): Fusão, Fundição, Ligas, Combustível, Entidades, Núcleos, Modificadores, Gravação e Bancada de Modificadores, geradas com `ServerEvents.registry` e `event.createFromJson`.
 - Interface em português (padrão) e inglês.
-- Sidebar organizada por categoria: Vanilla, Create, Mekanism, Applied Energistics 2, ForgeWeave e Utilitário.
-- **Busca e favoritos**: pesquisa por aba, título, mod ou ID, ignorando acentos; favoritos persistentes com filtro dedicado.
+- Sidebar organizada por categoria: Vanilla, Create, Mekanism, Applied Energistics 2, ForgeWeave e Utilitário, com cabeçalhos recolhíveis para economizar espaço.
+- **Busca e favoritos**: pesquisa por aba, título, mod ou ID, ignorando acentos; favoritos persistentes com filtro dedicado; categorias recolhidas se expandem automaticamente durante a busca.
 - Exemplos prontos, rascunhos automáticos por aba, histórico (filtrar por tipo, fixar/copiar/carregar) e botão **Limpar** por tela.
-- **Backup local**: exportar/importar rascunhos, histórico, script, idioma e favoritos em `kubejs-master-tool-backup.json`.
+- **Backup local**: exportar/importar rascunhos, histórico, script, idioma, favoritos e categorias recolhidas em `kubejs-master-tool-backup.json`.
 - Crafting Table com seletor Shaped/Shapeless: grade 3x3, mais opções (A–H), tags `#`, limpar grade e clique direito para apagar slot no modo Shaped.
 - Crusher com múltiplos outputs principais e secundários; Sequenced com passo `Filling` (mB, padrão 250).
 - Reordenação de linhas, validação de campos, `Ctrl/Cmd+Enter` para gerar.
@@ -37,7 +37,7 @@ Depois acesse `http://localhost:8000`. Rascunhos, histórico, script e idioma fi
 node web/tests/generator.test.js
 ```
 
-Os testes validam as 50 abas em PT e EN, os dois modos da Crafting Table, o código JavaScript gerado, as integrações Mekanism/AE2/ForgeWeave, o pacote químico, busca e favoritos, listas dinâmicas e rascunhos, validação de campos, script completo e botão Limpar.
+Os testes validam as 50 abas em PT e EN, os dois modos da Crafting Table, o código JavaScript gerado, as integrações Mekanism/AE2/ForgeWeave, o pacote químico, categorias recolhíveis, busca e favoritos, listas dinâmicas e rascunhos, validação de campos, script completo e botão Limpar.
 
 ## 🌐 Publicação (GitHub Pages)
 
@@ -66,10 +66,10 @@ Static KubeJS recipe generator for Minecraft (vanilla, Create, Mekanism, Applied
 - 5 screens for Applied Energistics 2: Charger, Inscriber, Transform, Entropy and Matter Cannon, generating native AE2 JSON with `event.custom`, with no additional addon.
 - 9 screens for [ForgeWeave](https://github.com/gkissel/forgeweave) recipe registries: Melting, Casting, Alloying, Fuel, Entity Melting, Core Transform, Modifiers, Embossing and Modifier Worktable, generated with `ServerEvents.registry` and `event.createFromJson`.
 - Portuguese (default) and English interface.
-- Sidebar grouped by category: Vanilla, Create, Mekanism, Applied Energistics 2, ForgeWeave and Utility.
-- **Search and favorites**: search by tab, title, mod or ID with accent-insensitive matching; persistent favorites with a dedicated filter.
+- Sidebar grouped by category: Vanilla, Create, Mekanism, Applied Energistics 2, ForgeWeave and Utility, with collapsible headers to save space.
+- **Search and favorites**: search by tab, title, mod or ID with accent-insensitive matching; persistent favorites with a dedicated filter; collapsed categories expand automatically while searching.
 - Ready examples, per-tab drafts, history (filter by type, pin/copy/load) and a per-screen **Clear** button.
-- **Local backup**: export/import drafts, history, script, language and favorites as `kubejs-master-tool-backup.json`.
+- **Local backup**: export/import drafts, history, script, language, favorites and collapsed categories as `kubejs-master-tool-backup.json`.
 - Crafting Table with Shaped/Shapeless selector: 3x3 grid with A–H keys, `#` tags, clear grid and right-click to erase a slot in Shaped mode.
 - Crusher with multiple primary/secondary outputs; Sequenced `Filling` step (mB, default 250).
 - Row reordering, field validation, `Ctrl/Cmd+Enter` to generate.
