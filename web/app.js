@@ -560,6 +560,8 @@ const I18N = {
     'nav.mekReaction.label': 'Reaction (PRC)', 'nav.mekReaction.hint': 'Mekanism',
     'nav.mekRotary.label': 'Rotary', 'nav.mekRotary.hint': 'Mekanism',
     'nav.mekSeparating.label': 'Separator', 'nav.mekSeparating.hint': 'Mekanism',
+    'nav.mekCentrifuging.label': 'Centrifuge', 'nav.mekCentrifuging.hint': 'Mekanism',
+    'nav.mekEvaporating.label': 'Evaporation', 'nav.mekEvaporating.hint': 'Mekanism',
     'mek.chemicalOutput': 'Químico de saída',
     'mek.chemicalOutputOptional': 'Output químico (opcional)',
     'mek.fluidInput': 'Fluido de entrada',
@@ -602,7 +604,13 @@ const I18N = {
     'mek.rotary.generate': 'Gerar Rotary',
     'mek.separating.title': 'Electrolytic Separator',
     'mek.separating.desc': 'Separa fluido em dois químicos com <code>event.recipes.mekanism.separating</code>. Requer KubeJS Mekanism.',
-    'mek.separating.generate': 'Gerar Separating'
+    'mek.separating.generate': 'Gerar Separating',
+    'mek.centrifuging.title': 'Isotopic Centrifuge',
+    'mek.centrifuging.desc': 'Transforma um químico em outro com <code>event.recipes.mekanism.centrifuging</code>. Requer KubeJS Mekanism.',
+    'mek.centrifuging.generate': 'Gerar Centrifuging',
+    'mek.evaporating.title': 'Thermal Evaporation Plant',
+    'mek.evaporating.desc': 'Transforma um fluido em outro com <code>event.recipes.mekanism.evaporating</code>. Requer KubeJS Mekanism.',
+    'mek.evaporating.generate': 'Gerar Evaporating'
   },
   en: {
     'brand.sub': 'Recipe generator',
@@ -1156,6 +1164,8 @@ const I18N = {
     'nav.mekReaction.label': 'Reaction (PRC)', 'nav.mekReaction.hint': 'Mekanism',
     'nav.mekRotary.label': 'Rotary', 'nav.mekRotary.hint': 'Mekanism',
     'nav.mekSeparating.label': 'Separator', 'nav.mekSeparating.hint': 'Mekanism',
+    'nav.mekCentrifuging.label': 'Centrifuge', 'nav.mekCentrifuging.hint': 'Mekanism',
+    'nav.mekEvaporating.label': 'Evaporation', 'nav.mekEvaporating.hint': 'Mekanism',
     'mek.chemicalOutput': 'Chemical output',
     'mek.chemicalOutputOptional': 'Chemical output (optional)',
     'mek.fluidInput': 'Fluid input',
@@ -1198,7 +1208,13 @@ const I18N = {
     'mek.rotary.generate': 'Generate Rotary',
     'mek.separating.title': 'Electrolytic Separator',
     'mek.separating.desc': 'Splits a fluid into two chemicals with <code>event.recipes.mekanism.separating</code>. Requires KubeJS Mekanism.',
-    'mek.separating.generate': 'Generate Separating'
+    'mek.separating.generate': 'Generate Separating',
+    'mek.centrifuging.title': 'Isotopic Centrifuge',
+    'mek.centrifuging.desc': 'Turns one chemical into another with <code>event.recipes.mekanism.centrifuging</code>. Requires KubeJS Mekanism.',
+    'mek.centrifuging.generate': 'Generate Centrifuging',
+    'mek.evaporating.title': 'Thermal Evaporation Plant',
+    'mek.evaporating.desc': 'Turns one fluid into another with <code>event.recipes.mekanism.evaporating</code>. Requires KubeJS Mekanism.',
+    'mek.evaporating.generate': 'Generate Evaporating'
   }
 };
 
@@ -3070,6 +3086,60 @@ Object.assign(MEKANISM_SCREENS, {
       const energy = $(`#${p}-energy`).value.trim();
       if (energy && energy !== '1') args.push(energy);
       mekGenerate('separating', args);
+    });
+  }),
+
+  mekCentrifuging: addonScreen('mekCentrifuging', 'mek.centrifuging', 'mekanism.accent', 'common.mekanism', 'purple', (root) => {
+    const p = 'mek-centrifuging';
+    root.innerHTML = `
+      ${mekChemicalInputField(`${p}-chemical`, t('mek.chemical'), 'mekanism:uranium_hexafluoride', '1')}
+      ${mekChemicalOutputField(p, 'mekanism:fissile_fuel', t('mek.chemicalOutput'), '1')}
+      ${addonActions(p, 'mek.centrifuging.generate', 'btn-purple')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-chemical-in`).value = 'mekanism:uranium_hexafluoride';
+      $(`#${p}-chemical-amount`).value = '1';
+      $(`#${p}-chemical-tag`).checked = false;
+      $(`#${p}-out`).value = 'mekanism:fissile_fuel';
+      $(`#${p}-amount`).value = '1';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const chemical = $(`#${p}-chemical-in`).value.trim();
+      const chemicalAmount = $(`#${p}-chemical-amount`).value.trim();
+      const out = $(`#${p}-out`).value.trim();
+      const outAmount = $(`#${p}-amount`).value.trim();
+      if (!chemical || !chemicalAmount || !out || !outAmount) { showToast(t('common.errFields'), 'error'); return; }
+      mekGenerate('centrifuging', [
+        `'${esc(mekChemicalOutputValue(out, outAmount))}'`,
+        `'${esc(mekChemicalValue(chemical, $(`#${p}-chemical-tag`).checked, chemicalAmount))}'`
+      ]);
+    });
+  }),
+
+  mekEvaporating: addonScreen('mekEvaporating', 'mek.evaporating', 'mekanism.accent', 'common.mekanism', 'blue', (root) => {
+    const p = 'mek-evaporating';
+    root.innerHTML = `
+      ${mekFluidInputField(`${p}-fluid`, t('mek.fluidInput'), 'minecraft:water', '10')}
+      ${mekFluidOutputField(p, t('mek.fluidOutput'), 'mekanism:brine', '1')}
+      ${addonActions(p, 'mek.evaporating.generate', 'btn-blue')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-fluid-in`).value = 'minecraft:water';
+      $(`#${p}-fluid-amount`).value = '10';
+      $(`#${p}-fluid-tag`).checked = true;
+      $(`#${p}-out`).value = 'mekanism:brine';
+      $(`#${p}-amount`).value = '1';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const fluid = $(`#${p}-fluid-in`).value.trim();
+      const fluidAmount = $(`#${p}-fluid-amount`).value.trim();
+      const out = $(`#${p}-out`).value.trim();
+      const outAmount = $(`#${p}-amount`).value.trim();
+      if (!fluid || !fluidAmount || !out || !outAmount) { showToast(t('common.errFields'), 'error'); return; }
+      mekGenerate('evaporating', [
+        `'${esc(mekChemicalOutputValue(out, outAmount))}'`,
+        `'${esc(mekChemicalValue(fluid, $(`#${p}-fluid-tag`).checked, fluidAmount))}'`
+      ]);
     });
   })
 });

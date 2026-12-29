@@ -1102,10 +1102,12 @@ const expectedChemical = {
   mekCrystallizing: ['method', 'crystallizing'],
   mekReaction: ['custom', 'reaction'],
   mekRotary: ['custom', 'rotary'],
-  mekSeparating: ['method', 'separating']
+  mekSeparating: ['method', 'separating'],
+  mekCentrifuging: ['method', 'centrifuging'],
+  mekEvaporating: ['method', 'evaporating']
 };
 
-check('all 8 Mekanism chemical screens generate valid recipes (PT/EN)', () => {
+check('all 10 Mekanism chemical screens generate valid recipes (PT/EN)', () => {
   for (const langCode of ['pt', 'en']) {
     $(`.lang-btn[data-lang="${langCode}"]`).click();
     for (const [key, [kind, expected]] of Object.entries(expectedChemical)) {
@@ -1206,6 +1208,107 @@ check('Mekanism rotary supports both directions and each direction independently
   assert(chemicalOnly.includes('fluid_output:'));
 });
 
+// Reads a two-string `event.recipes.mekanism.<method>(output, input)` call back into Mekanism's JSON shape.
+function mekPairToJson(code, inputKey) {
+  const [, method, output, input] = code.match(/^event\.recipes\.mekanism\.(\w+)\(\s*'([^']+)',\s*'([^']+)'\s*\)$/);
+  const parse = value => value.match(/^(\d+)x (#?)(\S+)$/).slice(1);
+  const [outAmount, , outId] = parse(output);
+  const [inAmount, tag, inId] = parse(input);
+  return {
+    type: `mekanism:${method}`,
+    input: { amount: Number(inAmount), [tag ? 'tag' : inputKey]: inId },
+    output: { amount: Number(outAmount), id: outId }
+  };
+}
+
+check('Mekanism centrifuge and evaporation match the recipes shipped with Mekanism 1.21.1', () => {
+  assert.deepStrictEqual(mekPairToJson(clickExampleFor('mekCentrifuging'), 'chemical'), {
+    type: 'mekanism:centrifuging',
+    input: { amount: 1, chemical: 'mekanism:uranium_hexafluoride' },
+    output: { amount: 1, id: 'mekanism:fissile_fuel' }
+  });
+  $('#mek-centrifuging-chemical-in').value = 'mekanism:nuclear_waste';
+  $('#mek-centrifuging-chemical-amount').value = '10';
+  $('#mek-centrifuging-out').value = 'mekanism:plutonium';
+  $('#mek-centrifuging-generate').click();
+  assert.deepStrictEqual(mekPairToJson($('#code-output-text').textContent.trim(), 'chemical'), {
+    type: 'mekanism:centrifuging',
+    input: { amount: 10, chemical: 'mekanism:nuclear_waste' },
+    output: { amount: 1, id: 'mekanism:plutonium' }
+  });
+  $('#mek-centrifuging-chemical-tag').checked = true;
+  $('#mek-centrifuging-generate').click();
+  assert($('#code-output-text').textContent.includes("'10x #mekanism:nuclear_waste'"));
+
+  assert.deepStrictEqual(mekPairToJson(clickExampleFor('mekEvaporating'), 'fluid'), {
+    type: 'mekanism:evaporating',
+    input: { amount: 10, tag: 'minecraft:water' },
+    output: { amount: 1, id: 'mekanism:brine' }
+  });
+  $('#mek-evaporating-fluid-in').value = 'c:brine';
+  $('#mek-evaporating-out').value = 'mekanism:lithium';
+  $('#mek-evaporating-generate').click();
+  assert.deepStrictEqual(mekPairToJson($('#code-output-text').textContent.trim(), 'fluid'), {
+    type: 'mekanism:evaporating',
+    input: { amount: 10, tag: 'c:brine' },
+    output: { amount: 1, id: 'mekanism:lithium' }
+  });
+});
+
+check('Mekanism centrifuge and evaporation reject missing or invalid fields', () => {
+  for (const [key, prefix, input] of [['mekCentrifuging', 'mek-centrifuging', 'chemical'], ['mekEvaporating', 'mek-evaporating', 'fluid']]) {
+    for (const id of [`${prefix}-${input}-in`, `${prefix}-${input}-amount`, `${prefix}-out`, `${prefix}-amount`]) {
+      const before = clickExampleFor(key);
+      $(`#${id}`).value = '';
+      $(`#${prefix}-generate`).click();
+      assert.strictEqual($('#code-output-text').textContent.trim(), before, `${id}: blank value was accepted`);
+      $(`#${id}`).value = id.endsWith('amount') ? '0' : 'no namespace';
+      $(`#${prefix}-generate`).click();
+      assert($(`#${id}`).classList.contains('input-error'), `${id}: invalid value was accepted`);
+      assert.strictEqual($('#code-output-text').textContent.trim(), before, `${id}: invalid value changed the output`);
+    }
+  }
+});
+
+check('Mekanism centrifuge and evaporation can be searched, edited in the script and restored from history', () => {
+  const search = $('#nav-search-input');
+  const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).map(entry => entry.dataset.screen);
+  for (const [query, key] of [['isotopic centrifuge', 'mekCentrifuging'], ['thermal evaporation', 'mekEvaporating']]) {
+    search.value = query;
+    search.dispatchEvent(new ctx.Event('input'));
+    assert.deepStrictEqual(visible(), [key]);
+  }
+  $('#nav-search-clear').click();
+
+  for (const [key, prefix] of [['mekCentrifuging', 'mek-centrifuging'], ['mekEvaporating', 'mek-evaporating']]) {
+    ctx.localStorage.clear();
+    clickExampleFor(key);
+    $('#btn-add-script').click();
+    const id = app('loadScript()[0].id');
+    app('startEditScriptItem(' + JSON.stringify(id) + ')');
+    assert.strictEqual(app('currentScreen'), key);
+    $(`#${prefix}-amount`).value = '7';
+    $(`#${prefix}-generate`).click();
+    $('#btn-add-script').click();
+    const script = app('loadScript()');
+    assert.strictEqual(script.length, 1);
+    assert.strictEqual(script[0].id, id);
+    assert(script[0].code.includes("'7x mekanism:"), `${key}: script entry not updated in place`);
+
+    $('.nav-item[data-screen="shaped"]').click();
+    $(`.nav-item[data-screen="${key}"]`).click();
+    assert.strictEqual($(`#${prefix}-amount`).value, '7', `${key}: draft not restored`);
+    $('.js-clear-screen').click();
+    assert.strictEqual($(`#${prefix}-out`).value, '', `${key}: clear kept the output`);
+    assert.strictEqual(app(`loadDraft('${key}')`), null);
+
+    app(`loadHistoryEntry(loadHistory().find(entry => entry.screen === '${key}'))`);
+    assert.strictEqual(app('currentScreen'), key);
+    assert.strictEqual($(`#${prefix}-amount`).value, '7', `${key}: history entry not restored`);
+  }
+  ctx.localStorage.clear();
+});
+
 check('sidebar groups Vanilla and Create in separate categories', () => {
   const sections = $$('.nav-section');
   const screensInSection = header => {
@@ -1237,7 +1340,7 @@ check('sidebar search filters by mod, accents and clears empty results', () => {
   app('setNavFavorites([])');
   const input = $('#nav-search-input');
   const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).length;
-  assert.strictEqual(visible(), 50);
+  assert.strictEqual(visible(), 52);
   input.value = 'forgeweave';
   input.dispatchEvent(new ctx.Event('input'));
   assert.strictEqual(visible(), 9);
@@ -1246,13 +1349,13 @@ check('sidebar search filters by mod, accents and clears empty results', () => {
   assert.strictEqual(visible(), 2);
   input.value = 'mekanism';
   input.dispatchEvent(new ctx.Event('input'));
-  assert.strictEqual(visible(), 17);
+  assert.strictEqual(visible(), 19);
   input.value = 'nao-existe';
   input.dispatchEvent(new ctx.Event('input'));
   assert.strictEqual(visible(), 0);
   assert.strictEqual($('#nav-empty').hidden, false);
   $('#nav-search-clear').click();
-  assert.strictEqual(visible(), 50);
+  assert.strictEqual(visible(), 52);
   assert.strictEqual(input.value, '');
 });
 
@@ -1274,7 +1377,7 @@ check('favorites persist, filter navigation and survive language changes', () =>
   assert.deepStrictEqual(visibleScreens(), ['aeCharger']);
   $('.lang-btn[data-lang="pt"]').click();
   $('#nav-favorites-filter').click();
-  assert.strictEqual($$('.nav-entry').filter(entry => !entry.hidden).length, 50);
+  assert.strictEqual($$('.nav-entry').filter(entry => !entry.hidden).length, 52);
   app('setNavFavorites([])');
 });
 
@@ -1283,18 +1386,18 @@ check('category headers collapse and expand, persisting the state', () => {
   const vanillaHeader = $('.nav-section[data-category="vanilla"]');
   const createHeader = $('.nav-section[data-category="create"]');
   const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).length;
-  assert.strictEqual(visible(), 50);
+  assert.strictEqual(visible(), 52);
   vanillaHeader.click();
   assert.strictEqual(vanillaHeader.getAttribute('aria-expanded'), 'false');
   assert.strictEqual(vanillaHeader.hidden, false);
   assert.strictEqual($('.nav-fav[data-screen="shaped"]').closest('.nav-entry').hidden, true);
-  assert.strictEqual(visible(), 45);
+  assert.strictEqual(visible(), 47);
   assert.deepStrictEqual(JSON.parse(ctx.localStorage.getItem('kubejs-master-tool-collapsed')), ['vanilla']);
   assert(vanillaHeader.getAttribute('aria-label').includes('Expandir'));
   assert(createHeader.getAttribute('aria-expanded'), 'true');
   vanillaHeader.click();
   assert.strictEqual(vanillaHeader.getAttribute('aria-expanded'), 'true');
-  assert.strictEqual(visible(), 50);
+  assert.strictEqual(visible(), 52);
   assert.deepStrictEqual(JSON.parse(ctx.localStorage.getItem('kubejs-master-tool-collapsed')), []);
 });
 
@@ -1302,7 +1405,7 @@ check('search and favorites expand collapsed categories without hiding matches',
   app('setNavCollapsed(["vanilla", "fw"])');
   const input = $('#nav-search-input');
   const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).map(entry => entry.dataset.screen);
-  assert.strictEqual(visible().length, 36);
+  assert.strictEqual(visible().length, 38);
   input.value = 'smithing';
   input.dispatchEvent(new ctx.Event('input'));
   assert.deepStrictEqual(visible(), ['smithing']);
@@ -1310,7 +1413,7 @@ check('search and favorites expand collapsed categories without hiding matches',
   assert.strictEqual($('.nav-empty').hidden, true);
   input.value = '';
   input.dispatchEvent(new ctx.Event('input'));
-  assert.strictEqual(visible().length, 36);
+  assert.strictEqual(visible().length, 38);
   assert.strictEqual($('.nav-section[data-category="vanilla"]').getAttribute('aria-expanded'), 'false');
 
   app("setNavFavorites(['fwMelting'])");
@@ -1320,7 +1423,7 @@ check('search and favorites expand collapsed categories without hiding matches',
   assert.strictEqual(input.value, '');
   assert.strictEqual($('#nav-favorites-filter').getAttribute('aria-pressed'), 'false');
   assert.strictEqual($('.nav-section[data-category="fw"]').getAttribute('aria-expanded'), 'true');
-  assert.strictEqual(visible().length, 45);
+  assert.strictEqual(visible().length, 47);
   $('#nav-favorites-filter').click();
   $('#nav-favorites-filter').click();
   app('setNavFavorites([])');

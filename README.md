@@ -7,7 +7,7 @@ Gerador de receitas KubeJS para Minecraft (vanilla, Create, Mekanism, Applied En
 ## ✨ Funcionalidades
 
 - 19 telas vanilla/Create/utilitárias: Crafting Table (Shaped e Shapeless na mesma aba), Fornalha, Blasting/Smoking/Campfire, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly e Remover.
-- 17 telas para Mekanism 1.21.1: Enriching, Crushing, Smelting, Combining, Compressing, Purifying, Injecting, Metallurgic Infusing e Sawing, mais o pacote químico Chemical Infuser, Oxidizer, Dissolution, Washer, Crystallizer, Reaction, Rotary e Separator. As máquinas principais usam `event.recipes.mekanism` (KubeJS Mekanism); Rotary e Reaction usam JSON nativo com `event.custom` para representar todos os campos opcionais.
+- 19 telas para Mekanism 1.21.1: Enriching, Crushing, Smelting, Combining, Compressing, Purifying, Injecting, Metallurgic Infusing e Sawing, mais o pacote químico Chemical Infuser, Oxidizer, Dissolution, Washer, Crystallizer, Reaction, Rotary, Separator, Isotopic Centrifuge e Thermal Evaporation. As máquinas principais usam `event.recipes.mekanism` (KubeJS Mekanism); Rotary e Reaction usam JSON nativo com `event.custom` para representar todos os campos opcionais.
 - 5 telas para Applied Energistics 2: Charger, Inscriber, Transform, Entropy e Matter Cannon, gerando o JSON nativo do AE2 com `event.custom`, sem addon adicional.
 - 9 telas para os registros de receita do [ForgeWeave](https://github.com/gkissel/forgeweave): Fusão, Fundição, Ligas, Combustível, Entidades, Núcleos, Modificadores, Gravação e Bancada de Modificadores, geradas com `ServerEvents.registry` e `event.createFromJson`.
 - Interface em português (padrão) e inglês.
@@ -37,7 +37,7 @@ Depois acesse `http://localhost:8000`. Rascunhos, histórico, script e idioma fi
 node web/tests/generator.test.js
 ```
 
-Os testes validam as 50 abas em PT e EN, os dois modos da Crafting Table, o código JavaScript gerado, as integrações Mekanism/AE2/ForgeWeave, o pacote químico, categorias recolhíveis, busca e favoritos, listas dinâmicas e rascunhos, validação de campos, script completo e botão Limpar.
+Os testes validam as 52 abas em PT e EN, os dois modos da Crafting Table, o código JavaScript gerado, as integrações Mekanism/AE2/ForgeWeave, o pacote químico, categorias recolhíveis, busca e favoritos, listas dinâmicas e rascunhos, validação de campos, script completo e botão Limpar.
 
 ## 🌐 Publicação (GitHub Pages)
 
@@ -62,7 +62,7 @@ Static KubeJS recipe generator for Minecraft (vanilla, Create, Mekanism, Applied
 ## ✨ Features
 
 - 19 vanilla/Create/utility screens: Crafting Table (Shaped and Shapeless in one tab), Furnace, Blasting/Smoking/Campfire, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly and Remove.
-- 17 screens for Mekanism 1.21.1: Enriching, Crushing, Smelting, Combining, Compressing, Purifying, Injecting, Metallurgic Infusing and Sawing, plus the chemical package Chemical Infuser, Oxidizer, Dissolution, Washer, Crystallizer, Reaction, Rotary and Separator. The main machines use `event.recipes.mekanism` (KubeJS Mekanism); Rotary and Reaction use native JSON with `event.custom` to represent every optional field.
+- 19 screens for Mekanism 1.21.1: Enriching, Crushing, Smelting, Combining, Compressing, Purifying, Injecting, Metallurgic Infusing and Sawing, plus the chemical package Chemical Infuser, Oxidizer, Dissolution, Washer, Crystallizer, Reaction, Rotary, Separator, Isotopic Centrifuge and Thermal Evaporation. The main machines use `event.recipes.mekanism` (KubeJS Mekanism); Rotary and Reaction use native JSON with `event.custom` to represent every optional field.
 - 5 screens for Applied Energistics 2: Charger, Inscriber, Transform, Entropy and Matter Cannon, generating native AE2 JSON with `event.custom`, with no additional addon.
 - 9 screens for [ForgeWeave](https://github.com/gkissel/forgeweave) recipe registries: Melting, Casting, Alloying, Fuel, Entity Melting, Core Transform, Modifiers, Embossing and Modifier Worktable, generated with `ServerEvents.registry` and `event.createFromJson`.
 - Portuguese (default) and English interface.
