@@ -44,6 +44,8 @@ const I18N = {
     'validation.qty': 'Quantidade deve ser um inteiro maior ou igual a 1.',
     'validation.chance': 'Chance deve ser um número entre 0 e 1.',
     'validation.amount': 'Informe um número válido maior que 0.',
+    'validation.amountNeeded': 'Informe a quantidade: o ID deste campo está preenchido.',
+    'storage.failed': 'O navegador não deixou salvar. Libere espaço ou exporte um backup antes de fechar a página.',
     'script.title': 'Script',
     'script.add': 'Adicionar ao script',
     'script.copyAll': 'Copiar tudo',
@@ -745,6 +747,8 @@ const I18N = {
     'validation.qty': 'Quantity must be an integer greater than or equal to 1.',
     'validation.chance': 'Chance must be a number between 0 and 1.',
     'validation.amount': 'Enter a valid number greater than 0.',
+    'validation.amountNeeded': 'Enter the amount: the ID of this field is filled in.',
+    'storage.failed': 'The browser did not allow saving. Free some space or export a backup before closing the page.',
     'script.title': 'Script',
     'script.add': 'Add to script',
     'script.copyAll': 'Copy all',
@@ -1412,9 +1416,10 @@ const I18N = {
   }
 };
 
+const LANG_KEY = 'kubejs-master-tool-lang';
 let lang = (() => {
   try {
-    const saved = localStorage.getItem('kubejs-master-tool-lang');
+    const saved = localStorage.getItem(LANG_KEY);
     if (saved === 'pt' || saved === 'en') return saved;
   } catch (_) {}
   return 'pt';
@@ -1528,6 +1533,24 @@ async function copyText(text) {
   }
 }
 
+/* Every write goes through here, so a full or blocked storage is reported instead of ignored. */
+const unsavedKeys = new Set();
+
+function storeSet(key, value) {
+  try {
+    localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+    unsavedKeys.delete(key);
+  } catch (_) { unsavedKeys.add(key); }
+  $('#storage-note').hidden = !unsavedKeys.size;
+  return !unsavedKeys.has(key);
+}
+
+/* For actions that announce success: says what happened instead. */
+function savedOrWarn(ok) {
+  if (!ok) showToast(t('storage.failed'), 'error');
+  return ok;
+}
+
 function setOutput(code) {
   $('#code-output-text').textContent = code;
   window.__lastCode = code;
@@ -1553,9 +1576,7 @@ function loadHistory() {
   } catch (_) { return []; }
 }
 
-function saveHistory(list) {
-  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (_) {}
-}
+function saveHistory(list) { return storeSet(HISTORY_KEY, list); }
 
 function sortHistory(list) {
   const pinned = list.filter(entry => entry.pinned);
@@ -1588,6 +1609,7 @@ function closeHistory() {
 
 function loadHistoryEntry(entry) {
   closeHistory();
+  cancelScriptEdit();
   renderScreen(entry.screen, entry.snapshot);
   setOutput(entry.code);
   saveDraft(entry.screen);
@@ -1656,9 +1678,7 @@ function loadScript() {
   } catch (_) { return []; }
 }
 
-function saveScript(list) {
-  try { localStorage.setItem(SCRIPT_KEY, JSON.stringify(list)); } catch (_) {}
-}
+function saveScript(list) { return storeSet(SCRIPT_KEY, list); }
 
 function buildScript() {
   const items = loadScript();
@@ -1708,8 +1728,10 @@ function cancelScriptEdit() {
       if (prev.snapshot) drafts[prev.screen] = prev.snapshot;
       else delete drafts[prev.screen];
     });
-    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch (_) {}
+    saveDrafts(drafts);
   }
+  clearTimeout(draftTimer);
+  discardForm = true;
   editingScriptId = null;
   editPrevDraft = null;
   syncScriptEditUI();
@@ -1731,7 +1753,7 @@ function addToScript() {
     entry.code = code;
     entry.registry = registry;
     entry.snapshot = snapshot;
-    saveScript(list);
+    if (!savedOrWarn(saveScript(list))) return;
     editingScriptId = null;
     editPrevDraft = null;
     syncScriptEditUI();
@@ -1742,7 +1764,7 @@ function addToScript() {
   const list = loadScript();
   if (list.some(entry => scriptEntryKey(entry) === key)) { showToast(t('script.duplicate'), 'error'); return; }
   list.push({ id: uid(), screen: currentScreen, registry, code, snapshot });
-  saveScript(list);
+  if (!savedOrWarn(saveScript(list))) return;
   renderScript();
   showToast(t('script.added'));
 }
@@ -1757,6 +1779,8 @@ function startEditScriptItem(id) {
     return;
   }
   if (!$('#script-popover').hidden) closeScript();
+  cancelScriptEdit();
+  saveDraft(currentScreen);
   editPrevDraft = {
     current: { screen: currentScreen, snapshot: loadDraft(currentScreen) },
     target: { screen: entry.screen, snapshot: loadDraft(entry.screen) }
@@ -1770,7 +1794,7 @@ function startEditScriptItem(id) {
 
 function removeScriptItem(id) {
   if (editingScriptId === id) cancelScriptEdit();
-  saveScript(loadScript().filter(entry => entry.id !== id));
+  savedOrWarn(saveScript(loadScript().filter(entry => entry.id !== id)));
   renderScript();
 }
 
@@ -1781,16 +1805,16 @@ function moveScriptItem(id, dir) {
   if (idx < 0 || j < 0 || j >= list.length) return;
   const [item] = list.splice(idx, 1);
   list.splice(j, 0, item);
-  saveScript(list);
+  savedOrWarn(saveScript(list));
   renderScript();
 }
 
 function clearScript() {
   if (!loadScript().length) { showToast(t('script.empty'), 'error'); return; }
   cancelScriptEdit();
-  saveScript([]);
+  const saved = savedOrWarn(saveScript([]));
   renderScript();
-  showToast(t('script.cleared'));
+  if (saved) showToast(t('script.cleared'));
 }
 
 function closeScript() {
@@ -1876,18 +1900,20 @@ function importBackupFile(file) {
     try {
       const data = JSON.parse(String(reader.result || ''));
       if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('bad');
-      if (Array.isArray(data.script)) saveScript(data.script.filter(e => e && typeof e.code === 'string' && typeof e.id === 'string'));
-      if (Array.isArray(data.history)) { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(data.history)); } catch (_) {} }
-      if (data.drafts && typeof data.drafts === 'object' && !Array.isArray(data.drafts)) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data.drafts)); } catch (_) {} }
-      if (data.lang === 'pt' || data.lang === 'en') { lang = data.lang; try { localStorage.setItem(LANG_KEY, lang); } catch (_) {} }
+      // First: ending an edit puts back the drafts from before it, which must not land on the imported ones.
+      cancelScriptEdit();
+      const saved = [];
+      if (Array.isArray(data.script)) saved.push(saveScript(data.script.filter(e => e && typeof e.code === 'string' && typeof e.id === 'string')));
+      if (Array.isArray(data.history)) saved.push(saveHistory(data.history));
+      if (data.drafts && typeof data.drafts === 'object' && !Array.isArray(data.drafts)) saved.push(saveDrafts(data.drafts));
+      if (data.lang === 'pt' || data.lang === 'en') { lang = data.lang; saved.push(storeSet(LANG_KEY, lang)); }
       if (Array.isArray(data.favorites)) setNavFavorites(data.favorites);
       if (Array.isArray(data.collapsed)) setNavCollapsed(data.collapsed);
-      cancelScriptEdit();
       applyStaticI18n();
       renderScript();
       renderHistory();
       renderScreen(currentScreen, loadDraft(currentScreen));
-      showToast(t('script.imported'));
+      if (savedOrWarn(saved.every(Boolean))) showToast(t('script.imported'));
     } catch (_) {
       showToast(t('script.importError'), 'error');
     }
@@ -1948,12 +1974,20 @@ const VALIDATION_MSG = {
   posIntList: 'validation.amount'
 };
 
+/* data-needs points to the ID an amount belongs to: once that ID is filled, the amount cannot stay blank. */
+function amountMissing(el) {
+  if (!el.dataset.needs || el.value.trim()) return false;
+  return Boolean($(el.dataset.needs, el.closest('[data-row-id]') || $('#screen-root'))?.value.trim());
+}
+
 function validateForm(root) {
   let first = null;
   let msgKey = null;
   $$('[data-v]', root).forEach(el => {
     el.classList.remove('input-error');
-    if (el.closest('[hidden]') || !el.value.trim() || first) return;
+    if (el.closest('[hidden]') || first) return;
+    if (amountMissing(el)) { first = el; msgKey = 'validation.amountNeeded'; }
+    if (!el.value.trim()) return;
     const kind = el.dataset.v;
     if (VALIDATORS[kind] && !VALIDATORS[kind](el)) {
       first = el;
@@ -2345,7 +2379,7 @@ const FORGEWEAVE_SCREENS = {
       row.dataset.rowId = uid();
       row.innerHTML = `
         <input type="text" class="input mono fw-in-fluid" placeholder="forgeweave:molten_iron" data-v="id" data-ids="fluid" spellcheck="false" autocomplete="off" value="${escAttr(defaults.fluid || '')}" aria-label="${escAttr(t('fw.fluid'))}">
-        <input type="text" inputmode="numeric" class="input mono fw-in-amount" placeholder="144" data-v="qty" value="${escAttr(defaults.amount || '')}" title="${escAttr(t('fw.mb'))}" aria-label="${escAttr(t('fw.mb'))}">
+        <input type="text" inputmode="numeric" class="input mono fw-in-amount" placeholder="144" data-v="qty" data-needs=".fw-in-fluid" value="${escAttr(defaults.amount || '')}" title="${escAttr(t('fw.mb'))}" aria-label="${escAttr(t('fw.mb'))}">
         ${fwRowDel()}
       `;
       row.insertBefore(moveControls(list, row), row.querySelector('.fw-row-del'));
@@ -2769,7 +2803,7 @@ function mekChemicalScreen(key, ns, method, prefix, example) {
         ${tagInputField(`${prefix}-chemical-tag`, `${prefix}-chemical`, t('mek.chemical'), example.chemical, t('mek.chemicalTagHint'), 'chemical')}
         <div class="field narrow">
           <span class="field-label">${t('mek.chemicalAmount')}</span>
-          <input type="number" id="${prefix}-chemical-amount" class="input mono" min="1" data-v="qty" value="10">
+          <input type="number" id="${prefix}-chemical-amount" class="input mono" min="1" data-v="qty" data-needs="#${prefix}-chemical" value="10">
         </div>
       </div>
       <label class="check"><input type="checkbox" id="${prefix}-per-tick"><span class="check-label">${t('mek.perTick')}</span></label>
@@ -2917,7 +2951,7 @@ function mekChemicalOutputField(prefix, placeholder, label = t('mek.chemicalOutp
       ${field(label, textInput(`${prefix}-out`, placeholder, { ids: 'chemical' }))}
       <div class="field narrow">
         <span class="field-label">${t('mek.chemicalAmount')}</span>
-        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
+        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" data-needs="#${prefix}-out" value="${escAttr(amount)}">
       </div>
     </div>`;
 }
@@ -2928,7 +2962,7 @@ function mekChemicalInputField(prefix, label, placeholder, amount = '100') {
       ${tagInputField(`${prefix}-tag`, `${prefix}-in`, label, placeholder, t('mek.chemicalTagHint'), 'chemical')}
       <div class="field narrow">
         <span class="field-label">${t('mek.chemicalAmount')}</span>
-        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
+        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" data-needs="#${prefix}-in" value="${escAttr(amount)}">
       </div>
     </div>`;
 }
@@ -2939,7 +2973,7 @@ function mekFluidInputField(prefix, label, placeholder, amount = '1000') {
       ${tagInputField(`${prefix}-tag`, `${prefix}-in`, label, placeholder, t('mek.fluidTagHint'), 'fluid')}
       <div class="field narrow">
         <span class="field-label">${t('mek.fluidAmount')}</span>
-        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
+        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" data-needs="#${prefix}-in" value="${escAttr(amount)}">
       </div>
     </div>`;
 }
@@ -2950,7 +2984,7 @@ function mekFluidOutputField(prefix, label, placeholder, amount = '1000') {
       ${field(label, textInput(`${prefix}-out`, placeholder, { ids: 'fluid' }))}
       <div class="field narrow">
         <span class="field-label">${t('mek.fluidAmount')}</span>
-        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
+        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" data-needs="#${prefix}-out" value="${escAttr(amount)}">
       </div>
     </div>`;
 }
@@ -3880,6 +3914,7 @@ const SCREENS = {
         if (typeSelect.value === 'shapeless') {
           $('#sh-out').value = 'minecraft:crafting_table';
           $('#sh-qty').value = '1';
+          while (shapelessList.children.length < 2) addShapelessIng();
           const rows = $$('.ing-row', shapelessList);
           rows[0].querySelector('.sl-val').value = 'minecraft:oak_planks';
           rows[0].querySelector('.sl-tag').checked = false;
@@ -3977,6 +4012,7 @@ const SCREENS = {
       bindExample('sl-example', 'sl-generate', () => {
         $('#sl-out').value = 'minecraft:crafting_table';
         $('#sl-qty').value = '1';
+        while (list.children.length < 2) addIng();
         const rows = $$('.ing-row', list);
         rows[0].querySelector('.sl-val').value = 'minecraft:oak_planks';
         rows[0].querySelector('.sl-tag').checked = false;
@@ -4283,7 +4319,7 @@ const SCREENS = {
       syncUsage();
     }
 
-    const savedKeys = Number(preserved?.fields?.['#mc-key-count']) || 4;
+    const savedKeys = Math.min(Number(preserved?.fields?.['#mc-key-count']) || 4, MC_SYMBOLS.length);
     for (let i = 0; i < savedKeys; i++) addKeyRow();
     setActiveKey(0);
     syncGrid();
@@ -4431,6 +4467,7 @@ const SCREENS = {
       bindExample('mx-example', 'mx-generate', () => {
         $('#mx-out').value = 'create:andesite_alloy';
         $('#mx-heat').value = 'none';
+        while (list.children.length < 2) addIng();
         const rows = $$('.ing-row', list);
         rows[0].querySelector('.mx-val').value = 'minecraft:andesite';
         rows[0].querySelector('.mx-tag').checked = false;
@@ -4528,6 +4565,7 @@ const SCREENS = {
         $('#cp-out').value = 'create:brass_ingot';
         $('#cp-qty').value = '1';
         $('#cp-heat').value = 'heated';
+        while (list.children.length < 2) addIng();
         const rows = $$('.ing-row', list);
         rows[0].querySelector('.cp-val').value = 'minecraft:copper_ingot';
         rows[0].querySelector('.cp-tag').checked = false;
@@ -4762,7 +4800,7 @@ const SCREENS = {
           <div class="field narrow">
             <label class="field">
               <span class="field-label">${t('filling.mb')}</span>
-              <input type="number" id="fl-mb" class="input mono" min="1" data-v="amount" value="1000">
+              <input type="number" id="fl-mb" class="input mono" min="1" data-v="amount" data-needs="#fl-fluid" value="1000">
             </label>
           </div>
         </div>
@@ -4799,7 +4837,7 @@ const SCREENS = {
         <div class="field narrow">
           <label class="field">
             <span class="field-label">${t('filling.mb')}</span>
-            <input type="number" id="em-mb" class="input mono" min="1" data-v="qty" value="250">
+            <input type="number" id="em-mb" class="input mono" min="1" data-v="qty" data-needs="#em-fluid" value="250">
           </label>
         </div>
       </div>
@@ -5067,7 +5105,7 @@ const SCREENS = {
           <div class="step-value-wrap">
             <input type="text" class="input mono sq-val" placeholder="${escAttr(t('sequenced.stepPlaceholder'))}" data-v="id" data-ids="item|tag" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
             <label class="sq-amount"${type === 'Filling' ? '' : ' hidden'}>
-              <input type="number" class="input mono sq-mb" min="1" data-v="amount" value="250" aria-label="mB">
+              <input type="number" class="input mono sq-mb" min="1" data-v="amount" data-needs=".sq-val" value="250" aria-label="mB">
               <span>mB</span>
             </label>
           </div>
@@ -5265,16 +5303,22 @@ function loadDrafts() {
 
 function loadDraft(key) { return loadDrafts()[key] || null; }
 
+function saveDrafts(drafts) { return storeSet(DRAFT_KEY, drafts); }
+
+/* After an edit is cancelled the form still shows the script entry, which is not the user's draft. */
+let discardForm = false;
+
 function saveDraft(screen) {
-  if (!screen || !SCREENS[screen]) return;
+  if (!screen || !SCREENS[screen] || discardForm) return;
   if (!$('#screen-root').children.length) return;
   const drafts = loadDrafts();
   drafts[screen] = captureFormState();
-  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch (_) {}
+  saveDrafts(drafts);
 }
 
 let draftTimer = null;
 function scheduleDraftSave() {
+  discardForm = false;
   clearTimeout(draftTimer);
   draftTimer = setTimeout(() => saveDraft(currentScreen), 300);
 }
@@ -5296,55 +5340,67 @@ function setAccent(accentName) {
   document.documentElement.style.setProperty('--accent', val);
 }
 
-function fieldPath(el, root) {
-  const parts = [];
-  let node = el;
-  while (node && node !== root) {
-    const parent = node.parentElement;
-    if (!parent) break;
-    const siblings = Array.from(parent.children).filter(c => c.tagName === node.tagName);
-    const idx = siblings.indexOf(node);
-    parts.unshift(`${node.tagName.toLowerCase()}[${idx}]`);
-    node = parent;
-  }
-  return parts.join('>');
-}
-
+/*
+ * Lists the user can grow and shrink. Controls in a row have no id, so snapshots name them
+ * "<list>/<row>/<field>", e.g. "#mx-list/0/mx-val".
+ * Snapshots written before that used the position in the page instead ("div[2]>div[0]>input[0]"):
+ * `old` holds where each list was, and `fields` where each field was inside its row, to keep reading them.
+ */
+const TAG_FIELD = 'label[0]>input[0]';
+const FAN_FIELDS = { 'out-item': 'input[0]', 'out-qty': 'input[1]', 'out-chance': 'input[2]' };
+const CRUSHER_FIELDS = { 'cr-item': 'div[1]>label[0]>input[0]', 'cr-qty': 'div[1]>div[0]>label[0]>input[0]', 'cr-chance': 'div[1]>div[1]>label[0]>input[0]' };
 const DYNAMIC_LISTS = [
-  { list: '#sl-list', item: '.ing-row', add: '#sl-add' },
-  { list: '#mx-list', item: '.ing-row', add: '#mx-add' },
-  { list: '#cp-list', item: '.ing-row', add: '#cp-add' },
-  { list: '#cr-primary-list', item: '.output-card', add: '#cr-add-primary' },
-  { list: '#cr-secondary-list', item: '.output-card', add: '#cr-add-secondary' },
-  { list: '#sp-list', item: '.output-row', add: '#sp-add' },
-  { list: '#ha-list', item: '.output-row', add: '#ha-add' },
-  { list: '#sq-steps', item: '.step-row', add: '#sq-add-step' },
-  { list: '#ae-transform-list', item: '.ing-row', add: '#ae-transform-add' },
-  { list: '#fwa-inputs', item: '.fw-fluid-row', add: '#fwa-add' },
-  { list: '#fwmd-reagents', item: '.fw-reagent-row', add: '#fwmd-add' },
-  { list: '#fwem-reagents', item: '.fw-ing-row', add: '#fwem-add' },
-  { list: '#fwwt-leftovers', item: '.fw-item-row', add: '#fwwt-add' }
+  { list: '#sl-list', item: '.ing-row', add: '#sl-add', old: ['div[4]>div[1]', 'div[3]'], fields: { 'sl-tag': TAG_FIELD, 'sl-val': 'input[0]' } },
+  { list: '#mx-list', item: '.ing-row', add: '#mx-add', old: ['div[2]'], fields: { 'mx-tag': TAG_FIELD, 'mx-val': 'input[0]' } },
+  { list: '#cp-list', item: '.ing-row', add: '#cp-add', old: ['div[3]'], fields: { 'cp-tag': TAG_FIELD, 'cp-val': 'input[0]' } },
+  { list: '#cr-primary-list', item: '.output-card', add: '#cr-add-primary', old: ['div[3]'], fields: CRUSHER_FIELDS },
+  { list: '#cr-secondary-list', item: '.output-card', add: '#cr-add-secondary', old: ['div[7]'], fields: CRUSHER_FIELDS, min: 0 },
+  { list: '#sp-list', item: '.output-row', add: '#sp-add', old: ['div[3]'], fields: FAN_FIELDS },
+  { list: '#ha-list', item: '.output-row', add: '#ha-add', old: ['div[3]'], fields: FAN_FIELDS },
+  { list: '#ml-list', item: '.output-row', add: '#ml-add', old: ['div[3]'], fields: FAN_FIELDS },
+  { list: '#sq-steps', item: '.step-row', add: '#sq-add-step', old: ['div[6]'], fields: { 'sq-type': 'select[0]', 'sq-val': 'div[0]>input[0]', 'sq-mb': 'div[0]>label[0]>input[0]' } },
+  { list: '#ae-transform-list', item: '.ing-row', add: '#ae-transform-add', old: ['div[3]'], fields: { 'ae-tr-tag': TAG_FIELD, 'ae-tr-val': 'input[0]' } },
+  { list: '#fwa-inputs', item: '.fw-fluid-row', add: '#fwa-add', old: ['div[2]'], fields: { 'fw-in-fluid': 'input[0]', 'fw-in-amount': 'input[1]' } },
+  { list: '#fwmd-reagents', item: '.fw-reagent-row', add: '#fwmd-add', old: ['div[3]'], fields: { 'fw-re-tag': TAG_FIELD, 'fw-re-ing': 'input[0]', 'fw-re-units': 'input[1]' } },
+  { list: '#fwem-reagents', item: '.fw-ing-row', add: '#fwem-add', old: ['div[2]'], fields: { 'fw-em-tag': TAG_FIELD, 'fw-em-ing': 'input[0]' } },
+  { list: '#fwwt-leftovers', item: '.fw-item-row', add: '#fwwt-add', old: ['div[3]'], fields: { 'fw-lo-item': 'input[0]' } }
 ];
+const MAX_ROWS = 200;
+
+/* Every value of the open form as [key, control, keys older snapshots used for it]. */
+function formControls(root) {
+  const out = $$('input, select', root).filter(el => el.id).map(el => [`#${el.id}`, el, []]);
+  DYNAMIC_LISTS.forEach(({ list, item, old, fields }) => {
+    const container = $(list, root);
+    if (!container) return;
+    $$(item, container).forEach((row, i) => Object.entries(fields).forEach(([name, path]) => {
+      out.push([`${list}/${i}/${name}`, $(`.${name}`, row), old.map(at => `${at}>div[${i}]>${path}`)]);
+    }));
+  });
+  return out;
+}
 
 function captureFormState() {
   const root = $('#screen-root');
-  const fields = {};
-  $$('input, select', root).forEach(el => {
-    const key = el.id ? `#${el.id}` : fieldPath(el, root);
-    fields[key] = el.type === 'checkbox' ? el.checked : el.value;
-  });
+  const fields = Object.fromEntries(formControls(root).map(([key, el]) => [key, el.type === 'checkbox' ? el.checked : el.value]));
   const lists = {};
-  const order = {};
   DYNAMIC_LISTS.forEach(({ list, item }) => {
     const container = $(list, root);
-    if (!container) return;
-    const rows = $$(item, container);
-    if (rows.length) {
-      lists[list] = rows.length;
-      order[list] = rows.map(row => row.dataset.rowId);
-    }
+    if (container) lists[list] = $$(item, container).length;
   });
-  return { fields, lists, order, shaped: currentScreen === 'shaped' ? captureShapedState() : null };
+  return { fields, lists, shaped: currentScreen === 'shaped' ? captureShapedState() : null };
+}
+
+/* How many rows a snapshot had, or null when it says nothing about the list. */
+function savedRowCount(snapshot, { list, old, min = 1 }) {
+  const saved = snapshot.lists?.[list];
+  if (Number.isInteger(saved)) return Math.min(Math.max(saved, min), MAX_ROWS);
+  // Milling lost its count for a while, but the values were there.
+  const rows = Object.keys(snapshot.fields || {}).map((key) => {
+    const at = old.find(prefix => key.startsWith(`${prefix}>div[`));
+    return at ? parseInt(key.slice(at.length + 5), 10) + 1 : 0;
+  }).filter(Boolean);
+  return rows.length ? Math.min(Math.max(...rows), MAX_ROWS) : null;
 }
 
 function captureShapedState() {
@@ -5362,30 +5418,19 @@ function captureShapedState() {
 
 function restoreFormState(snapshot) {
   const root = $('#screen-root');
-  DYNAMIC_LISTS.forEach(({ list, item, add }) => {
-    const container = $(list, root);
-    const btn = $(add);
-    if (!container || !btn) return;
-    const wanted = snapshot.lists?.[list] || 0;
-    for (let i = $$(item, container).length; i < wanted; i++) btn.click();
-    const wantedOrder = snapshot.order?.[list];
-    if (wantedOrder?.length) {
-      const byId = new Map($$(item, container).map(row => [row.dataset.rowId, row]));
-      const sorted = wantedOrder.map(id => byId.get(id)).filter(Boolean);
-      $$(item, container).forEach(row => { if (!sorted.includes(row)) sorted.push(row); });
-      sorted.forEach(row => container.appendChild(row));
-    }
-  });
-  $$('.step-row', $('#sq-steps') || document.createElement('div')).forEach((row, i) => {
-    row.querySelector('.step-num').textContent = String(i + 1);
+  DYNAMIC_LISTS.forEach((def) => {
+    const container = $(def.list, root);
+    const wanted = container ? savedRowCount(snapshot, def) : null;
+    if (wanted === null) return;
+    for (let i = $$(def.item, container).length; i < wanted; i++) $(def.add, root).click();
+    $$(def.item, container).slice(wanted).forEach(row => row.remove());
   });
   const fields = snapshot.fields || {};
-  $$('input, select', root).forEach(el => {
-    const key = el.id ? `#${el.id}` : fieldPath(el, root);
-    if (!(key in fields)) return;
-    const val = fields[key];
-    if (el.type === 'checkbox') el.checked = Boolean(val);
-    else el.value = val;
+  formControls(root).forEach(([key, el, oldKeys]) => {
+    const found = [key, ...oldKeys].find(k => k in fields);
+    if (found === undefined) return;
+    if (el.type === 'checkbox') el.checked = Boolean(fields[found]);
+    else el.value = fields[found];
   });
   const failToggle = $('#sq-fail-toggle');
   if (failToggle) failToggle.dispatchEvent(new Event('change'));
@@ -5397,7 +5442,7 @@ function clearCurrentScreen() {
   cancelScriptEdit();
   const drafts = loadDrafts();
   delete drafts[currentScreen];
-  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch (_) {}
+  saveDrafts(drafts);
   renderScreen(currentScreen, {});
 }
 
@@ -5413,6 +5458,7 @@ function renderScreen(key, preserved = null) {
   const def = SCREENS[key];
   if (!def) return;
   if (key !== currentScreen && $('#screen-root').children.length) saveDraft(currentScreen);
+  discardForm = false;
   currentScreen = key;
 
   // Nav active state
@@ -5469,11 +5515,11 @@ function normalizeNavText(value) {
 }
 
 function saveNavFavorites() {
-  try { localStorage.setItem(NAV_FAVORITES_KEY, JSON.stringify([...navFavorites])); } catch (_) {}
+  storeSet(NAV_FAVORITES_KEY, [...navFavorites]);
 }
 
 function saveNavCollapsed() {
-  try { localStorage.setItem(NAV_COLLAPSED_KEY, JSON.stringify([...navCollapsed])); } catch (_) {}
+  storeSet(NAV_COLLAPSED_KEY, [...navCollapsed]);
 }
 
 function syncNavFavoriteButtons() {
@@ -5620,7 +5666,7 @@ function setLanguage(next) {
   if (next === lang) return;
   const snapshot = captureFormState();
   lang = next;
-  try { localStorage.setItem('kubejs-master-tool-lang', lang); } catch (_) {}
+  storeSet(LANG_KEY, lang);
   applyStaticI18n();
   renderScreen(currentScreen, snapshot);
 }

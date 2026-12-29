@@ -493,6 +493,17 @@ p, h1, h2, h3, h4 { margin: 0; }
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, var(--green)) 16%, transparent);
 }
 
+.storage-note {
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border: 1px solid #6a3e3e;
+  border-radius: 7px;
+  background: #2a1e1e;
+  color: #f0c4c4;
+  font-size: 13px;
+}
+.storage-note[hidden] { display: none; }
+
 /* Workspace */
 .workspace {
   display: grid;

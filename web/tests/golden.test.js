@@ -36,5 +36,8 @@ if (update >= 0) {
   for (const [screen, cases] of Object.entries(golden)) {
     assert.deepStrictEqual(screens[screen], cases, `${screen}: generated code changed`);
   }
+  for (const name of Object.keys(results).filter(n => n.endsWith(' restored'))) {
+    assert.strictEqual(results[name].code, results[name.replace('restored', 'example')].code, `${name}: a saved form came back different`);
+  }
   console.log(`KubeJS Master Tool - golden tests\n\n${Object.keys(results).length} cases on ${Object.keys(golden).length} screens match.`);
 }

@@ -146,7 +146,7 @@
   "#fl-qty=": "746c18673d",
   "#fl-in=": "",
   "#fl-fluid=": "",
-  "#fl-mb=": "746c18673d"
+  "#fl-mb=": ""
  },
  "emptying": {
   "blank": "",
@@ -221,7 +221,7 @@
   "7.sq-type=Cutting (Saw)": "afa69a6142",
   "7.sq-type=Energizing": "",
   "8.sq-val=": "a23a8ef625",
-  "9.sq-mb=": "952f4871d5",
+  "9.sq-mb=": "",
   "10.sq-type=Deploying": "",
   "10.sq-type=Pressing": "1f2c45bd9f",
   "10.sq-type=Filling": "",
@@ -347,13 +347,13 @@
   "blank": "",
   "example": "  event.recipes.mekanism.chemical_infusing(\n    '1x mekanism:water_vapor',\n    '2x mekanism:hydrogen',\n    '1x mekanism:oxygen'\n  )",
   "#mek-chemical-infusing-out=": "",
-  "#mek-chemical-infusing-amount=": "3816f19cf0",
+  "#mek-chemical-infusing-amount=": "",
   "#mek-chemical-infusing-left-tag=true": "dfa6f6ef45",
   "#mek-chemical-infusing-left-in=": "",
-  "#mek-chemical-infusing-left-amount=": "b7c4e5652e",
+  "#mek-chemical-infusing-left-amount=": "",
   "#mek-chemical-infusing-right-tag=true": "14eb1abafb",
   "#mek-chemical-infusing-right-in=": "",
-  "#mek-chemical-infusing-right-amount=": "b086f1ff20"
+  "#mek-chemical-infusing-right-amount=": ""
  },
  "mekOxidizing": {
   "blank": "",
@@ -362,7 +362,7 @@
   "#mek-oxidizing-input-in=": "",
   "#mek-oxidizing-input-qty=": "81ce80e394",
   "#mek-oxidizing-out=": "",
-  "#mek-oxidizing-amount=": "db6e24e3f7"
+  "#mek-oxidizing-amount=": ""
  },
  "mekDissolution": {
   "blank": "",
@@ -372,9 +372,9 @@
   "#mek-dissolution-input-qty=": "b6d4fe8e8a",
   "#mek-dissolution-chemical-tag=true": "f6d2320a43",
   "#mek-dissolution-chemical-in=": "",
-  "#mek-dissolution-chemical-amount=": "f1713fc952",
+  "#mek-dissolution-chemical-amount=": "",
   "#mek-dissolution-out=": "",
-  "#mek-dissolution-amount=": "152699a312",
+  "#mek-dissolution-amount=": "",
   "#mek-dissolution-per-tick=false": "41e2d0bb8a"
  },
  "mekWashing": {
@@ -382,19 +382,19 @@
   "example": "  event.recipes.mekanism.washing(\n    '1x mekanism:clean_iron',\n    '5x #minecraft:water',\n    '1x mekanism:dirty_iron'\n  )",
   "#mek-washing-fluid-tag=false": "3dce26a31c",
   "#mek-washing-fluid-in=": "",
-  "#mek-washing-fluid-amount=": "57d92ae661",
+  "#mek-washing-fluid-amount=": "",
   "#mek-washing-chemical-tag=true": "d2da1d444e",
   "#mek-washing-chemical-in=": "",
-  "#mek-washing-chemical-amount=": "0ce72cf2ca",
+  "#mek-washing-chemical-amount=": "",
   "#mek-washing-out=": "",
-  "#mek-washing-amount=": "c59fb9526c"
+  "#mek-washing-amount=": ""
  },
  "mekCrystallizing": {
   "blank": "",
   "example": "  event.recipes.mekanism.crystallizing(\n    Item.of('mekanism:crystal_iron', 1),\n    '200x mekanism:clean_iron'\n  )",
   "#mek-crystallizing-chemical-tag=true": "912a2caa56",
   "#mek-crystallizing-chemical-in=": "",
-  "#mek-crystallizing-chemical-amount=": "2b1913daad",
+  "#mek-crystallizing-chemical-amount=": "",
   "#mek-crystallizing-out=": "",
   "#mek-crystallizing-out-qty=": "6506c3037f"
  },
@@ -406,16 +406,16 @@
   "#mek-reaction-item-qty=": "be34d88e6b",
   "#mek-reaction-fluid-tag=false": "ddb0693b2a",
   "#mek-reaction-fluid-in=": "",
-  "#mek-reaction-fluid-amount=": "dba0889932",
+  "#mek-reaction-fluid-amount=": "",
   "#mek-reaction-chemical-tag=true": "bb163d457a",
   "#mek-reaction-chemical-in=": "",
-  "#mek-reaction-chemical-amount=": "0e69cc704e",
+  "#mek-reaction-chemical-amount=": "",
   "#mek-reaction-duration=": "",
   "#mek-reaction-energy=": "908cf1aefb",
   "#mek-reaction-item-out-out=": "8bdfd111bb",
   "#mek-reaction-item-out-out-qty=": "df67e16389",
   "#mek-reaction-chemical-out-out=": "c87dbd8ac0",
-  "#mek-reaction-chemical-out-amount=": "ac07566350"
+  "#mek-reaction-chemical-out-amount=": ""
  },
  "mekRotary": {
   "blank": "",
@@ -424,25 +424,25 @@
   "#mek-rotary-mode=chemicalToFluid": "2a19d5d32e",
   "#mek-rotary-fluid-in-tag=false": "f2687050e2",
   "#mek-rotary-fluid-in-in=": "",
-  "#mek-rotary-fluid-in-amount=": "4ca5eee2be",
+  "#mek-rotary-fluid-in-amount=": "",
   "#mek-rotary-chemical-out-out=": "",
-  "#mek-rotary-chemical-out-amount=": "85e9f00972",
+  "#mek-rotary-chemical-out-amount=": "",
   "#mek-rotary-chemical-in-tag=true": "b901487cd5",
   "#mek-rotary-chemical-in-in=": "",
-  "#mek-rotary-chemical-in-amount=": "bb0f273b40",
+  "#mek-rotary-chemical-in-amount=": "",
   "#mek-rotary-fluid-out-out=": "",
-  "#mek-rotary-fluid-out-amount=": "086150c6e7"
+  "#mek-rotary-fluid-out-amount=": ""
  },
  "mekSeparating": {
   "blank": "",
   "example": "  event.recipes.mekanism.separating(\n    '2x mekanism:hydrogen',\n    '1x mekanism:oxygen',\n    '2x #minecraft:water'\n  )",
   "#mek-separating-fluid-tag=false": "eaeb692474",
   "#mek-separating-fluid-in=": "",
-  "#mek-separating-fluid-amount=": "9c555879c4",
+  "#mek-separating-fluid-amount=": "",
   "#mek-separating-left-out=": "",
-  "#mek-separating-left-amount=": "90f7fab2ca",
+  "#mek-separating-left-amount=": "",
   "#mek-separating-right-out=": "",
-  "#mek-separating-right-amount=": "7eca6e7be3",
+  "#mek-separating-right-amount=": "",
   "#mek-separating-energy=": "9209c844e0"
  },
  "mekCentrifuging": {
