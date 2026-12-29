@@ -60,6 +60,50 @@ const I18N = {
     'script.exported': 'Backup exportado.',
     'script.imported': 'Backup importado.',
     'script.importError': 'Não foi possível importar o backup.',
+    'pack.title': 'Modpack',
+    'pack.open': 'Carregar itens do modpack',
+    'pack.intro': 'Carregue os mods do seu modpack para preencher os campos pelo nome dos itens. Os arquivos são lidos no seu navegador e nada é enviado.',
+    'pack.dropHint': 'Arraste a pasta da instância ou os arquivos para cá, ou escolha:',
+    'pack.pickFolder': 'Escolher pasta',
+    'pack.pickFiles': 'Escolher .jar, .zip ou .mrpack',
+    'pack.cancel': 'Cancelar',
+    'pack.close': 'Fechar',
+    'pack.empty': 'Nenhum modpack carregado. As sugestões mostram só o vanilla.',
+    'pack.phase.read': 'Lendo mods: {done} de {total}',
+    'pack.phase.download': 'Baixando mods: {done} de {total}',
+    'pack.phase.icons': 'Gerando ícones: {done} de {total} (os IDs já podem ser usados)',
+    'pack.n.items': '{n} item|{n} itens',
+    'pack.n.blocks': '{n} bloco sem item|{n} blocos sem item',
+    'pack.n.fluids': '{n} fluido|{n} fluidos',
+    'pack.n.chemicals': '{n} químico|{n} químicos',
+    'pack.n.tags': '{n} tag|{n} tags',
+    'pack.icons': 'Ícones: {n} de {total} ({size})',
+    'pack.noIcons': 'Sem ícones. Carregue o modpack de novo para gerá-los.',
+    'pack.otherTags': 'Tags comuns e de outros mods',
+    'pack.gameHint': 'Para ver ícones do vanilla e completar os dos mods, escolha também o .jar do Minecraft {v}. No launcher oficial ele fica em .minecraft/versions/{v}/{v}.jar.',
+    'pack.removeIcons': 'Remover ícones',
+    'pack.loaded': '{n} itens do modpack carregados.',
+    'pack.removed': 'Modpack removido.',
+    'pack.busy': 'Espere a importação atual terminar.',
+    'pack.cancelled': 'Importação cancelada.',
+    'pack.iconsCancelled': 'Geração de ícones cancelada. Os IDs e nomes já carregados continuam valendo.',
+    'pack.failed': 'A importação falhou. Tente de novo ou escolha a pasta mods.',
+    'pack.noInflate': 'Este navegador não consegue abrir arquivos .jar. Atualize o navegador ou use um mais recente.',
+    'pack.dropFolder': 'O navegador não deixou ler a pasta arrastada. Use o botão "Escolher pasta".',
+    'pack.noJars': 'Nenhum .jar encontrado. Escolha a pasta da instância ou a pasta mods.',
+    'pack.noIds': 'Os .jar foram lidos, mas nenhum tem itens, fluidos ou tags.',
+    'pack.curseforge': 'Este .zip do CurseForge só lista {n} mods, sem os arquivos deles. Instale o modpack no launcher e escolha a pasta da instância.',
+    'pack.mrpack': 'Este .mrpack lista {n} mods para baixar, sem os arquivos deles. Baixe daqui, ou escolha a pasta da instância instalada.',
+    'pack.download': 'Baixar {n} mods ({size})',
+    'pack.problems': 'Arquivos ignorados por erro de leitura: {n}.',
+    'pack.problemsShow': 'Ver arquivos',
+    'pack.problem.zip': 'está corrompido ou incompleto',
+    'pack.problem.json': 'tem um JSON inválido:',
+    'pack.problem.download': 'não pôde ser baixado',
+    'pack.notSaved': 'O navegador não permitiu salvar os dados. Eles valem só até você fechar ou recarregar esta página.',
+    'pack.iconsDropped': 'Não houve espaço para salvar os ícones. Os IDs e nomes continuam funcionando.',
+    'pack.reimport': 'Ícones do vanilla prontos. Carregue o modpack de novo para completar os ícones dos mods.',
+    'ids.list': 'Sugestões de ID',
     'script.edit': 'Editar',
     'script.update': 'Atualizar no script',
     'script.updated': 'Receita atualizada no script.',
@@ -717,6 +761,50 @@ const I18N = {
     'script.exported': 'Backup exported.',
     'script.imported': 'Backup imported.',
     'script.importError': 'Could not import backup.',
+    'pack.title': 'Modpack',
+    'pack.open': 'Load modpack items',
+    'pack.intro': 'Load your modpack\'s mods to fill in fields by item name. Files are read in your browser and nothing is uploaded.',
+    'pack.dropHint': 'Drop the instance folder or files here, or choose:',
+    'pack.pickFolder': 'Choose folder',
+    'pack.pickFiles': 'Choose .jar, .zip or .mrpack',
+    'pack.cancel': 'Cancel',
+    'pack.close': 'Close',
+    'pack.empty': 'No modpack loaded. Suggestions only show vanilla.',
+    'pack.phase.read': 'Reading mods: {done} of {total}',
+    'pack.phase.download': 'Downloading mods: {done} of {total}',
+    'pack.phase.icons': 'Creating icons: {done} of {total} (IDs are ready to use)',
+    'pack.n.items': '{n} item|{n} items',
+    'pack.n.blocks': '{n} block without item|{n} blocks without item',
+    'pack.n.fluids': '{n} fluid|{n} fluids',
+    'pack.n.chemicals': '{n} chemical|{n} chemicals',
+    'pack.n.tags': '{n} tag|{n} tags',
+    'pack.icons': 'Icons: {n} of {total} ({size})',
+    'pack.noIcons': 'No icons. Load the modpack again to create them.',
+    'pack.otherTags': 'Common tags and tags for other mods',
+    'pack.gameHint': 'To see vanilla icons and complete the mod ones, also choose the Minecraft {v} .jar. In the official launcher it is at .minecraft/versions/{v}/{v}.jar.',
+    'pack.removeIcons': 'Remove icons',
+    'pack.loaded': '{n} modpack items loaded.',
+    'pack.removed': 'Modpack removed.',
+    'pack.busy': 'Wait for the current import to finish.',
+    'pack.cancelled': 'Import cancelled.',
+    'pack.iconsCancelled': 'Icon creation cancelled. The IDs and names already loaded still work.',
+    'pack.failed': 'The import failed. Try again or choose the mods folder.',
+    'pack.noInflate': 'This browser cannot open .jar files. Update it or use a newer one.',
+    'pack.dropFolder': 'The browser did not allow reading the dropped folder. Use the "Choose folder" button.',
+    'pack.noJars': 'No .jar found. Choose the instance folder or the mods folder.',
+    'pack.noIds': 'The .jar files were read, but none has items, fluids or tags.',
+    'pack.curseforge': 'This CurseForge .zip only lists {n} mods, without their files. Install the modpack in your launcher and choose the instance folder.',
+    'pack.mrpack': 'This .mrpack lists {n} mods to download, without their files. Download them here, or choose the installed instance folder.',
+    'pack.download': 'Download {n} mods ({size})',
+    'pack.problems': 'Files skipped because they could not be read: {n}.',
+    'pack.problemsShow': 'Show files',
+    'pack.problem.zip': 'is corrupt or incomplete',
+    'pack.problem.json': 'has invalid JSON:',
+    'pack.problem.download': 'could not be downloaded',
+    'pack.notSaved': 'The browser did not allow saving the data. It lasts until you close or reload this page.',
+    'pack.iconsDropped': 'There was no room to save the icons. IDs and names still work.',
+    'pack.reimport': 'Vanilla icons are ready. Load the modpack again to complete the mod icons.',
+    'ids.list': 'ID suggestions',
     'script.edit': 'Edit',
     'script.update': 'Update in script',
     'script.updated': 'Recipe updated in script.',
@@ -1913,9 +2001,9 @@ function field(label, inputHtml, hint = '') {
     </label>`;
 }
 
-function textInput(id, placeholder = '', { mono = true, value = '', small = false, v = 'id' } = {}) {
+function textInput(id, placeholder = '', { mono = true, value = '', small = false, v = 'id', ids = v === 'id' ? 'item' : '' } = {}) {
   const cls = ['input', mono ? 'mono' : '', small ? 'input-sm' : ''].filter(Boolean).join(' ');
-  return `<input type="text" id="${id}" class="${cls}" placeholder="${escAttr(placeholder)}" value="${escAttr(value)}" ${v ? `data-v="${v}"` : ''} spellcheck="false" autocomplete="off">`;
+  return `<input type="text" id="${id}" class="${cls}" placeholder="${escAttr(placeholder)}" value="${escAttr(value)}" ${v ? `data-v="${v}"` : ''}${ids ? ` data-ids="${ids}"` : ''} spellcheck="false" autocomplete="off">`;
 }
 
 function escAttr(value) {
@@ -1948,7 +2036,7 @@ function createFanScreen(kind) {
               <input type="checkbox" id="${id}-tag">
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="${id}-in" class="input mono" placeholder="mod:item_id" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+            <input type="text" id="${id}-in" class="input mono" placeholder="mod:item_id" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" style="flex:1;">
           </div>
           <span class="field-hint">${t('common.inputTagHint')}</span>
         </div>
@@ -1973,7 +2061,7 @@ function createFanScreen(kind) {
         row.className = 'output-row';
         row.dataset.rowId = uid();
         row.innerHTML = `
-          <input type="text" class="input mono out-item" placeholder="mod:item_id" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('common.item'))}">
+          <input type="text" class="input mono out-item" placeholder="mod:item_id" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('common.item'))}">
           <input type="number" class="input mono out-qty" min="1" data-v="qty" value="${escAttr(defaults.qty || '1')}" title="${escAttr(t('common.qty'))}" aria-label="${escAttr(t('common.qty'))}">
           <input type="text" class="input mono out-chance" data-v="chance" value="${escAttr(defaults.chance || '1.0')}" title="${escAttr(t('common.chance'))}" aria-label="${escAttr(t('common.chance'))}">
           <button type="button" class="btn-icon out-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.remove'))}">&times;</button>
@@ -2047,7 +2135,7 @@ function numInput(id, placeholder, v = 'qty') {
   return `<input type="text" inputmode="numeric" id="${id}" class="input mono" placeholder="${escAttr(placeholder)}" data-v="${v}" spellcheck="false" autocomplete="off">`;
 }
 
-function tagInputField(tagId, inputId, label, placeholder, hint = t('common.inputTagHint')) {
+function tagInputField(tagId, inputId, label, placeholder, hint = t('common.inputTagHint'), ids = 'item') {
   return `
     <div class="field">
       <span class="field-label">${label}</span>
@@ -2056,7 +2144,7 @@ function tagInputField(tagId, inputId, label, placeholder, hint = t('common.inpu
           <input type="checkbox" id="${tagId}">
           <span class="tag-pill">#</span>
         </label>
-        <input type="text" id="${inputId}" class="input mono" placeholder="${escAttr(placeholder)}" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+        <input type="text" id="${inputId}" class="input mono" placeholder="${escAttr(placeholder)}" data-v="id" data-ids="${ids}" spellcheck="false" autocomplete="off" style="flex:1;">
       </div>
       <span class="field-hint">${hint}</span>
     </div>`;
@@ -2094,10 +2182,10 @@ function fwRowDel() {
 const FORGEWEAVE_SCREENS = {
   fwMelting: fwScreen('fwMelting', 'melting', 'fw.melting.accent', 'orange', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwm-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwm-id', t('fw.idPlaceholder'), { ids: '' }))}
       ${tagInputField('fwm-tag', 'fwm-in', t('fw.melting.in'), 'c:ingots/iron')}
       <div class="field-row">
-        ${field(t('fw.fluid'), textInput('fwm-fluid', 'forgeweave:molten_iron', { v: 'id' }))}
+        ${field(t('fw.fluid'), textInput('fwm-fluid', 'forgeweave:molten_iron', { v: 'id', ids: 'fluid' }))}
         ${field(t('fw.mb'), numInput('fwm-amount', '144'))}
       </div>
       <div class="field-row">
@@ -2112,7 +2200,7 @@ const FORGEWEAVE_SCREENS = {
       <div class="section-divider"></div>
       <div class="subsection-title">${t('fw.melting.bpFluid')} ${t('fw.optional')}</div>
       <div class="field-row">
-        ${field(t('fw.melting.bpFluid'), textInput('fwm-bp-fluid', 'forgeweave:steam', { v: 'id' }))}
+        ${field(t('fw.melting.bpFluid'), textInput('fwm-bp-fluid', 'forgeweave:steam', { v: 'id', ids: 'fluid' }))}
         ${field(t('fw.melting.bpAmount'), numInput('fwm-bp-amount', '20'))}
       </div>
       ${addonActions('fwm', 'fw.melting.generate')}
@@ -2159,7 +2247,7 @@ const FORGEWEAVE_SCREENS = {
 
   fwCasting: fwScreen('fwCasting', 'casting', 'fw.casting.accent', 'orange', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwc-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwc-id', t('fw.idPlaceholder'), { ids: '' }))}
       <div class="field-row">
         ${field(t('fw.casting.station'), addonSelect('fwc-station', [
           ['table', 'fw.casting.table'],
@@ -2169,13 +2257,13 @@ const FORGEWEAVE_SCREENS = {
       </div>
       ${tagInputField('fwc-cast-tag', 'fwc-cast', t('fw.casting.cast'), 'forgeweave:cast_pickaxe_head')}
       <div class="field-row">
-        ${field(t('fw.casting.fluid'), textInput('fwc-fluid', 'forgeweave:molten_iron', { v: 'id' }), t('fw.casting.fluidHint'))}
+        ${field(t('fw.casting.fluid'), textInput('fwc-fluid', 'forgeweave:molten_iron', { v: 'id', ids: 'fluid' }), t('fw.casting.fluidHint'))}
         ${field(t('fw.casting.time'), numInput('fwc-time', '40'))}
       </div>
       <div class="section-divider"></div>
       ${field(t('fw.casting.result'), textInput('fwc-result', 'forgeweave:pickaxe_head', { v: 'id' }))}
       <div class="field-row">
-        ${field(t('fw.casting.resultTags'), textInput('fwc-tags', 'c:ingots/lead', { v: 'idList' }), t('fw.casting.resultTagsHint'))}
+        ${field(t('fw.casting.resultTags'), textInput('fwc-tags', 'c:ingots/lead', { v: 'idList', ids: 'itemTag' }), t('fw.casting.resultTagsHint'))}
         ${field(t('fw.casting.prefer'), textInput('fwc-prefer', 'mekanism, create', { v: '' }), t('fw.casting.preferHint'))}
       </div>
       <div class="field-row">
@@ -2235,7 +2323,7 @@ const FORGEWEAVE_SCREENS = {
 
   fwAlloy: fwScreen('fwAlloy', 'alloy', 'fw.alloy.accent', 'orange', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwa-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwa-id', t('fw.idPlaceholder'), { ids: '' }))}
       <div class="section-divider"></div>
       <div class="subsection-title">${t('fw.alloy.inputs')}</div>
       <div id="fwa-inputs" class="output-rows"></div>
@@ -2244,7 +2332,7 @@ const FORGEWEAVE_SCREENS = {
       </div>
       <div class="section-divider"></div>
       <div class="field-row">
-        ${field(t('fw.alloy.resultFluid'), textInput('fwa-out-fluid', 'forgeweave:molten_brass', { v: 'id' }))}
+        ${field(t('fw.alloy.resultFluid'), textInput('fwa-out-fluid', 'forgeweave:molten_brass', { v: 'id', ids: 'fluid' }))}
         ${field(t('fw.alloy.resultAmount'), numInput('fwa-out-amount', '288'))}
       </div>
       ${field(t('fw.alloy.priority'), numInput('fwa-priority', '1', 'int'))}
@@ -2256,7 +2344,7 @@ const FORGEWEAVE_SCREENS = {
       row.className = 'fw-fluid-row output-row';
       row.dataset.rowId = uid();
       row.innerHTML = `
-        <input type="text" class="input mono fw-in-fluid" placeholder="forgeweave:molten_iron" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.fluid || '')}" aria-label="${escAttr(t('fw.fluid'))}">
+        <input type="text" class="input mono fw-in-fluid" placeholder="forgeweave:molten_iron" data-v="id" data-ids="fluid" spellcheck="false" autocomplete="off" value="${escAttr(defaults.fluid || '')}" aria-label="${escAttr(t('fw.fluid'))}">
         <input type="text" inputmode="numeric" class="input mono fw-in-amount" placeholder="144" data-v="qty" value="${escAttr(defaults.amount || '')}" title="${escAttr(t('fw.mb'))}" aria-label="${escAttr(t('fw.mb'))}">
         ${fwRowDel()}
       `;
@@ -2305,9 +2393,9 @@ const FORGEWEAVE_SCREENS = {
 
   fwFuel: fwScreen('fwFuel', 'fuel', 'fw.fuel.accent', 'orange', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwf-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwf-id', t('fw.idPlaceholder'), { ids: '' }))}
       <div class="field-row">
-        ${field(t('fw.fluid'), textInput('fwf-fluid', 'minecraft:lava', { v: 'id' }))}
+        ${field(t('fw.fluid'), textInput('fwf-fluid', 'minecraft:lava', { v: 'id', ids: 'fluid' }))}
         ${field(t('fw.mb'), numInput('fwf-amount', '50'))}
       </div>
       <div class="field-row">
@@ -2338,10 +2426,10 @@ const FORGEWEAVE_SCREENS = {
 
   fwEntityMelting: fwScreen('fwEntityMelting', 'entity', 'fw.entity.accent', 'orange', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwe-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwe-id', t('fw.idPlaceholder'), { ids: '' }))}
       ${field(t('fw.entity.entities'), textInput('fwe-entities', 'minecraft:blaze, minecraft:magma_cube', { v: 'idList' }), t('fw.entity.entitiesHint'))}
       <div class="field-row">
-        ${field(t('fw.fluid'), textInput('fwe-fluid', 'forgeweave:blazing_blood', { v: 'id' }))}
+        ${field(t('fw.fluid'), textInput('fwe-fluid', 'forgeweave:blazing_blood', { v: 'id', ids: 'fluid' }))}
         ${field(t('fw.mb'), numInput('fwe-amount', '20'))}
       </div>
       ${addonActions('fwe', 'fw.entity.generate')}
@@ -2364,13 +2452,13 @@ const FORGEWEAVE_SCREENS = {
 
   fwCoreTransform: fwScreen('fwCoreTransform', 'core', 'fw.core.accent', 'purple', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwct-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwct-id', t('fw.idPlaceholder'), { ids: '' }))}
       <div class="field-row">
-        ${field(t('fw.core.from'), textInput('fwct-from', 'forgeweave:end_core', { v: 'id' }))}
-        ${field(t('fw.core.to'), textInput('fwct-to', 'forgeweave:deep_core', { v: 'id' }))}
+        ${field(t('fw.core.from'), textInput('fwct-from', 'forgeweave:end_core', { v: 'id', ids: 'block' }))}
+        ${field(t('fw.core.to'), textInput('fwct-to', 'forgeweave:deep_core', { v: 'id', ids: 'block' }))}
       </div>
       <div class="field-row">
-        ${field(t('fw.fluid'), textInput('fwct-fluid', 'forgeweave:deep_blood', { v: 'id' }))}
+        ${field(t('fw.fluid'), textInput('fwct-fluid', 'forgeweave:deep_blood', { v: 'id', ids: 'fluid' }))}
         ${field(t('fw.mb'), numInput('fwct-amount', '2000'))}
       </div>
       ${addonActions('fwct', 'fw.core.generate', 'btn-purple')}
@@ -2395,9 +2483,9 @@ const FORGEWEAVE_SCREENS = {
 
   fwModifier: fwScreen('fwModifier', 'modifier', 'fw.modifier.accent', 'purple', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwmd-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwmd-id', t('fw.idPlaceholder'), { ids: '' }))}
       <div class="field-row">
-        ${field(t('fw.modifier.modifier'), textInput('fwmd-modifier', 'forgeweave:haste', { v: 'id' }))}
+        ${field(t('fw.modifier.modifier'), textInput('fwmd-modifier', 'forgeweave:haste', { v: 'id', ids: '' }))}
         ${field(t('fw.modifier.maxLevel'), numInput('fwmd-max-level', '1', 'qty'))}
       </div>
       <div class="section-divider"></div>
@@ -2424,7 +2512,7 @@ const FORGEWEAVE_SCREENS = {
           <input type="checkbox" class="fw-re-tag" ${defaults.tag ? 'checked' : ''}>
           <span class="tag-pill">#</span>
         </label>
-        <input type="text" class="input mono fw-re-ing" placeholder="minecraft:redstone" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.ingredient || '')}" aria-label="${escAttr(t('fw.ingredient'))}">
+        <input type="text" class="input mono fw-re-ing" placeholder="minecraft:redstone" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" value="${escAttr(defaults.ingredient || '')}" aria-label="${escAttr(t('fw.ingredient'))}">
         <input type="text" inputmode="numeric" class="input mono fw-re-units" placeholder="1" data-v="qty" value="${escAttr(defaults.units || '')}" title="${escAttr(t('fw.modifier.units'))}" aria-label="${escAttr(t('fw.modifier.units'))}">
         ${fwRowDel()}
       `;
@@ -2481,7 +2569,7 @@ const FORGEWEAVE_SCREENS = {
 
   fwEmbossing: fwScreen('fwEmbossing', 'embossing', 'fw.embossing.accent', 'purple', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwem-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwem-id', t('fw.idPlaceholder'), { ids: '' }))}
       <div class="section-divider"></div>
       <div class="subsection-title">${t('fw.embossing.reagents')}</div>
       <div id="fwem-reagents" class="output-rows"></div>
@@ -2500,7 +2588,7 @@ const FORGEWEAVE_SCREENS = {
           <input type="checkbox" class="fw-em-tag" ${defaults.tag ? 'checked' : ''}>
           <span class="tag-pill">#</span>
         </label>
-        <input type="text" class="input mono fw-em-ing" placeholder="minecraft:gold_block" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('fw.ingredient'))}">
+        <input type="text" class="input mono fw-em-ing" placeholder="minecraft:gold_block" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('fw.ingredient'))}">
         ${fwRowDel()}
       `;
       row.insertBefore(moveControls(list, row), row.querySelector('.fw-row-del'));
@@ -2538,7 +2626,7 @@ const FORGEWEAVE_SCREENS = {
 
   fwWorktable: fwScreen('fwWorktable', 'worktable', 'fw.worktable.accent', 'purple', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwwt-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwwt-id', t('fw.idPlaceholder'), { ids: '' }))}
       ${field(t('fw.worktable.kind'), addonSelect('fwwt-kind', [
         ['remove', 'fw.worktable.kindRemove'],
         ['sort', 'fw.worktable.kindSort'],
@@ -2560,7 +2648,7 @@ const FORGEWEAVE_SCREENS = {
       row.className = 'fw-item-row output-row';
       row.dataset.rowId = uid();
       row.innerHTML = `
-        <input type="text" class="input mono fw-lo-item" placeholder="minecraft:sponge" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('fw.item'))}">
+        <input type="text" class="input mono fw-lo-item" placeholder="minecraft:sponge" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('fw.item'))}">
         ${fwRowDel()}
       `;
       row.insertBefore(moveControls(list, row), row.querySelector('.fw-row-del'));
@@ -2678,7 +2766,7 @@ function mekChemicalScreen(key, ns, method, prefix, example) {
       ${itemOutputField(prefix, example.out)}
       ${mekInputField(`${prefix}-input`, t('common.input'), example.input)}
       <div class="field-row">
-        ${tagInputField(`${prefix}-chemical-tag`, `${prefix}-chemical`, t('mek.chemical'), example.chemical, t('mek.chemicalTagHint'))}
+        ${tagInputField(`${prefix}-chemical-tag`, `${prefix}-chemical`, t('mek.chemical'), example.chemical, t('mek.chemicalTagHint'), 'chemical')}
         <div class="field narrow">
           <span class="field-label">${t('mek.chemicalAmount')}</span>
           <input type="number" id="${prefix}-chemical-amount" class="input mono" min="1" data-v="qty" value="10">
@@ -2826,7 +2914,7 @@ const MEKANISM_SCREENS = {
 function mekChemicalOutputField(prefix, placeholder, label = t('mek.chemicalOutput'), amount = '1000') {
   return `
     <div class="field-row">
-      ${field(label, textInput(`${prefix}-out`, placeholder))}
+      ${field(label, textInput(`${prefix}-out`, placeholder, { ids: 'chemical' }))}
       <div class="field narrow">
         <span class="field-label">${t('mek.chemicalAmount')}</span>
         <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
@@ -2837,7 +2925,7 @@ function mekChemicalOutputField(prefix, placeholder, label = t('mek.chemicalOutp
 function mekChemicalInputField(prefix, label, placeholder, amount = '100') {
   return `
     <div class="field-row">
-      ${tagInputField(`${prefix}-tag`, `${prefix}-in`, label, placeholder, t('mek.chemicalTagHint'))}
+      ${tagInputField(`${prefix}-tag`, `${prefix}-in`, label, placeholder, t('mek.chemicalTagHint'), 'chemical')}
       <div class="field narrow">
         <span class="field-label">${t('mek.chemicalAmount')}</span>
         <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
@@ -2848,7 +2936,7 @@ function mekChemicalInputField(prefix, label, placeholder, amount = '100') {
 function mekFluidInputField(prefix, label, placeholder, amount = '1000') {
   return `
     <div class="field-row">
-      ${tagInputField(`${prefix}-tag`, `${prefix}-in`, label, placeholder, t('mek.fluidTagHint'))}
+      ${tagInputField(`${prefix}-tag`, `${prefix}-in`, label, placeholder, t('mek.fluidTagHint'), 'fluid')}
       <div class="field narrow">
         <span class="field-label">${t('mek.fluidAmount')}</span>
         <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
@@ -2859,7 +2947,7 @@ function mekFluidInputField(prefix, label, placeholder, amount = '1000') {
 function mekFluidOutputField(prefix, label, placeholder, amount = '1000') {
   return `
     <div class="field-row">
-      ${field(label, textInput(`${prefix}-out`, placeholder))}
+      ${field(label, textInput(`${prefix}-out`, placeholder, { ids: 'fluid' }))}
       <div class="field narrow">
         <span class="field-label">${t('mek.fluidAmount')}</span>
         <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
@@ -3340,7 +3428,7 @@ const AE2_SCREENS = {
           ['explosion', 'ae2.explosion']
         ]))}
         <div id="${p}-fluid-field" style="flex:1;">
-          ${field(t('ae2.fluidTag'), textInput(`${p}-fluid`, 'minecraft:water'), t('ae2.fluidTagHint'))}
+          ${field(t('ae2.fluidTag'), textInput(`${p}-fluid`, 'minecraft:water', { ids: 'fluidTag' }), t('ae2.fluidTagHint'))}
         </div>
       </div>
       <div class="section-divider"></div>
@@ -3362,7 +3450,7 @@ const AE2_SCREENS = {
           <input type="checkbox" class="ae-tr-tag" ${isTag ? 'checked' : ''}>
           <span class="tag-pill">#</span>
         </label>
-        <input type="text" class="input mono ae-tr-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+        <input type="text" class="input mono ae-tr-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" data-ids="item" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
         <button type="button" class="btn-icon ae-tr-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.delIngredient'))}">&times;</button>
       `;
       row.insertBefore(moveControls(list, row), row.querySelector('.ae-tr-del'));
@@ -3421,11 +3509,11 @@ const AE2_SCREENS = {
         ${field(t('ae2.inputType'), addonSelect(`${p}-in-type`, [['block', 'ae2.block'], ['fluid', 'ae2.fluid']]))}
         ${field(t('ae2.outputType'), addonSelect(`${p}-out-type`, [['block', 'ae2.block'], ['fluid', 'ae2.fluid'], ['drops', 'ae2.drops']]))}
       </div>
-      ${field(t('ae2.inputId'), textInput(`${p}-in`, 'minecraft:cobblestone'))}
+      ${field(t('ae2.inputId'), textInput(`${p}-in`, 'minecraft:cobblestone', { ids: 'block' }))}
       <div class="field-row">
         <div class="field" style="flex:1;">
           <span class="field-label" id="${p}-out-label">${t('ae2.outputId')}</span>
-          <input type="text" id="${p}-out" class="input mono" placeholder="minecraft:stone" data-v="id" spellcheck="false" autocomplete="off">
+          <input type="text" id="${p}-out" class="input mono" placeholder="minecraft:stone" data-v="id" data-ids="block" spellcheck="false" autocomplete="off">
         </div>
         <div class="field narrow" id="${p}-qty-field" hidden>
           <span class="field-label">${t('common.qty')}</span>
@@ -3436,13 +3524,17 @@ const AE2_SCREENS = {
     `;
     $(`#${p}-in-type`).classList.add('js-sync-visibility');
     $(`#${p}-out-type`).classList.add('js-sync-visibility');
-    function syncOutputType() {
-      const drops = $(`#${p}-out-type`).value === 'drops';
+    function syncTypes() {
+      const type = $(`#${p}-out-type`).value;
+      const drops = type === 'drops';
+      $(`#${p}-in`).dataset.ids = $(`#${p}-in-type`).value;
+      $(`#${p}-out`).dataset.ids = drops ? 'item' : type;
       $(`#${p}-qty-field`).hidden = !drops;
       $(`#${p}-out-label`).textContent = drops ? t('ae2.dropItem') : t('ae2.outputId');
     }
-    $(`#${p}-out-type`).addEventListener('change', syncOutputType);
-    syncOutputType();
+    $(`#${p}-in-type`).addEventListener('change', syncTypes);
+    $(`#${p}-out-type`).addEventListener('change', syncTypes);
+    syncTypes();
     bindExample(`${p}-example`, `${p}-generate`, () => {
       $(`#${p}-mode`).value = 'heat';
       $(`#${p}-in-type`).value = 'block';
@@ -3450,7 +3542,7 @@ const AE2_SCREENS = {
       $(`#${p}-in`).value = 'minecraft:cobblestone';
       $(`#${p}-out`).value = 'minecraft:stone';
       $(`#${p}-out-qty`).value = '1';
-      syncOutputType();
+      syncTypes();
     });
     $(`#${p}-generate`).addEventListener('click', () => {
       const input = $(`#${p}-in`).value.trim();
@@ -3502,10 +3594,10 @@ const RECIPE_FILTER_FIELDS = ['id', 'output', 'input', 'type', 'mod'];
 
 function recipeFilterFields(prefix) {
   return `
-    <div class="field">${field(t('remove.id'), textInput(`${prefix}-id`, 'mod:recipe_id', { mono: true }), t('remove.example'))}</div>
+    <div class="field">${field(t('remove.id'), textInput(`${prefix}-id`, 'mod:recipe_id', { mono: true, ids: '' }), t('remove.example'))}</div>
     ${tagInputField(`${prefix}-output-tag`, `${prefix}-output`, t('filter.output'), 'minecraft:iron_ingot', t('filter.tagHint'))}
     ${tagInputField(`${prefix}-input-tag`, `${prefix}-input`, t('filter.input'), 'minecraft:raw_iron', t('filter.tagHint'))}
-    <div class="field">${field(t('filter.type'), textInput(`${prefix}-type`, 'minecraft:smelting'), t('filter.typeHint'))}</div>
+    <div class="field">${field(t('filter.type'), textInput(`${prefix}-type`, 'minecraft:smelting', { ids: '' }), t('filter.typeHint'))}</div>
     <div class="field">${field(t('filter.mod'), textInput(`${prefix}-mod`, 'create', { v: 'modId' }), t('filter.modHint'))}</div>`;
 }
 
@@ -3533,6 +3625,13 @@ function setRecipeFilter(prefix, values = {}) {
 /* Create sets the shaped pattern limit to 9x9; one symbol per slot covers any recipe. */
 const MC_MAX = 9;
 const MC_SYMBOLS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!$%&*+-/:;<=>?@^_~|';
+
+/* The key field a crafting slot refers to, or null for an empty slot. */
+function slotKeyInput(cell) {
+  const symbol = cell.textContent.trim();
+  if (!symbol) return null;
+  return $(cell.closest('#mc-grid') ? `#mc-key-${MC_SYMBOLS.indexOf(symbol)}` : `#sh-key-${symbol}`);
+}
 
 const SCREENS = {
   ...FORGEWEAVE_SCREENS,
@@ -3639,7 +3738,7 @@ const SCREENS = {
               <input type="checkbox" id="sh-tag-${k}" ${entry.tag ? 'checked' : ''}>
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="sh-key-${k}" class="input mono" placeholder="mod:item_id" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(entry.value)}">
+            <input type="text" id="sh-key-${k}" class="input mono" placeholder="mod:item_id" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" value="${escAttr(entry.value)}">
           </div>`;
         }).join('');
       }
@@ -3713,7 +3812,7 @@ const SCREENS = {
             <input type="checkbox" class="sl-tag" ${isTag ? 'checked' : ''}>
             <span class="tag-pill">#</span>
           </label>
-          <input type="text" class="input mono sl-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+          <input type="text" class="input mono sl-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" data-ids="item" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
           <button type="button" class="btn-icon sl-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.delIngredient'))}">&times;</button>
         `;
         row.insertBefore(moveControls(shapelessList, row), row.querySelector('.sl-del'));
@@ -3846,7 +3945,7 @@ const SCREENS = {
             <input type="checkbox" class="sl-tag" ${isTag ? 'checked' : ''}>
             <span class="tag-pill">#</span>
           </label>
-          <input type="text" class="input mono sl-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+          <input type="text" class="input mono sl-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" data-ids="item" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
           <button type="button" class="btn-icon sl-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.delIngredient'))}">&times;</button>
         `;
         row.insertBefore(moveControls(list, row), row.querySelector('.sl-del'));
@@ -3895,7 +3994,7 @@ const SCREENS = {
     accent: 'orange',
     render(root) {
       root.innerHTML = `
-        ${field(t('furnace.in'), textInput('fu-in', 'minecraft:raw_iron'))}
+        ${field(t('furnace.in'), textInput('fu-in', 'minecraft:raw_iron', { ids: 'item|tag' }))}
         ${field(t('furnace.out'), textInput('fu-out', 'minecraft:iron_ingot'))}
         <div class="actions">
           <button type="button" class="btn btn-primary btn-orange" id="fu-generate">${t('furnace.generate')}</button>
@@ -3940,7 +4039,7 @@ const SCREENS = {
               <input type="checkbox" id="bl-tag">
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="bl-in" class="input mono" placeholder="minecraft:raw_iron" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+            <input type="text" id="bl-in" class="input mono" placeholder="minecraft:raw_iron" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" style="flex:1;">
           </div>
           <span class="field-hint">${t('common.inputTagHint')}</span>
         </div>
@@ -3993,7 +4092,7 @@ const SCREENS = {
               <input type="checkbox" id="st-tag">
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="st-in" class="input mono" placeholder="minecraft:stone_bricks" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+            <input type="text" id="st-in" class="input mono" placeholder="minecraft:stone_bricks" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" style="flex:1;">
           </div>
           <span class="field-hint">${t('common.inputTagHint')}</span>
         </div>
@@ -4039,9 +4138,9 @@ const SCREENS = {
     render(root) {
       root.innerHTML = `
         ${field(t('smithing.out'), textInput('sm-out', 'minecraft:netherite_pickaxe'))}
-        ${field(t('smithing.template'), textInput('sm-template', 'minecraft:netherite_upgrade_smithing_template'))}
-        ${field(t('smithing.base'), textInput('sm-base', 'minecraft:diamond_pickaxe'))}
-        ${field(t('smithing.addition'), textInput('sm-addition', 'minecraft:netherite_ingot'))}
+        ${field(t('smithing.template'), textInput('sm-template', 'minecraft:netherite_upgrade_smithing_template', { ids: 'item|tag' }))}
+        ${field(t('smithing.base'), textInput('sm-base', 'minecraft:diamond_pickaxe', { ids: 'item|tag' }))}
+        ${field(t('smithing.addition'), textInput('sm-addition', 'minecraft:netherite_ingot', { ids: 'item|tag' }))}
 
         <div class="actions">
           <button type="button" class="btn btn-primary btn-orange" id="sm-generate">${t('smithing.generate')}</button>
@@ -4299,7 +4398,7 @@ const SCREENS = {
             <input type="checkbox" class="mx-tag" ${isTag ? 'checked' : ''}>
             <span class="tag-pill">#</span>
           </label>
-          <input type="text" class="input mono mx-val" placeholder="${escAttr(t('mixer.placeholder'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+          <input type="text" class="input mono mx-val" placeholder="${escAttr(t('mixer.placeholder'))}" data-v="id" data-ids="item" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
           <button type="button" class="btn-icon mx-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('mixer.delAria'))}">&times;</button>
         `;
         row.insertBefore(moveControls(list, row), row.querySelector('.mx-del'));
@@ -4394,7 +4493,7 @@ const SCREENS = {
             <input type="checkbox" class="cp-tag" ${isTag ? 'checked' : ''}>
             <span class="tag-pill">#</span>
           </label>
-          <input type="text" class="input mono cp-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+          <input type="text" class="input mono cp-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" data-ids="item" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
           <button type="button" class="btn-icon cp-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.delIngredient'))}">&times;</button>
         `;
         row.insertBefore(moveControls(list, row), row.querySelector('.cp-del'));
@@ -4453,7 +4552,7 @@ const SCREENS = {
               <input type="checkbox" id="cr-tag">
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="cr-in" class="input mono" placeholder="minecraft:raw_iron" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+            <input type="text" id="cr-in" class="input mono" placeholder="minecraft:raw_iron" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" style="flex:1;">
           </div>
           <span class="field-hint">${t('crusher.tagHint')}</span>
         </div>
@@ -4498,7 +4597,7 @@ const SCREENS = {
           <div class="field-row">
             <label class="field" style="flex:1; min-width:140px; margin-bottom:0;">
               <span class="field-label">${t('common.item')}</span>
-              <input type="text" class="input mono cr-item" placeholder="${isPrimary ? 'create:crushed_raw_iron' : 'minecraft:cobblestone'}" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}">
+              <input type="text" class="input mono cr-item" placeholder="${isPrimary ? 'create:crushed_raw_iron' : 'minecraft:cobblestone'}" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}">
             </label>
             <div class="field narrow" style="margin-bottom:0;">
               <label class="field" style="margin-bottom:0;"><span class="field-label">${t('common.qty')}</span><input type="number" class="input mono cr-qty" min="1" data-v="qty" value="${escAttr(defaults.qty || '1')}"></label>
@@ -4603,7 +4702,7 @@ const SCREENS = {
               <input type="checkbox" id="ct-tag">
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="ct-in" class="input mono" placeholder="minecraft:iron_block" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+            <input type="text" id="ct-in" class="input mono" placeholder="minecraft:iron_block" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" style="flex:1;">
           </div>
           <span class="field-hint">${t('common.inputTagHint')}</span>
         </div>
@@ -4657,9 +4756,9 @@ const SCREENS = {
             </label>
           </div>
         </div>
-        ${field(t('common.input'), textInput('fl-in', 'minecraft:bucket'))}
+        ${field(t('common.input'), textInput('fl-in', 'minecraft:bucket', { ids: 'item|tag' }))}
         <div class="field-row">
-          ${field(t('filling.fluid'), textInput('fl-fluid', 'minecraft:water'))}
+          ${field(t('filling.fluid'), textInput('fl-fluid', 'minecraft:water', { ids: 'fluid' }))}
           <div class="field narrow">
             <label class="field">
               <span class="field-label">${t('filling.mb')}</span>
@@ -4696,7 +4795,7 @@ const SCREENS = {
     root.innerHTML = `
       ${tagInputField('em-tag', 'em-in', t('emptying.in'), 'minecraft:honey_bottle')}
       <div class="field-row">
-        ${field(t('emptying.fluid'), textInput('em-fluid', 'create:honey'))}
+        ${field(t('emptying.fluid'), textInput('em-fluid', 'create:honey', { ids: 'fluid' }))}
         <div class="field narrow">
           <label class="field">
             <span class="field-label">${t('filling.mb')}</span>
@@ -4741,7 +4840,7 @@ const SCREENS = {
     accent: 'purple',
     render(root) {
       root.innerHTML = `
-        ${field(t('common.input'), textInput('sd-in', 'create:rose_quartz'))}
+        ${field(t('common.input'), textInput('sd-in', 'create:rose_quartz', { ids: 'item|tag' }))}
         ${field(t('common.output'), textInput('sd-out', 'create:polished_rose_quartz'))}
 
         <div class="actions">
@@ -4771,8 +4870,8 @@ const SCREENS = {
     accent: 'green',
     render(root) {
       root.innerHTML = `
-        ${field(t('itemApplication.base'), textInput('ia-in', 'minecraft:stripped_oak_log'))}
-        ${field(t('itemApplication.tool'), textInput('ia-tool', 'create:andesite_alloy'))}
+        ${field(t('itemApplication.base'), textInput('ia-in', 'minecraft:stripped_oak_log', { ids: 'item|tag' }))}
+        ${field(t('itemApplication.tool'), textInput('ia-tool', 'create:andesite_alloy', { ids: 'item|tag' }))}
         ${field(t('itemApplication.out'), textInput('ia-out', 'create:andesite_casing'))}
 
         <div class="actions">
@@ -4804,8 +4903,8 @@ const SCREENS = {
     accent: 'orange',
     render(root) {
       root.innerHTML = `
-        ${field(t('deployer.in'), textInput('dp-in', 'minecraft:iron_ingot'))}
-        ${field(t('deployer.tool'), textInput('dp-tool', 'create:sand_paper'))}
+        ${field(t('deployer.in'), textInput('dp-in', 'minecraft:iron_ingot', { ids: 'item|tag' }))}
+        ${field(t('deployer.tool'), textInput('dp-tool', 'create:sand_paper', { ids: 'item|tag' }))}
         ${field(t('deployer.out'), textInput('dp-out', 'create:polished_rose_quartz'))}
 
         <div class="field" style="margin-top: 6px;">
@@ -4855,7 +4954,7 @@ const SCREENS = {
               <input type="checkbox" id="pr-tag">
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="pr-in" class="input mono" placeholder="minecraft:iron_ingot" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+            <input type="text" id="pr-in" class="input mono" placeholder="minecraft:iron_ingot" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" style="flex:1;">
           </div>
           <span class="field-hint">${t('pressing.tagHint')}</span>
         </div>
@@ -4893,7 +4992,7 @@ const SCREENS = {
         ${field(t('sequenced.out'), textInput('sq-out', 'create:precision_mechanism'))}
         ${field(t('sequenced.trans'), textInput('sq-trans', 'create:incomplete_precision_mechanism'))}
         <div class="field-row">
-          ${field(t('sequenced.in'), textInput('sq-in', 'create:golden_sheet'))}
+          ${field(t('sequenced.in'), textInput('sq-in', 'create:golden_sheet', { ids: 'item|tag' }))}
           <div class="field narrow">
             <label class="field">
               <span class="field-label">${t('sequenced.loops')}</span>
@@ -4966,7 +5065,7 @@ const SCREENS = {
             <option value="Energizing"${type==='Energizing'?' selected':''}>Energizing</option>
           </select>
           <div class="step-value-wrap">
-            <input type="text" class="input mono sq-val" placeholder="${escAttr(t('sequenced.stepPlaceholder'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+            <input type="text" class="input mono sq-val" placeholder="${escAttr(t('sequenced.stepPlaceholder'))}" data-v="id" data-ids="item|tag" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
             <label class="sq-amount"${type === 'Filling' ? '' : ' hidden'}>
               <input type="number" class="input mono sq-mb" min="1" data-v="amount" value="250" aria-label="mB">
               <span>mB</span>
@@ -4984,6 +5083,9 @@ const SCREENS = {
           if (kind === 'Filling' || kind === 'Deploying') valInput.dataset.v = 'id';
           else if (kind === 'Energizing') valInput.dataset.v = 'amount';
           else delete valInput.dataset.v;
+          if (kind === 'Filling') valInput.dataset.ids = 'fluid';
+          else if (kind === 'Deploying') valInput.dataset.ids = 'item|tag';
+          else delete valInput.dataset.ids;
           valInput.classList.remove('input-error');
         }
         typeSelect.addEventListener('change', () => { amount.hidden = typeSelect.value !== 'Filling'; syncStepValidation(); });
@@ -5338,6 +5440,8 @@ function renderScreen(key, preserved = null) {
 
   // Reset output
   setOutput(t('output.placeholder'));
+  window.IdSuggest?.close();
+  window.IdSuggest?.refresh();
 }
 
 /* ------------------------------------------------------------------ */
@@ -5508,6 +5612,7 @@ function applyStaticI18n() {
   renderScript();
   syncNavFavoriteButtons();
   filterNav();
+  window.PackPanel?.render();
 }
 
 function setLanguage(next) {
@@ -5639,6 +5744,7 @@ function init() {
   });
 
   renderScreen('shaped');
+  window.PackPanel?.init();
 }
 
 if (document.readyState === 'loading') {

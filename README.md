@@ -14,6 +14,7 @@ Gerador de receitas KubeJS para Minecraft (vanilla, Create, Mekanism, Applied En
 - Interface em português (padrão) e inglês.
 - Sidebar organizada por categoria: Vanilla, Create, Mekanism, Applied Energistics 2, ForgeWeave e Utilitário, com cabeçalhos recolhíveis para economizar espaço.
 - **Busca e favoritos**: pesquisa por aba, título, mod ou ID, ignorando acentos; favoritos persistentes com filtro dedicado; categorias recolhidas se expandem automaticamente durante a busca.
+- **Itens do seu modpack**: o botão **Modpack** lê a pasta da instância, os `.jar`, um `.zip` ou um `.mrpack` e sugere itens, blocos, fluidos, tags e químicos enquanto você preenche os campos. Veja [Modpack e sugestões](#-modpack-e-sugestões).
 - Exemplos prontos, rascunhos automáticos por aba, histórico (filtrar por tipo, fixar/copiar/carregar) e botão **Limpar** por tela.
 - **Backup local**: exportar/importar rascunhos, histórico, script, idioma, favoritos e categorias recolhidas em `kubejs-master-tool-backup.json`.
 - Crafting Table com seletor Shaped/Shapeless: grade 3x3, mais opções (A–H), tags `#`, limpar grade e clique direito para apagar slot no modo Shaped.
@@ -34,13 +35,32 @@ python -m http.server 8000 --directory web
 
 Depois acesse `http://localhost:8000`. Rascunhos, histórico, script e idioma ficam salvos no `localStorage` do navegador.
 
+## 📦 Modpack e sugestões
+
+Os campos de ID sugerem itens pelo ID ou pelo nome, em português ou inglês e sem diferenciar acentos. Use ↑/↓ e Enter, ou clique/toque. Digitar livremente continua funcionando. Digite `#` para ver só tags; nos campos com a caixa `#`, ela é marcada sozinha. O vanilla 1.21.1 e as tags comuns do NeoForge (`c:`) já vêm no site.
+
+Para incluir os mods, abra **Modpack** no topo e escolha (ou arraste):
+
+- **a pasta da instância ou a pasta `mods`**: a opção mais completa;
+- **arquivos `.jar`**, ou um **`.zip`** que tenha os `.jar` dentro;
+- **um `.mrpack`**: ele só lista os mods, então o site mostra a quantidade e o tamanho e baixa do Modrinth se você confirmar. O `.zip` de modpack do CurseForge também só lista os mods, mas não dá para baixar por aqui: instale no launcher e escolha a pasta da instância.
+
+Tudo é lido no navegador e nada é enviado. O resultado fica no IndexedDB deste navegador (não entra no backup) e pode ser trocado ou removido no mesmo painel. Arquivos corrompidos são ignorados e listados.
+
+**Ícones**: são montados a partir dos `.jar`. Os do vanilla não vêm no site, porque as texturas são da Mojang: para vê-los, escolha também o `.jar` do Minecraft (`.minecraft/versions/1.21.1/1.21.1.jar`). Ele também completa os ícones de mods que usam texturas do jogo. Itens desenhados por código (baús, camas, ovos de spawn, modelos OBJ, baldes de mods, fluidos e químicos que o mod só tinge) mostram um cubo neutro.
+
+**Limitações**: itens criados por scripts do KubeJS e nomes gerados em tempo de execução não aparecem; itens que o mod só registra quando outro mod está instalado podem aparecer mesmo assim. Com o site aberto por `file://`, o Chrome não deixa ler pastas arrastadas: use o botão **Escolher pasta**.
+
+`web/vanilla-data.js` é gerado do `.jar` oficial do cliente e do idioma pt_br da Mojang, mais as tags `c:` do NeoForge. Para refazer: `node scripts/build-vanilla-data.js 1.21.1`.
+
 ## 🧪 Testes
 
 ```powershell
 node web/tests/generator.test.js
+node web/tests/pack.test.js
 ```
 
-Os testes validam as 55 abas em PT e EN, os dois modos da Crafting Table, o código JavaScript gerado, as integrações Mekanism/AE2/ForgeWeave, o pacote químico, categorias recolhíveis, busca e favoritos, listas dinâmicas e rascunhos, validação de campos, script completo e botão Limpar.
+Os testes validam as 55 abas em PT e EN, os dois modos da Crafting Table, o código JavaScript gerado, as integrações Mekanism/AE2/ForgeWeave, o pacote químico, categorias recolhíveis, busca e favoritos, listas dinâmicas e rascunhos, validação de campos, script completo e botão Limpar. O segundo arquivo cobre a leitura de zip, a extração e a filtragem de IDs, a busca e os ícones.
 
 ## 🌐 Publicação (GitHub Pages)
 
@@ -72,6 +92,7 @@ Static KubeJS recipe generator for Minecraft (vanilla, Create, Mekanism, Applied
 - Portuguese (default) and English interface.
 - Sidebar grouped by category: Vanilla, Create, Mekanism, Applied Energistics 2, ForgeWeave and Utility, with collapsible headers to save space.
 - **Search and favorites**: search by tab, title, mod or ID with accent-insensitive matching; persistent favorites with a dedicated filter; collapsed categories expand automatically while searching.
+- **Your modpack's items**: the **Modpack** button reads the instance folder, `.jar` files, a `.zip` or a `.mrpack` and suggests items, blocks, fluids, tags and chemicals as you fill in fields. See [Modpack and suggestions](#-modpack-and-suggestions).
 - Ready examples, per-tab drafts, history (filter by type, pin/copy/load) and a per-screen **Clear** button.
 - **Local backup**: export/import drafts, history, script, language, favorites and collapsed categories as `kubejs-master-tool-backup.json`.
 - Crafting Table with Shaped/Shapeless selector: 3x3 grid with A–H keys, `#` tags, clear grid and right-click to erase a slot in Shaped mode.
@@ -86,9 +107,27 @@ Static KubeJS recipe generator for Minecraft (vanilla, Create, Mekanism, Applied
 
 Open `web/index.html` or run `python -m http.server 8000 --directory web`. Drafts, history, script and language are stored in the browser's `localStorage`.
 
+## 📦 Modpack and suggestions
+
+ID fields suggest entries by ID or name, in Portuguese or English, ignoring accents. Use ↑/↓ and Enter, or click/tap. Free typing still works. Type `#` to see only tags; fields with a `#` checkbox have it ticked for you. Vanilla 1.21.1 and NeoForge's common tags (`c:`) ship with the site.
+
+To add your mods, open **Modpack** at the top and choose (or drop):
+
+- **the instance folder or its `mods` folder**: the most complete option;
+- **`.jar` files**, or a **`.zip`** that contains the jars;
+- **a `.mrpack`**: it only lists the mods, so the site shows how many and how large, and downloads them from Modrinth if you confirm. A CurseForge modpack `.zip` also only lists mods, but they cannot be downloaded here: install it in a launcher and choose the instance folder.
+
+Everything is read in the browser and nothing is uploaded. The result is kept in this browser's IndexedDB (it is not part of the backup) and can be replaced or removed in the same panel. Corrupt files are skipped and listed.
+
+**Icons** are built from the jars. Vanilla ones do not ship with the site because the textures belong to Mojang: to see them, also choose the Minecraft `.jar` (`.minecraft/versions/1.21.1/1.21.1.jar`). It also completes mod icons that use the game's textures. Items drawn by code (chests, beds, spawn eggs, OBJ models, mod buckets, fluids and chemicals a mod only tints) show a neutral cube.
+
+**Limitations**: items created by KubeJS scripts and names generated at runtime are not listed; items a mod only registers when another mod is installed may still show up. When the site is opened over `file://`, Chrome does not allow reading dropped folders: use the **Choose folder** button.
+
+`web/vanilla-data.js` is generated from Mojang's official client jar and pt_br language file, plus NeoForge's `c:` tags. To rebuild it: `node scripts/build-vanilla-data.js 1.21.1`.
+
 ## 🧪 Tests
 
-`node web/tests/generator.test.js`
+`node web/tests/generator.test.js` and `node web/tests/pack.test.js`
 
 ## 🌐 GitHub Pages
 

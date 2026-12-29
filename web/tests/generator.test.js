@@ -1887,4 +1887,57 @@ check('Item Drain is found by draining, drenagem and emptying', () => {
   $('#nav-search-clear').click();
 });
 
+check('every ID field declares what it suggests, except recipe and modifier IDs', () => {
+  const kinds = new Set(['item', 'item|tag', 'block', 'fluid', 'chemical', 'itemTag', 'fluidTag']);
+  const untyped = [];
+  for (const screen of Object.keys(app('SCREENS'))) {
+    app(`renderScreen('${screen}', {})`);
+    for (const el of $$('#screen-root input')) {
+      if (el.dataset.ids) assert(kinds.has(el.dataset.ids), `${screen}: unknown kind ${el.dataset.ids}`);
+      else if (el.dataset.v === 'id') untyped.push(el.id);
+    }
+  }
+  assert.deepStrictEqual(untyped.sort(), ['fwa-id', 'fwc-id', 'fwct-id', 'fwe-id', 'fwem-id', 'fwf-id', 'fwm-id', 'fwmd-id', 'fwmd-modifier', 'fwwt-id', 'rm-id', 'rm-type', 'rp-id', 'rp-type']);
+});
+
+check('recipe utilities and the newer Create and Mekanism screens suggest the right kind', () => {
+  const kinds = {
+    remove: { 'rm-output': 'item', 'rm-input': 'item', 'rm-mod': undefined },
+    replace: { 'rp-find': 'item', 'rp-with': 'item', 'rp-output': 'item', 'rp-input': 'item', 'rp-mod': undefined },
+    mekCentrifuging: { 'mek-centrifuging-chemical-in': 'chemical', 'mek-centrifuging-out': 'chemical' },
+    mekEvaporating: { 'mek-evaporating-fluid-in': 'fluid', 'mek-evaporating-out': 'fluid' },
+    emptying: { 'em-in': 'item', 'em-fluid': 'fluid', 'em-out': 'item' },
+    mechanicalCrafting: { 'mc-out': 'item', 'mc-key-0': 'item' }
+  };
+  for (const [screen, fields] of Object.entries(kinds)) {
+    app(`renderScreen('${screen}', {})`);
+    for (const [id, kind] of Object.entries(fields)) assert.strictEqual($(`#${id}`).dataset.ids, kind, id);
+  }
+});
+
+check('Mechanical Crafting slots point to the key field that names their icon', () => {
+  app("renderScreen('mechanicalCrafting', {})");
+  $('#mc-add-key').click();
+  $('#mc-grid .grid-cell').click();
+  assert.strictEqual(app("slotKeyInput($$('#mc-grid .grid-cell')[0]).id"), 'mc-key-4');
+  assert.strictEqual(app("slotKeyInput($$('#mc-grid .grid-cell')[1])"), null);
+});
+
+check('suggestion kind follows the selected type', () => {
+  app("renderScreen('aeEntropy', {})");
+  assert.strictEqual($('#ae-entropy-in').dataset.ids, 'block');
+  $('#ae-entropy-in-type').value = 'fluid';
+  $('#ae-entropy-out-type').value = 'drops';
+  $('#ae-entropy-in-type').dispatchEvent(new ctx.Event('change'));
+  assert.deepStrictEqual([$('#ae-entropy-in').dataset.ids, $('#ae-entropy-out').dataset.ids], ['fluid', 'item']);
+  app("renderScreen('sequenced', {})");
+  const [type, value] = [$('.sq-type'), $('.sq-val')];
+  for (const [step, kind] of [['Filling', 'fluid'], ['Energizing', undefined], ['Deploying', 'item|tag']]) {
+    type.value = step;
+    type.dispatchEvent(new ctx.Event('change'));
+    assert.strictEqual(value.dataset.ids, kind);
+  }
+  app("renderScreen('shaped', {})");
+});
+
 console.log(`\n${passed} tests passed.`);
