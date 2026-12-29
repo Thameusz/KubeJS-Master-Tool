@@ -443,10 +443,11 @@ const expectedMethods = {
   deployer: 'event.recipes.create.deploying(',
   pressing: 'event.recipes.create.pressing(',
   sequenced: 'event.recipes.create.sequenced_assembly(',
-  remove: 'event.remove('
+  remove: 'event.remove(',
+  replace: 'event.replaceInput('
 };
 
-check('all 19 vanilla/Create screens generate valid KubeJS snippets (PT)', () => {
+check('all 20 vanilla/Create screens generate valid KubeJS snippets (PT)', () => {
   for (const [key, method] of Object.entries(expectedMethods)) {
     const code = clickExampleFor(key);
     assert(code.includes(method), `${key}: expected ${method}, got:\n${code}\ntoast: ${$('#toast-msg').textContent}`);
@@ -456,7 +457,7 @@ check('all 19 vanilla/Create screens generate valid KubeJS snippets (PT)', () =>
   }
 });
 
-check('all 19 vanilla/Create screens generate valid KubeJS snippets (EN)', () => {
+check('all 20 vanilla/Create screens generate valid KubeJS snippets (EN)', () => {
   $('.lang-btn[data-lang="en"]').click();
   for (const [key, method] of Object.entries(expectedMethods)) {
     const code = clickExampleFor(key);
@@ -1340,7 +1341,7 @@ check('sidebar search filters by mod, accents and clears empty results', () => {
   app('setNavFavorites([])');
   const input = $('#nav-search-input');
   const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).length;
-  assert.strictEqual(visible(), 52);
+  assert.strictEqual(visible(), 53);
   input.value = 'forgeweave';
   input.dispatchEvent(new ctx.Event('input'));
   assert.strictEqual(visible(), 9);
@@ -1355,7 +1356,7 @@ check('sidebar search filters by mod, accents and clears empty results', () => {
   assert.strictEqual(visible(), 0);
   assert.strictEqual($('#nav-empty').hidden, false);
   $('#nav-search-clear').click();
-  assert.strictEqual(visible(), 52);
+  assert.strictEqual(visible(), 53);
   assert.strictEqual(input.value, '');
 });
 
@@ -1377,7 +1378,7 @@ check('favorites persist, filter navigation and survive language changes', () =>
   assert.deepStrictEqual(visibleScreens(), ['aeCharger']);
   $('.lang-btn[data-lang="pt"]').click();
   $('#nav-favorites-filter').click();
-  assert.strictEqual($$('.nav-entry').filter(entry => !entry.hidden).length, 52);
+  assert.strictEqual($$('.nav-entry').filter(entry => !entry.hidden).length, 53);
   app('setNavFavorites([])');
 });
 
@@ -1386,18 +1387,18 @@ check('category headers collapse and expand, persisting the state', () => {
   const vanillaHeader = $('.nav-section[data-category="vanilla"]');
   const createHeader = $('.nav-section[data-category="create"]');
   const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).length;
-  assert.strictEqual(visible(), 52);
+  assert.strictEqual(visible(), 53);
   vanillaHeader.click();
   assert.strictEqual(vanillaHeader.getAttribute('aria-expanded'), 'false');
   assert.strictEqual(vanillaHeader.hidden, false);
   assert.strictEqual($('.nav-fav[data-screen="shaped"]').closest('.nav-entry').hidden, true);
-  assert.strictEqual(visible(), 47);
+  assert.strictEqual(visible(), 48);
   assert.deepStrictEqual(JSON.parse(ctx.localStorage.getItem('kubejs-master-tool-collapsed')), ['vanilla']);
   assert(vanillaHeader.getAttribute('aria-label').includes('Expandir'));
   assert(createHeader.getAttribute('aria-expanded'), 'true');
   vanillaHeader.click();
   assert.strictEqual(vanillaHeader.getAttribute('aria-expanded'), 'true');
-  assert.strictEqual(visible(), 52);
+  assert.strictEqual(visible(), 53);
   assert.deepStrictEqual(JSON.parse(ctx.localStorage.getItem('kubejs-master-tool-collapsed')), []);
 });
 
@@ -1405,7 +1406,7 @@ check('search and favorites expand collapsed categories without hiding matches',
   app('setNavCollapsed(["vanilla", "fw"])');
   const input = $('#nav-search-input');
   const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).map(entry => entry.dataset.screen);
-  assert.strictEqual(visible().length, 38);
+  assert.strictEqual(visible().length, 39);
   input.value = 'smithing';
   input.dispatchEvent(new ctx.Event('input'));
   assert.deepStrictEqual(visible(), ['smithing']);
@@ -1413,7 +1414,7 @@ check('search and favorites expand collapsed categories without hiding matches',
   assert.strictEqual($('.nav-empty').hidden, true);
   input.value = '';
   input.dispatchEvent(new ctx.Event('input'));
-  assert.strictEqual(visible().length, 38);
+  assert.strictEqual(visible().length, 39);
   assert.strictEqual($('.nav-section[data-category="vanilla"]').getAttribute('aria-expanded'), 'false');
 
   app("setNavFavorites(['fwMelting'])");
@@ -1423,7 +1424,7 @@ check('search and favorites expand collapsed categories without hiding matches',
   assert.strictEqual(input.value, '');
   assert.strictEqual($('#nav-favorites-filter').getAttribute('aria-pressed'), 'false');
   assert.strictEqual($('.nav-section[data-category="fw"]').getAttribute('aria-expanded'), 'true');
-  assert.strictEqual(visible().length, 47);
+  assert.strictEqual(visible().length, 48);
   $('#nav-favorites-filter').click();
   $('#nav-favorites-filter').click();
   app('setNavFavorites([])');
@@ -1436,6 +1437,224 @@ check('collapsing every category keeps headers visible without empty-state messa
   assert.strictEqual($$('.nav-section').filter(section => !section.hidden).length, 6);
   assert.strictEqual($('#nav-empty').hidden, true);
   app('setNavCollapsed([])');
+});
+
+/* ------------------------------------------------------------------ */
+/* Recipe utilities: remove filters and replaceInput / replaceOutput   */
+/* ------------------------------------------------------------------ */
+const output = () => $('#code-output-text').textContent;
+const openClean = (key) => {
+  $(`.nav-item[data-screen="${key}"]`).click();
+  $('.js-clear-screen').click();
+};
+const setField = (id, value) => {
+  $(id).value = value;
+  $(id).dispatchEvent(new ctx.Event('input'));
+};
+const assertRecipeJs = (code) =>
+  assert.doesNotThrow(() => new vm.Script(`ServerEvents.recipes(event => {\n${code}\n})`), `invalid JavaScript:\n${code}`);
+
+check('remove keeps the ID-only output and supports each filter alone', () => {
+  assert.strictEqual(clickExampleFor('remove'), "event.remove({ id: 'minecraft:iron_ingot_from_blasting' })");
+  assert.strictEqual(output(), "  event.remove({ id: 'minecraft:iron_ingot_from_blasting' })");
+  for (const [name, value, tag, expected] of [
+    ['id', 'create:mixing/brass', false, "{ id: 'create:mixing/brass' }"],
+    ['output', 'minecraft:chest', false, "{ output: 'minecraft:chest' }"],
+    ['output', 'minecraft:wool', true, "{ output: '#minecraft:wool' }"],
+    ['input', 'minecraft:stick', false, "{ input: 'minecraft:stick' }"],
+    ['input', '#c:ingots/iron', false, "{ input: '#c:ingots/iron' }"],
+    ['input', '#c:ingots/iron', true, "{ input: '#c:ingots/iron' }"],
+    ['type', 'minecraft:smelting', false, "{ type: 'minecraft:smelting' }"],
+    ['mod', 'create', false, "{ mod: 'create' }"]
+  ]) {
+    openClean('remove');
+    setField(`#rm-${name}`, value);
+    if (tag) $(`#rm-${name}-tag`).checked = true;
+    $('#rm-generate').click();
+    assert.strictEqual(output(), `  event.remove(${expected})`);
+    assertRecipeJs(output());
+  }
+});
+
+check('remove combines filters in one object (AND)', () => {
+  openClean('remove');
+  setField('#rm-type', 'minecraft:smelting');
+  setField('#rm-output', 'minecraft:iron_ingot');
+  $('#rm-generate').click();
+  assert.strictEqual(output(), "  event.remove({ output: 'minecraft:iron_ingot', type: 'minecraft:smelting' })");
+  setField('#rm-id', 'minecraft:x');
+  setField('#rm-input', 'c:ores/iron');
+  $('#rm-input-tag').checked = true;
+  setField('#rm-mod', 'minecraft');
+  $('#rm-generate').click();
+  let received;
+  vm.runInNewContext(output(), { event: { remove: filter => { received = filter; } } });
+  assert.deepStrictEqual({ ...received }, {
+    id: 'minecraft:x', output: 'minecraft:iron_ingot', input: '#c:ores/iron', type: 'minecraft:smelting', mod: 'minecraft'
+  });
+});
+
+check('remove blocks an empty filter and invalid values', () => {
+  openClean('remove');
+  $('#rm-output-tag').checked = true;
+  $('#rm-generate').click();
+  assert(output().startsWith('//'), 'an empty remove must not generate code');
+  assert.strictEqual($('#toast-msg').textContent, app("t('remove.err')"));
+  setField('#rm-mod', "create' })");
+  $('#rm-generate').click();
+  assert(output().startsWith('//'));
+  assert($('#rm-mod').classList.contains('input-error'));
+  setField('#rm-mod', '');
+  setField('#rm-type', 'smelting');
+  $('#rm-generate').click();
+  assert(output().startsWith('//'));
+  assert($('#rm-type').classList.contains('input-error'));
+});
+
+check('recipe filters escape quotes and backslashes', () => {
+  openClean('remove');
+  setField('#rm-id', "a:b'c\\d");
+  const code = app("`event.remove(${jsLiteral(readRecipeFilter('rm'), 1)})`");
+  let received;
+  vm.runInNewContext(code, { event: { remove: filter => { received = filter; } } });
+  assert.strictEqual(received.id, "a:b'c\\d");
+});
+
+check('old ID-only drafts, history, script entries and backups still load on remove', () => {
+  const code = "  event.remove({ id: 'minecraft:stick' })";
+  const snapshot = { fields: { '#rm-id': 'minecraft:stick' }, lists: {}, order: {}, shaped: null };
+  const load = (key, value) => ctx.localStorage.setItem(`kubejs-master-tool-${key}`, JSON.stringify(value));
+  const assertLoaded = () => {
+    assert.strictEqual(app('currentScreen'), 'remove');
+    assert.strictEqual($('#rm-id').value, 'minecraft:stick');
+    for (const name of ['output', 'input', 'type', 'mod']) assert.strictEqual($(`#rm-${name}`).value, '');
+    $('#rm-generate').click();
+    assert.strictEqual(output(), code);
+  };
+  const leaveWith = (prepare) => {
+    $('.nav-item[data-screen="shaped"]').click();
+    ctx.localStorage.clear();
+    prepare();
+  };
+
+  leaveWith(() => load('drafts', { remove: snapshot }));
+  $('.nav-item[data-screen="remove"]').click();
+  assertLoaded();
+
+  leaveWith(() => load('history', [{ id: 'h1', screen: 'remove', code, snapshot, pinned: false }]));
+  app('renderHistory()');
+  $('#history-list .history-item-main').click();
+  assertLoaded();
+
+  leaveWith(() => load('script', [{ id: 's1', screen: 'remove', registry: '', code, snapshot }]));
+  app("startEditScriptItem('s1')");
+  assertLoaded();
+  setField('#rm-type', 'minecraft:crafting_shaped');
+  $('#rm-generate').click();
+  $('#btn-add-script').click();
+  assert.strictEqual(app('loadScript().length'), 1);
+  assert.strictEqual(app('loadScript()[0].id'), 's1');
+  assert(app('loadScript()[0].code').includes("type: 'minecraft:crafting_shaped'"));
+
+  leaveWith(() => {});
+  const backup = { version: 1, script: [], history: [], drafts: { remove: snapshot } };
+  ctx.FileReader = class { readAsText() { this.result = JSON.stringify(backup); this.onload(); } };
+  app('importBackupFile({})');
+  $('.nav-item[data-screen="remove"]').click();
+  assertLoaded();
+  ctx.localStorage.clear();
+});
+
+check('replace generates replaceInput and replaceOutput with (filter, find, replacement)', () => {
+  openClean('replace');
+  assert.strictEqual(clickExampleFor('replace'), "event.replaceInput({ type: 'minecraft:crafting_shaped' }, 'minecraft:stick', '#c:rods/wooden')");
+  $('#rp-mode').value = 'output';
+  $('#rp-mode').dispatchEvent(new ctx.Event('change'));
+  assert.strictEqual($('#rp-with-tag').closest('.check').hidden, true);
+  // The replacement tag checkbox is hidden and ignored for outputs
+  $('#rp-generate').click();
+  assert.strictEqual(output(), "  event.replaceOutput({ type: 'minecraft:crafting_shaped' }, 'minecraft:stick', 'c:rods/wooden')");
+  $('.actions .btn-secondary').click();
+  assert.strictEqual(output(), "  event.replaceOutput({ type: 'minecraft:smelting' }, 'minecraft:charcoal', 'minecraft:coal')");
+  $('#rp-find-tag').checked = true;
+  setField('#rp-mod', 'minecraft');
+  setField('#rp-input', '#minecraft:logs');
+  $('#rp-generate').click();
+  const args = [];
+  vm.runInNewContext(output(), { event: { replaceOutput: (...received) => args.push(...received) } });
+  assert.deepStrictEqual([{ ...args[0] }, args[1], args[2]], [
+    { input: '#minecraft:logs', type: 'minecraft:smelting', mod: 'minecraft' }, '#minecraft:charcoal', 'minecraft:coal'
+  ]);
+});
+
+check('replace allows an empty filter with a visible warning and requires both items', () => {
+  openClean('replace');
+  assert.strictEqual($('#rp-warning').hidden, false);
+  setField('#rp-find', 'minecraft:stick');
+  $('#rp-generate').click();
+  assert(output().startsWith('//'), 'missing replacement must not generate code');
+  setField('#rp-with', 'minecraft:bamboo');
+  $('#rp-generate').click();
+  assert.strictEqual(output(), "  event.replaceInput({}, 'minecraft:stick', 'minecraft:bamboo')");
+  setField('#rp-mod', 'create');
+  assert.strictEqual($('#rp-warning').hidden, true);
+  setField('#rp-mod', '');
+  assert.strictEqual($('#rp-warning').hidden, false);
+
+  $('#rp-mode').value = 'output';
+  $('#rp-mode').dispatchEvent(new ctx.Event('change'));
+  const before = output();
+  setField('#rp-with', '#c:rods/wooden');
+  $('#rp-generate').click();
+  assert.strictEqual(output(), before, 'a tag cannot replace an output');
+  assert.strictEqual($('#toast-msg').textContent, app("t('replace.errOutputTag')"));
+});
+
+check('replace drafts, history, script editing and search work', () => {
+  ctx.localStorage.clear();
+  openClean('replace');
+  $('#rp-mode').value = 'output';
+  $('#rp-mode').dispatchEvent(new ctx.Event('change'));
+  $('.actions .btn-secondary').click();
+  const code = output();
+  $('#btn-add-script').click();
+  clickExampleFor('remove');
+  $('#btn-add-script').click();
+  assert.strictEqual((app('buildScript()').match(/ServerEvents\.recipes\(/g) || []).length, 1);
+  assert.doesNotThrow(() => new vm.Script(app('buildScript()')));
+
+  // Draft
+  $('.nav-item[data-screen="replace"]').click();
+  assert.strictEqual($('#rp-mode').value, 'output');
+  assert.strictEqual($('#rp-with-tag').closest('.check').hidden, true);
+  assert.strictEqual($('#rp-warning').hidden, true);
+  // Language change keeps the form
+  $('.lang-btn[data-lang="en"]').click();
+  assert.strictEqual($('#rp-mode').value, 'output');
+  assert.strictEqual($('#rp-warning').hidden, true);
+  $('.lang-btn[data-lang="pt"]').click();
+  // History
+  $('.js-clear-screen').click();
+  app(`loadHistoryEntry(loadHistory().find(entry => entry.screen === 'replace'))`);
+  assert.strictEqual(output(), code);
+  assert.strictEqual($('#rp-find').value, 'minecraft:charcoal');
+  // Script edit in place
+  app('startEditScriptItem(loadScript()[0].id)');
+  setField('#rp-with', 'minecraft:diamond');
+  $('#rp-generate').click();
+  $('#btn-add-script').click();
+  assert.strictEqual(app('loadScript().map(e => e.screen)').join(','), 'replace,remove');
+  assert(app('loadScript()[0].code').includes("'minecraft:diamond'"));
+  // Search
+  const input = $('#nav-search-input');
+  const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).map(entry => entry.dataset.screen);
+  for (const query of ['substituir', 'replace', 'input/output']) {
+    input.value = query;
+    input.dispatchEvent(new ctx.Event('input'));
+    assert.deepStrictEqual(visible(), ['replace'], query);
+  }
+  $('#nav-search-clear').click();
+  ctx.localStorage.clear();
 });
 
 console.log(`\n${passed} tests passed.`);

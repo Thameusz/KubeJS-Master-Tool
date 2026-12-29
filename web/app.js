@@ -21,6 +21,7 @@ const I18N = {
     'nav.pressing.label': 'Pressing', 'nav.pressing.hint': 'Create',
     'nav.sequenced.label': 'Sequenced', 'nav.sequenced.hint': 'Assembly',
     'nav.remove.label': 'Remover', 'nav.remove.hint': 'Receita',
+    'nav.replace.label': 'Substituir', 'nav.replace.hint': 'Input/Output',
     'topbar.eyebrow': 'KubeJS recipe builder',
     'panel.config': 'Configuração',
     'panel.output': 'Código gerado',
@@ -305,13 +306,39 @@ const I18N = {
 
     'remove.label': 'Remover',
     'remove.title': 'Remover Receita',
-    'remove.desc': 'Gera o código para remover uma receita pelo ID.',
+    'remove.desc': 'Gera o código para remover receitas por ID, output, input, tipo ou mod.',
     'remove.badge': 'Utilitário',
     'remove.id': 'ID da receita',
     'remove.example': 'Exemplo: <code style="font-family:var(--mono);font-size:11px;">minecraft:iron_ingot_from_blasting</code>',
-    'remove.note': 'Isso gera <code>event.remove({ id: \'...\' })</code>. Você pode colar dentro do bloco <code>ServerEvents.recipes</code>.',
+    'remove.note': 'Preencha um ou mais campos: a receita só é removida se atender a <strong>todos</strong>. Isso gera <code>event.remove({ ... })</code>, para usar dentro do bloco <code>ServerEvents.recipes</code>.',
     'remove.generate': 'Gerar Remoção',
-    'remove.err': 'Informe o ID da receita.',
+    'remove.err': 'Preencha ao menos um filtro: sem filtro, todas as receitas seriam removidas.',
+
+    'filter.output': 'Output da receita',
+    'filter.input': 'Input da receita',
+    'filter.type': 'Tipo da receita',
+    'filter.typeHint': 'Exemplo: minecraft:smelting',
+    'filter.mod': 'Mod',
+    'filter.modHint': 'Namespace do ID da receita. Exemplo: create',
+    'filter.tagHint': 'Marque # para usar uma tag.',
+    'validation.modId': 'Mod inválido: use só o namespace em minúsculas, ex.: create.',
+
+    'replace.title': 'Substituir Input/Output',
+    'replace.desc': 'Troca um item ou tag em várias receitas de uma vez com <code>event.replaceInput</code> ou <code>event.replaceOutput</code>.',
+    'replace.mode': 'O que trocar',
+    'replace.modeInput': 'Inputs (replaceInput)',
+    'replace.modeOutput': 'Outputs (replaceOutput)',
+    'replace.find': 'Procurar',
+    'replace.findInputHint': 'Marque # para uma tag. Um item também encontra ingredientes em tag que o contêm: <code>minecraft:oak_planks</code> troca <code>#minecraft:planks</code>.',
+    'replace.findOutputHint': 'Marque # para encontrar qualquer item da tag.',
+    'replace.with': 'Trocar por',
+    'replace.withOutputHint': 'Precisa ser um item: um output não pode ser uma tag. A quantidade original é mantida.',
+    'replace.filters': 'Em quais receitas (opcional)',
+    'replace.warning': 'Sem filtro, a troca vale para <strong>todas as receitas do modpack</strong> que tenham o item procurado.',
+    'replace.note': 'Com mais de um filtro, a receita precisa atender a <strong>todos</strong>. Tipos de receita que o KubeJS não conhece não são alterados, nem as receitas criadas no seu próprio script.',
+    'replace.generate': 'Gerar Substituição',
+    'replace.err': 'Informe o item procurado e o substituto.',
+    'replace.errOutputTag': 'O substituto de um output precisa ser um item, não uma tag.',
 
     /* ForgeWeave */
     'nav.fw.section': 'ForgeWeave',
@@ -625,6 +652,7 @@ const I18N = {
     'nav.pressing.label': 'Pressing', 'nav.pressing.hint': 'Create',
     'nav.sequenced.label': 'Sequenced', 'nav.sequenced.hint': 'Assembly',
     'nav.remove.label': 'Remove', 'nav.remove.hint': 'Recipe',
+    'nav.replace.label': 'Replace', 'nav.replace.hint': 'Input/Output',
     'topbar.eyebrow': 'KubeJS recipe builder',
     'panel.config': 'Configuration',
     'panel.output': 'Generated code',
@@ -909,13 +937,39 @@ const I18N = {
 
     'remove.label': 'Remove',
     'remove.title': 'Remove Recipe',
-    'remove.desc': 'Generates code to remove a recipe by ID.',
+    'remove.desc': 'Generates code to remove recipes by ID, output, input, type or mod.',
     'remove.badge': 'Utility',
     'remove.id': 'Recipe ID',
     'remove.example': 'Example: <code style="font-family:var(--mono);font-size:11px;">minecraft:iron_ingot_from_blasting</code>',
-    'remove.note': 'This generates <code>event.remove({ id: \'...\' })</code>. You can paste it inside the <code>ServerEvents.recipes</code> block.',
+    'remove.note': 'Fill in one or more fields: a recipe is removed only if it matches <strong>all</strong> of them. This generates <code>event.remove({ ... })</code>, for use inside the <code>ServerEvents.recipes</code> block.',
     'remove.generate': 'Generate Removal',
-    'remove.err': 'Enter the recipe ID.',
+    'remove.err': 'Fill in at least one filter: with none, every recipe would be removed.',
+
+    'filter.output': 'Recipe output',
+    'filter.input': 'Recipe input',
+    'filter.type': 'Recipe type',
+    'filter.typeHint': 'Example: minecraft:smelting',
+    'filter.mod': 'Mod',
+    'filter.modHint': 'Namespace of the recipe ID. Example: create',
+    'filter.tagHint': 'Check # to use a tag.',
+    'validation.modId': 'Invalid mod: use only the lowercase namespace, e.g. create.',
+
+    'replace.title': 'Replace Input/Output',
+    'replace.desc': 'Swaps an item or tag across many recipes at once with <code>event.replaceInput</code> or <code>event.replaceOutput</code>.',
+    'replace.mode': 'What to replace',
+    'replace.modeInput': 'Inputs (replaceInput)',
+    'replace.modeOutput': 'Outputs (replaceOutput)',
+    'replace.find': 'Find',
+    'replace.findInputHint': 'Check # for a tag. An item also finds tag ingredients that contain it: <code>minecraft:oak_planks</code> replaces <code>#minecraft:planks</code>.',
+    'replace.findOutputHint': 'Check # to find any item in the tag.',
+    'replace.with': 'Replace with',
+    'replace.withOutputHint': 'Must be an item: an output cannot be a tag. The original amount is kept.',
+    'replace.filters': 'In which recipes (optional)',
+    'replace.warning': 'With no filter, the swap applies to <strong>every recipe in the modpack</strong> that has the item you are looking for.',
+    'replace.note': 'With more than one filter, a recipe must match <strong>all</strong> of them. Recipe types KubeJS does not know are left unchanged, and so are recipes created in your own script.',
+    'replace.generate': 'Generate Replacement',
+    'replace.err': 'Enter the item to find and its replacement.',
+    'replace.errOutputTag': 'An output replacement must be an item, not a tag.',
 
     /* ForgeWeave */
     'nav.fw.section': 'ForgeWeave',
@@ -1726,6 +1780,7 @@ const ID_RE = /^[a-z0-9_.-]+:[a-z0-9_/.-]+$/i;
 
 const VALIDATORS = {
   id: el => ID_RE.test(el.value.trim().replace(/^#/, '')),
+  modId: el => /^[a-z0-9_.-]+$/.test(el.value.trim()),
   qty: el => /^\d+$/.test(el.value.trim()) && Number(el.value.trim()) >= 1,
   chance: el => {
     const n = Number(el.value.trim());
@@ -1743,6 +1798,7 @@ const VALIDATORS = {
 
 const VALIDATION_MSG = {
   id: 'validation.id',
+  modId: 'validation.modId',
   qty: 'validation.qty',
   chance: 'validation.chance',
   amount: 'validation.amount',
@@ -3387,6 +3443,41 @@ const AE2_SCREENS = {
   })
 };
 
+/* ------------------------------------------------------------------ */
+/* Recipe filters (remove / replaceInput / replaceOutput)             */
+/* ------------------------------------------------------------------ */
+const RECIPE_FILTER_FIELDS = ['id', 'output', 'input', 'type', 'mod'];
+
+function recipeFilterFields(prefix) {
+  return `
+    <div class="field">${field(t('remove.id'), textInput(`${prefix}-id`, 'mod:recipe_id', { mono: true }), t('remove.example'))}</div>
+    ${tagInputField(`${prefix}-output-tag`, `${prefix}-output`, t('filter.output'), 'minecraft:iron_ingot', t('filter.tagHint'))}
+    ${tagInputField(`${prefix}-input-tag`, `${prefix}-input`, t('filter.input'), 'minecraft:raw_iron', t('filter.tagHint'))}
+    <div class="field">${field(t('filter.type'), textInput(`${prefix}-type`, 'minecraft:smelting'), t('filter.typeHint'))}</div>
+    <div class="field">${field(t('filter.mod'), textInput(`${prefix}-mod`, 'create', { v: 'modId' }), t('filter.modHint'))}</div>`;
+}
+
+/* A leading # typed in the field counts as a tag, same as the checkbox. */
+function itemOrTag(value, tag) {
+  const raw = String(value || '').trim();
+  const id = raw.replace(/^#/, '');
+  return id && (tag || raw !== id) ? `#${id}` : id;
+}
+
+/* KubeJS combines the keys of one filter object with AND. */
+function readRecipeFilter(prefix) {
+  const val = name => $(`#${prefix}-${name}`).value.trim();
+  const tagged = name => itemOrTag(val(name), $(`#${prefix}-${name}-tag`).checked);
+  const all = { id: val('id'), output: tagged('output'), input: tagged('input'), type: val('type').replace(/^#/, ''), mod: val('mod') };
+  return Object.fromEntries(Object.entries(all).filter(([, value]) => value));
+}
+
+function setRecipeFilter(prefix, values = {}) {
+  RECIPE_FILTER_FIELDS.forEach(name => { $(`#${prefix}-${name}`).value = values[name] || ''; });
+  $(`#${prefix}-output-tag`).checked = false;
+  $(`#${prefix}-input-tag`).checked = false;
+}
+
 const SCREENS = {
   ...FORGEWEAVE_SCREENS,
   ...MEKANISM_SCREENS,
@@ -4693,7 +4784,7 @@ const SCREENS = {
     accent: 'red',
     render(root) {
       root.innerHTML = `
-        ${field(t('remove.id'), textInput('rm-id', 'mod:recipe_id', { mono: true }), t('remove.example'))}
+        ${recipeFilterFields('rm')}
         <div class="inline-note" style="margin-top:4px;">
           ${t('remove.note')}
         </div>
@@ -4704,12 +4795,70 @@ const SCREENS = {
         </div>
       `;
       $('#rm-generate').addEventListener('click', () => {
-        const id = $('#rm-id').value.trim();
-        if (!id) { showToast(t('remove.err'), 'error'); $('#rm-id').focus(); return; }
-        generateAndCopy(`  event.remove({ id: '${esc(id)}' })`);
+        const filter = readRecipeFilter('rm');
+        if (!Object.keys(filter).length) { showToast(t('remove.err'), 'error'); $('#rm-id').focus(); return; }
+        generateAndCopy(`  event.remove(${jsLiteral(filter, 1)})`);
       });
       bindExample('rm-example', 'rm-generate', () => {
-        $('#rm-id').value = 'minecraft:iron_ingot_from_blasting';
+        setRecipeFilter('rm', { id: 'minecraft:iron_ingot_from_blasting' });
+      });
+    }
+  },
+
+  replace: {
+    label: 'nav.replace.label',
+    title: 'replace.title',
+    accentWord: '',
+    desc: 'replace.desc',
+    badge: 'remove.badge',
+    accent: 'blue',
+    render(root) {
+      root.innerHTML = `
+        <div class="field">${field(t('replace.mode'), addonSelect('rp-mode', [
+          ['input', 'replace.modeInput'],
+          ['output', 'replace.modeOutput']
+        ]))}</div>
+        ${tagInputField('rp-find-tag', 'rp-find', t('replace.find'), 'minecraft:stick', '<span id="rp-find-hint"></span>')}
+        ${tagInputField('rp-with-tag', 'rp-with', t('replace.with'), 'c:rods/wooden', '<span id="rp-with-hint"></span>')}
+        <div class="section-divider"></div>
+        <div class="subsection-title">${t('replace.filters')}</div>
+        <div class="inline-note warning" id="rp-warning" role="status" style="margin-bottom:18px;">${t('replace.warning')}</div>
+        ${recipeFilterFields('rp')}
+        <div class="inline-note" style="margin-top:4px;">
+          ${t('replace.note')}
+        </div>
+        ${addonActions('rp', 'replace.generate', 'btn-blue')}
+      `;
+      const mode = $('#rp-mode');
+      mode.classList.add('js-sync-visibility');
+      function sync() {
+        const isOutput = mode.value === 'output';
+        $('#rp-with-tag').closest('.check').hidden = isOutput;
+        $('#rp-find-hint').innerHTML = t(isOutput ? 'replace.findOutputHint' : 'replace.findInputHint');
+        $('#rp-with-hint').innerHTML = t(isOutput ? 'replace.withOutputHint' : 'filter.tagHint');
+        $('#rp-warning').hidden = Object.keys(readRecipeFilter('rp')).length > 0;
+      }
+      mode.addEventListener('change', sync);
+      RECIPE_FILTER_FIELDS.forEach(name => {
+        ['input', 'change'].forEach(evt => $(`#rp-${name}`).addEventListener(evt, sync));
+      });
+      sync();
+      $('#rp-generate').addEventListener('click', () => {
+        sync();
+        const isOutput = mode.value === 'output';
+        const find = itemOrTag($('#rp-find').value, $('#rp-find-tag').checked);
+        const replacement = itemOrTag($('#rp-with').value, !isOutput && $('#rp-with-tag').checked);
+        if (!find || !replacement) { showToast(t('replace.err'), 'error'); (!find ? $('#rp-find') : $('#rp-with')).focus(); return; }
+        if (isOutput && replacement.startsWith('#')) { showToast(t('replace.errOutputTag'), 'error'); $('#rp-with').focus(); return; }
+        generateAndCopy(`  event.${isOutput ? 'replaceOutput' : 'replaceInput'}(${jsLiteral(readRecipeFilter('rp'), 1)}, '${esc(find)}', '${esc(replacement)}')`);
+      });
+      bindExample('rp-example', 'rp-generate', () => {
+        const isOutput = mode.value === 'output';
+        $('#rp-find').value = isOutput ? 'minecraft:charcoal' : 'minecraft:stick';
+        $('#rp-find-tag').checked = false;
+        $('#rp-with').value = isOutput ? 'minecraft:coal' : 'c:rods/wooden';
+        $('#rp-with-tag').checked = !isOutput;
+        setRecipeFilter('rp', { type: isOutput ? 'minecraft:smelting' : 'minecraft:crafting_shaped' });
       });
     }
   }

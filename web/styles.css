@@ -992,6 +992,12 @@ p, h1, h2, h3, h4 { margin: 0; }
   font-size: 11px;
   color: #b9c7c1;
 }
+.inline-note.warning {
+  color: #e6d7a8;
+  background: #1a1a17;
+  border-color: #3a372a;
+}
+.check[hidden] { display: none; }
 
 /* Failure panel */
 .fail-panel {
