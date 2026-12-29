@@ -49,6 +49,9 @@
           <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.smithing.label">Smithing</span><span class="nav-hint" data-i18n="nav.smithing.hint">Vanilla</span>
         </button>
         <button type="button" class="nav-section" data-category="create" aria-expanded="true"><span data-i18n="nav.create.section">Create</span></button>
+        <button class="nav-item" data-screen="mechanicalCrafting" style="--accent: var(--green)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mechanicalCrafting.label">Mech. Crafting</span><span class="nav-hint" data-i18n="nav.mechanicalCrafting.hint">Create</span>
+        </button>
         <button class="nav-item" data-screen="mixer" style="--accent: var(--purple)">
           <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mixer.label">Mixer</span><span class="nav-hint" data-i18n="nav.mixer.hint">Create</span>
         </button>
@@ -66,6 +69,9 @@
         </button>
         <button class="nav-item" data-screen="filling" style="--accent: var(--blue)">
           <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.filling.label">Filling</span><span class="nav-hint" data-i18n="nav.filling.hint">Create</span>
+        </button>
+        <button class="nav-item" data-screen="emptying" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.emptying.label">Item Drain</span><span class="nav-hint" data-i18n="nav.emptying.hint">Emptying</span>
         </button>
         <button class="nav-item" data-screen="sandpaper" style="--accent: var(--purple)">
           <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.sandpaper.label">Sandpaper</span><span class="nav-hint" data-i18n="nav.sandpaper.hint">Create</span>
@@ -140,6 +146,12 @@
         <button class="nav-item" data-screen="mekSeparating" style="--accent: var(--purple)">
           <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekSeparating.label">Separator</span><span class="nav-hint" data-i18n="nav.mekSeparating.hint">Mekanism</span>
         </button>
+        <button class="nav-item" data-screen="mekCentrifuging" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekCentrifuging.label">Centrifuge</span><span class="nav-hint" data-i18n="nav.mekCentrifuging.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekEvaporating" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekEvaporating.label">Evaporation</span><span class="nav-hint" data-i18n="nav.mekEvaporating.hint">Mekanism</span>
+        </button>
         <button type="button" class="nav-section" data-category="ae2" aria-expanded="true"><span data-i18n="nav.ae2.section">Applied Energistics 2</span></button>
         <button class="nav-item" data-screen="aeCharger" style="--accent: var(--blue)">
           <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.aeCharger.label">Charger</span><span class="nav-hint" data-i18n="nav.aeCharger.hint">AE2</span>
@@ -188,6 +200,9 @@
         <button class="nav-item" data-screen="remove" style="--accent: var(--red)">
           <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.remove.label">Remover</span><span class="nav-hint" data-i18n="nav.remove.hint">Receita</span>
         </button>
+        <button class="nav-item" data-screen="replace" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.replace.label">Substituir</span><span class="nav-hint" data-i18n="nav.replace.hint">Input/Output</span>
+        </button>
       </nav>
     </aside>
 
@@ -203,6 +218,64 @@
             <button type="button" class="lang-btn active" data-lang="pt">PT</button>
             <button type="button" class="lang-btn" data-lang="en">EN</button>
           </div>
+          <div class="project-wrap">
+            <button type="button" class="pack-btn project-btn" id="btn-project" aria-expanded="false" title="Projetos" data-i18n-title="project.open">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+              <span class="project-btn-name" id="project-name"></span>
+            </button>
+            <div class="script-popover pack-popover" id="project-popover" hidden>
+              <div class="history-head">
+                <span data-i18n="project.title">Projetos</span>
+                <button type="button" class="btn-ghost btn-sm" id="btn-project-close" data-i18n="pack.close">Fechar</button>
+              </div>
+              <div class="pack-body">
+                <div class="pack-notices" id="project-notices" role="status"></div>
+                <ul class="project-list" id="project-list"></ul>
+                <div class="project-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-project-new" data-i18n="project.new">Novo projeto</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-project-open" data-i18n="project.openFile">Abrir arquivo</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-project-save" data-i18n="project.save" data-i18n-title="project.saveTitle">Salvar este projeto</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-project-backup" data-i18n="project.backup" data-i18n-title="project.backupTitle">Backup de tudo</button>
+                </div>
+                <p class="field-hint" data-i18n="project.hint"></p>
+                <input type="file" id="project-file" accept=".json,.js,application/json,text/javascript" hidden>
+              </div>
+            </div>
+          </div>
+          <div class="pack-wrap">
+            <button type="button" class="pack-btn" id="btn-pack" aria-expanded="false" title="Carregar itens do modpack" data-i18n-title="pack.open">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg>
+              <span data-i18n="pack.title">Modpack</span>
+            </button>
+            <div class="script-popover pack-popover" id="pack-popover" hidden>
+              <div class="history-head">
+                <span data-i18n="pack.title">Modpack</span>
+                <button type="button" class="btn-ghost btn-sm" id="btn-pack-close" data-i18n="pack.close">Fechar</button>
+              </div>
+              <div class="pack-body">
+                <p class="field-hint" data-i18n="pack.intro">Carregue os mods do seu modpack para preencher os campos pelo nome dos itens.</p>
+                <div class="pack-drop" id="pack-drop">
+                  <span data-i18n="pack.dropHint">Arraste para cá ou escolha:</span>
+                  <div class="pack-drop-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-pack-folder" data-i18n="pack.pickFolder">Pasta do modpack</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-pack-files" data-i18n="pack.pickFiles">Arquivos .jar, .zip ou .mrpack</button>
+                  </div>
+                  <input type="file" id="pack-folder-input" webkitdirectory multiple hidden>
+                  <input type="file" id="pack-files-input" accept=".jar,.zip,.mrpack" multiple hidden>
+                </div>
+                <div class="pack-progress" id="pack-progress" role="status" hidden>
+                  <div class="pack-source-head">
+                    <span id="pack-progress-text"></span>
+                    <button type="button" class="btn-ghost btn-sm" id="btn-pack-cancel" data-i18n="pack.cancel">Cancelar</button>
+                  </div>
+                  <progress id="pack-progress-bar" max="1" value="0"></progress>
+                  <code id="pack-progress-name"></code>
+                </div>
+                <div class="pack-notices" id="pack-notices" role="status"></div>
+                <div id="pack-status"></div>
+              </div>
+            </div>
+          </div>
           <div class="script-wrap">
             <button type="button" class="icon-btn" id="btn-script" title="Script" aria-label="Script" aria-expanded="false" data-i18n-title="script.title" data-i18n-aria="script.title">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/></svg>
@@ -214,11 +287,8 @@
               </div>
               <div class="history-list" id="script-list"></div>
               <div class="script-foot">
-                <button type="button" class="btn btn-secondary btn-sm" id="btn-script-export" data-i18n="script.export">Exportar backup</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="btn-script-import" data-i18n="script.import">Importar backup</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-script-copy" data-i18n="script.copyAll">Copiar tudo</button>
                 <button type="button" class="btn btn-primary btn-green btn-sm" id="btn-script-download" data-i18n="script.download">Baixar .js</button>
-                <input type="file" id="script-import-file" accept="application/json,.json" hidden>
               </div>
             </div>
           </div>
@@ -243,6 +313,8 @@
           </div>
         </div>
       </header>
+
+      <p class="storage-note" id="storage-note" role="alert" data-i18n="storage.failed" hidden></p>
 
       <div class="workspace">
         <section class="panel panel-form">
@@ -280,6 +352,16 @@
     <span class="toast-msg" id="toast-msg">Código copiado!</span>
   </div>
 
+  <script src="vanilla-data.js"></script>
+  <script src="pack-import.js"></script>
+  <script src="pack-icons.js"></script>
+  <script src="id-suggest.js"></script>
+  <script src="pack-panel.js"></script>
+  <script src="vendor/tanstack-form.js"></script>
+  <script src="field-rules.js"></script>
+  <script src="form-adapter.js"></script>
+  <script src="projects.js"></script>
+  <script src="project-panel.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -24,6 +24,16 @@ jobs:
           node-version: 24
       - name: Run generator tests
         run: node web/tests/generator.test.js
+      - name: Compare generated code
+        run: node web/tests/golden.test.js
+      - name: Run storage tests
+        run: node web/tests/storage.test.js
+      - name: Run validation tests
+        run: node web/tests/validation.test.js
+      - name: Run project tests
+        run: node web/tests/projects.test.js
+      - name: Run modpack tests
+        run: node web/tests/pack.test.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

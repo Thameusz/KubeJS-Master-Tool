@@ -1,376 +1,13 @@
 /**
  * Automated tests for the KubeJS Master Tool generator.
  * Run with: node web/tests/generator.test.js
- * No external dependencies: uses a minimal DOM shim to drive web/app.js.
+ * No external dependencies: harness.js provides a minimal DOM shim to drive web/app.js.
  */
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
 const vm = require('vm');
 const assert = require('assert');
-
-const ROOT = path.resolve(__dirname, '..');
-const APP_SRC = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
-const HTML_SRC = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-
-/* ------------------------------------------------------------------ */
-/* Minimal DOM shim                                                   */
-/* ------------------------------------------------------------------ */
-const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
-
-function decodeEntities(s) {
-  return s
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
-}
-
-class FakeEvent {
-  constructor(type) {
-    this.type = type;
-    this.target = null;
-    this.defaultPrevented = false;
-    this._stop = false;
-    this._stopImm = false;
-  }
-  preventDefault() { this.defaultPrevented = true; }
-  stopPropagation() { this._stop = true; }
-  stopImmediatePropagation() { this._stopImm = true; }
-}
-
-class FakeClassList {
-  constructor(el) { this.el = el; }
-  _set() {
-    if (!this.el._classes) this.el._classes = new Set((this.el.getAttribute('class') || '').split(/\s+/).filter(Boolean));
-    return this.el._classes;
-  }
-  add(...names) { names.forEach(n => this._set().add(n)); this.el._syncClass(); }
-  remove(...names) { names.forEach(n => this._set().delete(n)); this.el._syncClass(); }
-  contains(name) { return this._set().has(name); }
-  toggle(name, force) {
-    const has = this.contains(name);
-    const next = force === undefined ? !has : Boolean(force);
-    if (next) this._set().add(name); else this._set().delete(name);
-    this.el._syncClass();
-    return next;
-  }
-}
-
-class FakeElement {
-  constructor(tagName, attrs = {}) {
-    this.tagName = tagName.toUpperCase();
-    this.attributes = new Map(Object.entries(attrs));
-    this.childNodes = [];
-    this.parentElement = null;
-    this._listeners = new Map();
-    this._text = '';
-    this._classes = null;
-    this.classList = new FakeClassList(this);
-    this.dataset = {};
-    this.hidden = this.attributes.has('hidden');
-    this.value = this.attributes.get('value') || '';
-    this.checked = this.attributes.has('checked');
-    for (const [k, v] of this.attributes) {
-      if (k.startsWith('data-')) {
-        const prop = k.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-        this.dataset[prop] = v;
-      }
-    }
-  }
-
-  get id() { return this.attributes.get('id') || ''; }
-  set id(v) { this.setAttribute('id', v); }
-  get className() { return this.getAttribute('class') || ''; }
-  set className(v) { this.setAttribute('class', v); }
-  get lang() { return this.attributes.get('lang') || ''; }
-  set lang(v) { this.setAttribute('lang', v); }
-
-  getAttribute(name) {
-    if (name === 'class' && this._classes) return [...this._classes].join(' ');
-    return this.attributes.has(name) ? this.attributes.get(name) : null;
-  }
-  hasAttribute(name) { return this.attributes.has(name); }
-  setAttribute(name, value) {
-    const v = String(value);
-    if (name === 'class') this._classes = new Set(v.split(/\s+/).filter(Boolean));
-    this.attributes.set(name, v);
-    if (name.startsWith('data-')) {
-      const prop = name.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-      this.dataset[prop] = v;
-    }
-    if (name === 'hidden') this.hidden = true;
-  }
-  removeAttribute(name) {
-    this.attributes.delete(name);
-    if (name.startsWith('data-')) {
-      const prop = name.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-      delete this.dataset[prop];
-    }
-    if (name === 'hidden') this.hidden = false;
-  }
-  _syncClass() { this.attributes.set('class', [...this._classes].join(' ')); }
-
-  get children() { return this.childNodes.filter(n => n instanceof FakeElement); }
-  get firstChild() { return this.childNodes[0] || null; }
-  get previousElementSibling() {
-    if (!this.parentElement) return null;
-    const list = this.parentElement.children;
-    return list[list.indexOf(this) - 1] || null;
-  }
-  get nextElementSibling() {
-    if (!this.parentElement) return null;
-    const list = this.parentElement.children;
-    return list[list.indexOf(this) + 1] || null;
-  }
-
-  get textContent() {
-    if (this.childNodes.length) {
-      return this.childNodes.map(n => n instanceof FakeElement ? n.textContent : n).join('');
-    }
-    return this._text;
-  }
-  set textContent(value) {
-    this.childNodes = [];
-    this._text = String(value);
-  }
-  get innerHTML() {
-    return this.childNodes.map(n => {
-      if (!(n instanceof FakeElement)) return escapeText(n);
-      const attrs = [...n.attributes].map(([k, v]) => ` ${k}="${escapeAttr(v)}"`).join('');
-      return `<${n.tagName.toLowerCase()}${attrs}>${n.innerHTML}</${n.tagName.toLowerCase()}>`;
-    }).join('');
-  }
-  set innerHTML(html) {
-    this.childNodes = [];
-    this._text = '';
-    for (const node of [...parseHTML(String(html))]) {
-      if (typeof node === 'string') {
-        const last = this.childNodes[this.childNodes.length - 1];
-        if (typeof last === 'string') this.childNodes[this.childNodes.length - 1] += node;
-        else this.childNodes.push(node);
-      } else this.appendChild(node);
-    }
-    for (const selNode of this.querySelectorAll('select')) {
-      const selected = selNode.querySelector('option[selected]') || selNode.querySelector('option');
-      if (selected) selNode.value = selected.getAttribute('value') ?? selected.textContent.trim();
-    }
-  }
-
-  appendChild(node) {
-    if (node.parentElement) node.remove();
-    node.parentElement = this;
-    this.childNodes.push(node);
-    return node;
-  }
-  insertBefore(node, ref) {
-    if (!ref) return this.appendChild(node);
-    if (node.parentElement) node.remove();
-    const idx = this.childNodes.indexOf(ref);
-    if (idx < 0) return this.appendChild(node);
-    node.parentElement = this;
-    this.childNodes.splice(idx, 0, node);
-    return node;
-  }
-  remove() {
-    if (!this.parentElement) return;
-    const idx = this.parentElement.childNodes.indexOf(this);
-    if (idx >= 0) this.parentElement.childNodes.splice(idx, 1);
-    this.parentElement = null;
-  }
-
-  addEventListener(type, fn, options) {
-    if (!this._listeners.has(type)) this._listeners.set(type, []);
-    this._listeners.get(type).push({ fn, capture: Boolean(options === true || (options && options.capture)) });
-  }
-  dispatchEvent(event) {
-    event.target = this;
-    const path = [];
-    for (let n = this; n; n = n.parentElement) path.push(n);
-    const root = path[path.length - 1];
-    if (root._doc) path.push(root._doc);
-    const invoke = (node, capture) => {
-      for (const item of (node._listeners?.get(event.type) || [])) {
-        if (item.capture !== capture || event._stopImm) continue;
-        item.fn.call(node, event);
-        if (event._stopImm) break;
-      }
-    };
-    for (let i = path.length - 1; i >= 0 && !event._stop; i--) invoke(path[i], true);
-    for (let i = 0; i < path.length && !event._stop; i++) invoke(path[i], false);
-    return !event.defaultPrevented;
-  }
-  click() { this.dispatchEvent(new FakeEvent('click')); }
-  focus() { if (this._doc) this._doc.activeElement = this; }
-
-  closest(selector) {
-    for (let n = this; n; n = n.parentElement) {
-      if (n instanceof FakeElement && matchesSelector(n, selector)) return n;
-    }
-    return null;
-  }
-  querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
-  querySelectorAll(selector) {
-    const out = [];
-    const walk = (node) => {
-      for (const child of node.children) {
-        if (matchesSelector(child, selector)) out.push(child);
-        walk(child);
-      }
-    };
-    walk(this);
-    return out;
-  }
-}
-
-function escapeText(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-function escapeAttr(s) { return escapeText(s).replace(/"/g, '&quot;'); }
-
-function parseHTML(html) {
-  const root = new FakeElement('fragment');
-  const wrapper = new FakeElement('fragment');
-  root.appendChild(wrapper);
-  const stack = [root, wrapper];
-  const tagRe = /<(\/?)([a-zA-Z][\w:-]*)([^>]*?)(\/?)>/g;
-  let last = 0, m;
-  const addText = (chunk) => {
-    const text = decodeEntities(chunk);
-    if (!text) return;
-    const parent = stack[stack.length - 1];
-    if (parent === root) return;
-    if (parent.childNodes.length && typeof parent.childNodes[parent.childNodes.length - 1] === 'string') {
-      parent.childNodes[parent.childNodes.length - 1] += text;
-    } else parent.childNodes.push(text);
-  };
-  while ((m = tagRe.exec(html))) {
-    addText(html.slice(last, m.index));
-    last = tagRe.lastIndex;
-    const [, closing, tag, attrStr, selfClose] = m;
-    const name = tag.toLowerCase();
-    if (closing) {
-      for (let i = stack.length - 1; i > 0; i--) {
-        if (stack[i].tagName === name.toUpperCase()) { stack.length = i; break; }
-      }
-      continue;
-    }
-    const attrs = {};
-    const attrRe = /([a-zA-Z_:][\w:.-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
-    let a;
-    while ((a = attrRe.exec(attrStr))) {
-      attrs[a[1]] = decodeEntities(a[2] ?? a[3] ?? a[4] ?? '');
-    }
-    const el = new FakeElement(name, attrs);
-    stack[stack.length - 1].appendChild(el);
-    if (!selfClose && !VOID.has(name)) stack.push(el);
-  }
-  addText(html.slice(last));
-  return wrapper.childNodes;
-}
-
-function matchesCompound(el, comp) {
-  const re = /([#.]?[\w-]+|\[[^\]]+\])/g;
-  let m;
-  while ((m = re.exec(comp))) {
-    const tok = m[1];
-    if (tok[0] === '#') { if (el.id !== tok.slice(1)) return false; }
-    else if (tok[0] === '.') { if (!el.classList.contains(tok.slice(1))) return false; }
-    else if (tok[0] === '[') {
-      const am = tok.match(/^\[([\w-]+)(?:=(?:"([^"]*)"|'([^']*)'|([^\]]*)))?\]$/);
-      if (!am || !el.hasAttribute(am[1])) return false;
-      const val = am[2] ?? am[3] ?? am[4];
-      if (val !== undefined && el.getAttribute(am[1]) !== val) return false;
-    } else if (el.tagName.toLowerCase() !== tok.toLowerCase()) return false;
-  }
-  return true;
-}
-
-function matchesSelector(el, selector) {
-  return selector.split(',').some(part => {
-    const comps = part.trim().split(/\s+/).filter(Boolean);
-    if (!comps.length || !matchesCompound(el, comps[comps.length - 1])) return false;
-    let idx = comps.length - 2;
-    let anc = el.parentElement;
-    while (idx >= 0) {
-      while (anc && !matchesCompound(anc, comps[idx])) anc = anc.parentElement;
-      if (!anc) return false;
-      anc = anc.parentElement;
-      idx--;
-    }
-    return true;
-  });
-}
-
-class FakeDocument {
-  constructor() {
-    this.documentElement = new FakeElement('html');
-    this.documentElement._doc = this;
-    this.documentElement.style = { setProperty() {} };
-    this.body = new FakeElement('body');
-    this.documentElement.appendChild(this.body);
-    this.readyState = 'complete';
-    this.activeElement = null;
-    this._listeners = new Map();
-  }
-  addEventListener(type, fn, options) {
-    if (!this._listeners.has(type)) this._listeners.set(type, []);
-    this._listeners.get(type).push({ fn, capture: Boolean(options === true || (options && options.capture)) });
-  }
-  dispatchEvent(event) {
-    event.target = this;
-    for (const item of (this._listeners.get(event.type) || [])) {
-      if (event._stopImm) break;
-      item.fn.call(this, event);
-    }
-  }
-  createElement(tag) {
-    const el = new FakeElement(tag);
-    el._doc = this;
-    // mark subtree as attached to document for closest()/dispatchEvent()
-    const mark = (n) => { n._doc = this; n.children.forEach(mark); };
-    const origAppend = el.appendChild.bind(el);
-    el.appendChild = (node) => { origAppend(node); mark(node); return node; };
-    return el;
-  }
-  querySelector(sel) { return this.documentElement.querySelector(sel); }
-  querySelectorAll(sel) { return this.documentElement.querySelectorAll(sel); }
-}
-
-function createSandbox() {
-  const document = new FakeDocument();
-  const bodyMatch = HTML_SRC.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-  assert(bodyMatch, 'index.html must contain a <body>');
-  document.body.innerHTML = bodyMatch[1];
-  const markDoc = (el) => { el._doc = document; el.children.forEach(markDoc); };
-  markDoc(document.documentElement);
-
-  const store = new Map();
-  const localStorage = {
-    getItem: k => (store.has(k) ? store.get(k) : null),
-    setItem: (k, v) => store.set(k, String(v)),
-    removeItem: k => store.delete(k),
-    clear: () => store.clear()
-  };
-
-  const sandbox = {
-    document,
-    localStorage,
-    navigator: { clipboard: { writeText: async () => {} } },
-    setTimeout: () => 0,
-    clearTimeout: () => {},
-    Blob: class Blob { constructor(parts) { this.parts = parts; } },
-    URL: { createObjectURL: () => 'blob:fake', revokeObjectURL: () => {} },
-    Event: FakeEvent,
-    console
-  };
-  sandbox.window = sandbox;
-  sandbox.addEventListener = (type, fn) => document.addEventListener(type, fn);
-  vm.createContext(sandbox);
-  vm.runInContext(APP_SRC, sandbox, { filename: 'app.js' });
-  return sandbox;
-}
+const { createSandbox, helpers } = require('./harness.js');
 
 /* ------------------------------------------------------------------ */
 /* Tests                                                              */
@@ -385,9 +22,7 @@ function check(name, fn) {
 console.log('KubeJS Master Tool - generator tests\n');
 
 const ctx = createSandbox();
-const app = (expr) => vm.runInContext(expr, ctx);
-const $ = (sel) => ctx.document.querySelector(sel);
-const $$ = (sel) => ctx.document.querySelectorAll(sel);
+const { app, $, $$ } = helpers(ctx);
 
 check('app.js parses and initializes', () => {
   assert.strictEqual($('#screen-title').textContent.trim(), 'Receita Crafting Table (Vanilla)');
@@ -405,7 +40,7 @@ check('every nav item has a screen, translations, example, generate and clear bu
   const SCREENS = app('SCREENS');
   const I18N = app('I18N');
   const screens = $$('.nav-item').map(b => b.dataset.screen);
-  assert(!screens.includes('emptying'), 'Emptying screen should be removed');
+  assert(screens.includes('emptying'), 'Item Drain (create:emptying) screen must be available');
   assert(!screens.includes('shapeless'), 'Shapeless must be merged into the Crafting Table tab');
   const def = SCREENS[screens[0]];
   assert(def, 'SCREENS must be defined');
@@ -430,12 +65,14 @@ const expectedMethods = {
   blasting: 'event.blasting(',
   stonecutting: 'event.stonecutting(',
   smithing: 'event.smithing(',
+  mechanicalCrafting: 'event.recipes.create.mechanical_crafting(',
   mixer: 'event.recipes.create.mixing(',
   compacting: 'event.recipes.create.compacting(',
   crusher: 'event.recipes.create.crushing(',
   milling: 'event.recipes.create.milling(',
   cutting: 'event.recipes.create.cutting(',
   filling: 'event.recipes.create.filling(',
+  emptying: "type: 'create:emptying'",
   sandpaper: 'event.recipes.create.sandpaper_polishing(',
   splashing: 'event.recipes.create.splashing(',
   haunting: 'event.recipes.create.haunting(',
@@ -443,10 +80,11 @@ const expectedMethods = {
   deployer: 'event.recipes.create.deploying(',
   pressing: 'event.recipes.create.pressing(',
   sequenced: 'event.recipes.create.sequenced_assembly(',
-  remove: 'event.remove('
+  remove: 'event.remove(',
+  replace: 'event.replaceInput('
 };
 
-check('all 19 vanilla/Create screens generate valid KubeJS snippets (PT)', () => {
+check('all 22 vanilla/Create screens generate valid KubeJS snippets (PT)', () => {
   for (const [key, method] of Object.entries(expectedMethods)) {
     const code = clickExampleFor(key);
     assert(code.includes(method), `${key}: expected ${method}, got:\n${code}\ntoast: ${$('#toast-msg').textContent}`);
@@ -456,7 +94,7 @@ check('all 19 vanilla/Create screens generate valid KubeJS snippets (PT)', () =>
   }
 });
 
-check('all 19 vanilla/Create screens generate valid KubeJS snippets (EN)', () => {
+check('all 22 vanilla/Create screens generate valid KubeJS snippets (EN)', () => {
   $('.lang-btn[data-lang="en"]').click();
   for (const [key, method] of Object.entries(expectedMethods)) {
     const code = clickExampleFor(key);
@@ -569,10 +207,8 @@ check('blasting screen supports smoking and campfireCooking', () => {
   assert.doesNotThrow(() => new vm.Script('ServerEvents.recipes(event => {\n' + code + '\n})'));
 });
 
-check('script reorder and backup export/import work', () => {
+check('script recipes can be reordered', () => {
   ctx.localStorage.clear();
-  app("setNavFavorites(['shaped', 'aeCharger'])");
-  app("setNavCollapsed(['mek', 'util'])");
   clickExampleFor('shaped');
   $('#btn-add-script').click();
   clickExampleFor('furnace');
@@ -581,44 +217,6 @@ check('script reorder and backup export/import work', () => {
   const ids = app('loadScript().map(e => e.id)');
   app('moveScriptItem(' + JSON.stringify(ids[1]) + ', -1)');
   assert.strictEqual(app('loadScript().map(e => e.screen)').join(','), 'furnace,shaped');
-  let downloaded = null;
-  const origCreate = ctx.document.createElement.bind(ctx.document);
-  ctx.document.createElement = (tag) => {
-    const el = origCreate(tag);
-    if (String(tag).toLowerCase() === 'a') {
-      const _click = el.click.bind(el);
-      el.click = () => { downloaded = el.download; _click(); };
-    }
-    return el;
-  };
-  ctx.Blob = class Blob { constructor(parts, opts) { this.parts = parts; this.type = opts && opts.type || ''; } };
-  const blobs = [];
-  ctx.URL = { createObjectURL: (b) => { blobs.push(b); return 'blob:test'; }, revokeObjectURL: () => {} };
-  app('exportBackup()');
-  assert.strictEqual(downloaded, 'kubejs-master-tool-backup.json');
-  const backup = JSON.parse(blobs[blobs.length - 1].parts.join(''));
-  assert.strictEqual(backup.version, 1);
-  assert.strictEqual(backup.script.length, 2);
-  assert(backup.history.length >= 1);
-  assert.deepStrictEqual(backup.favorites.sort(), ['aeCharger', 'shaped']);
-  assert.deepStrictEqual(backup.collapsed.sort(), ['mek', 'util']);
-  ctx.localStorage.clear();
-  app('setNavFavorites([])');
-  app('setNavCollapsed([])');
-  app('saveScript([])');
-  app("localStorage.setItem('kubejs-master-tool-history','[]')");
-  ctx.FileReader = class { readAsText() { this.onload(); } get result() { return JSON.stringify(backup); } };
-  app('importBackupFile({})');
-  assert.strictEqual(app('loadScript().length'), 2);
-  assert.strictEqual(app('loadScript().map(e => e.screen)').join(','), 'furnace,shaped');
-  assert(app('loadHistory().length') >= 1);
-  assert.strictEqual(app('[...navFavorites].sort().join(",")'), 'aeCharger,shaped');
-  assert.strictEqual(app('[...navCollapsed].sort().join(",")'), 'mek,util');
-  app('setNavFavorites([])');
-  app('setNavCollapsed([])');
-  ctx.FileReader = class { readAsText() { this.result = 'not json'; this.onload(); } };
-  app('importBackupFile({})');
-  assert($('#toast-msg').textContent.length > 0);
 });
 
 check('editing a script recipe updates it in place without duplicating or reordering', () => {
@@ -720,7 +318,7 @@ check('ForgeWeave melting handles tags, ore flags, temperature and byproduct', (
   // Partial byproduct is rejected
   $('#fwm-bp-amount').value = '';
   $('#fwm-generate').click();
-  assert.strictEqual($('#fwm-bp-amount').classList.contains('input-error'), false);
+  assert.strictEqual($('#fwm-bp-amount').classList.contains('input-error'), true);
   assert($('#toast-msg').textContent.length > 0);
 });
 
@@ -1102,10 +700,12 @@ const expectedChemical = {
   mekCrystallizing: ['method', 'crystallizing'],
   mekReaction: ['custom', 'reaction'],
   mekRotary: ['custom', 'rotary'],
-  mekSeparating: ['method', 'separating']
+  mekSeparating: ['method', 'separating'],
+  mekCentrifuging: ['method', 'centrifuging'],
+  mekEvaporating: ['method', 'evaporating']
 };
 
-check('all 8 Mekanism chemical screens generate valid recipes (PT/EN)', () => {
+check('all 10 Mekanism chemical screens generate valid recipes (PT/EN)', () => {
   for (const langCode of ['pt', 'en']) {
     $(`.lang-btn[data-lang="${langCode}"]`).click();
     for (const [key, [kind, expected]] of Object.entries(expectedChemical)) {
@@ -1206,6 +806,107 @@ check('Mekanism rotary supports both directions and each direction independently
   assert(chemicalOnly.includes('fluid_output:'));
 });
 
+// Reads a two-string `event.recipes.mekanism.<method>(output, input)` call back into Mekanism's JSON shape.
+function mekPairToJson(code, inputKey) {
+  const [, method, output, input] = code.match(/^event\.recipes\.mekanism\.(\w+)\(\s*'([^']+)',\s*'([^']+)'\s*\)$/);
+  const parse = value => value.match(/^(\d+)x (#?)(\S+)$/).slice(1);
+  const [outAmount, , outId] = parse(output);
+  const [inAmount, tag, inId] = parse(input);
+  return {
+    type: `mekanism:${method}`,
+    input: { amount: Number(inAmount), [tag ? 'tag' : inputKey]: inId },
+    output: { amount: Number(outAmount), id: outId }
+  };
+}
+
+check('Mekanism centrifuge and evaporation match the recipes shipped with Mekanism 1.21.1', () => {
+  assert.deepStrictEqual(mekPairToJson(clickExampleFor('mekCentrifuging'), 'chemical'), {
+    type: 'mekanism:centrifuging',
+    input: { amount: 1, chemical: 'mekanism:uranium_hexafluoride' },
+    output: { amount: 1, id: 'mekanism:fissile_fuel' }
+  });
+  $('#mek-centrifuging-chemical-in').value = 'mekanism:nuclear_waste';
+  $('#mek-centrifuging-chemical-amount').value = '10';
+  $('#mek-centrifuging-out').value = 'mekanism:plutonium';
+  $('#mek-centrifuging-generate').click();
+  assert.deepStrictEqual(mekPairToJson($('#code-output-text').textContent.trim(), 'chemical'), {
+    type: 'mekanism:centrifuging',
+    input: { amount: 10, chemical: 'mekanism:nuclear_waste' },
+    output: { amount: 1, id: 'mekanism:plutonium' }
+  });
+  $('#mek-centrifuging-chemical-tag').checked = true;
+  $('#mek-centrifuging-generate').click();
+  assert($('#code-output-text').textContent.includes("'10x #mekanism:nuclear_waste'"));
+
+  assert.deepStrictEqual(mekPairToJson(clickExampleFor('mekEvaporating'), 'fluid'), {
+    type: 'mekanism:evaporating',
+    input: { amount: 10, tag: 'minecraft:water' },
+    output: { amount: 1, id: 'mekanism:brine' }
+  });
+  $('#mek-evaporating-fluid-in').value = 'c:brine';
+  $('#mek-evaporating-out').value = 'mekanism:lithium';
+  $('#mek-evaporating-generate').click();
+  assert.deepStrictEqual(mekPairToJson($('#code-output-text').textContent.trim(), 'fluid'), {
+    type: 'mekanism:evaporating',
+    input: { amount: 10, tag: 'c:brine' },
+    output: { amount: 1, id: 'mekanism:lithium' }
+  });
+});
+
+check('Mekanism centrifuge and evaporation reject missing or invalid fields', () => {
+  for (const [key, prefix, input] of [['mekCentrifuging', 'mek-centrifuging', 'chemical'], ['mekEvaporating', 'mek-evaporating', 'fluid']]) {
+    for (const id of [`${prefix}-${input}-in`, `${prefix}-${input}-amount`, `${prefix}-out`, `${prefix}-amount`]) {
+      const before = clickExampleFor(key);
+      $(`#${id}`).value = '';
+      $(`#${prefix}-generate`).click();
+      assert.strictEqual($('#code-output-text').textContent.trim(), before, `${id}: blank value was accepted`);
+      $(`#${id}`).value = id.endsWith('amount') ? '0' : 'no namespace';
+      $(`#${prefix}-generate`).click();
+      assert($(`#${id}`).classList.contains('input-error'), `${id}: invalid value was accepted`);
+      assert.strictEqual($('#code-output-text').textContent.trim(), before, `${id}: invalid value changed the output`);
+    }
+  }
+});
+
+check('Mekanism centrifuge and evaporation can be searched, edited in the script and restored from history', () => {
+  const search = $('#nav-search-input');
+  const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).map(entry => entry.dataset.screen);
+  for (const [query, key] of [['isotopic centrifuge', 'mekCentrifuging'], ['thermal evaporation', 'mekEvaporating']]) {
+    search.value = query;
+    search.dispatchEvent(new ctx.Event('input'));
+    assert.deepStrictEqual(visible(), [key]);
+  }
+  $('#nav-search-clear').click();
+
+  for (const [key, prefix] of [['mekCentrifuging', 'mek-centrifuging'], ['mekEvaporating', 'mek-evaporating']]) {
+    ctx.localStorage.clear();
+    clickExampleFor(key);
+    $('#btn-add-script').click();
+    const id = app('loadScript()[0].id');
+    app('startEditScriptItem(' + JSON.stringify(id) + ')');
+    assert.strictEqual(app('currentScreen'), key);
+    $(`#${prefix}-amount`).value = '7';
+    $(`#${prefix}-generate`).click();
+    $('#btn-add-script').click();
+    const script = app('loadScript()');
+    assert.strictEqual(script.length, 1);
+    assert.strictEqual(script[0].id, id);
+    assert(script[0].code.includes("'7x mekanism:"), `${key}: script entry not updated in place`);
+
+    $('.nav-item[data-screen="shaped"]').click();
+    $(`.nav-item[data-screen="${key}"]`).click();
+    assert.strictEqual($(`#${prefix}-amount`).value, '7', `${key}: draft not restored`);
+    $('.js-clear-screen').click();
+    assert.strictEqual($(`#${prefix}-out`).value, '', `${key}: clear kept the output`);
+    assert.strictEqual(app(`loadDraft('${key}')`), null);
+
+    app(`loadHistoryEntry(loadHistory().find(entry => entry.screen === '${key}'))`);
+    assert.strictEqual(app('currentScreen'), key);
+    assert.strictEqual($(`#${prefix}-amount`).value, '7', `${key}: history entry not restored`);
+  }
+  ctx.localStorage.clear();
+});
+
 check('sidebar groups Vanilla and Create in separate categories', () => {
   const sections = $$('.nav-section');
   const screensInSection = header => {
@@ -1220,7 +921,7 @@ check('sidebar groups Vanilla and Create in separate categories', () => {
   assert(vanilla && create, 'Vanilla and Create headers are present');
   assert.deepStrictEqual(screensInSection(vanilla), ['shaped', 'furnace', 'blasting', 'stonecutting', 'smithing']);
   assert.deepStrictEqual(screensInSection(create), [
-    'mixer', 'compacting', 'crusher', 'milling', 'cutting', 'filling', 'sandpaper',
+    'mechanicalCrafting', 'mixer', 'compacting', 'crusher', 'milling', 'cutting', 'filling', 'emptying', 'sandpaper',
     'splashing', 'haunting', 'itemApplication', 'deployer', 'pressing', 'sequenced'
   ]);
   const input = $('#nav-search-input');
@@ -1237,7 +938,7 @@ check('sidebar search filters by mod, accents and clears empty results', () => {
   app('setNavFavorites([])');
   const input = $('#nav-search-input');
   const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).length;
-  assert.strictEqual(visible(), 50);
+  assert.strictEqual(visible(), 55);
   input.value = 'forgeweave';
   input.dispatchEvent(new ctx.Event('input'));
   assert.strictEqual(visible(), 9);
@@ -1246,13 +947,13 @@ check('sidebar search filters by mod, accents and clears empty results', () => {
   assert.strictEqual(visible(), 2);
   input.value = 'mekanism';
   input.dispatchEvent(new ctx.Event('input'));
-  assert.strictEqual(visible(), 17);
+  assert.strictEqual(visible(), 19);
   input.value = 'nao-existe';
   input.dispatchEvent(new ctx.Event('input'));
   assert.strictEqual(visible(), 0);
   assert.strictEqual($('#nav-empty').hidden, false);
   $('#nav-search-clear').click();
-  assert.strictEqual(visible(), 50);
+  assert.strictEqual(visible(), 55);
   assert.strictEqual(input.value, '');
 });
 
@@ -1274,7 +975,7 @@ check('favorites persist, filter navigation and survive language changes', () =>
   assert.deepStrictEqual(visibleScreens(), ['aeCharger']);
   $('.lang-btn[data-lang="pt"]').click();
   $('#nav-favorites-filter').click();
-  assert.strictEqual($$('.nav-entry').filter(entry => !entry.hidden).length, 50);
+  assert.strictEqual($$('.nav-entry').filter(entry => !entry.hidden).length, 55);
   app('setNavFavorites([])');
 });
 
@@ -1283,18 +984,18 @@ check('category headers collapse and expand, persisting the state', () => {
   const vanillaHeader = $('.nav-section[data-category="vanilla"]');
   const createHeader = $('.nav-section[data-category="create"]');
   const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).length;
-  assert.strictEqual(visible(), 50);
+  assert.strictEqual(visible(), 55);
   vanillaHeader.click();
   assert.strictEqual(vanillaHeader.getAttribute('aria-expanded'), 'false');
   assert.strictEqual(vanillaHeader.hidden, false);
   assert.strictEqual($('.nav-fav[data-screen="shaped"]').closest('.nav-entry').hidden, true);
-  assert.strictEqual(visible(), 45);
+  assert.strictEqual(visible(), 50);
   assert.deepStrictEqual(JSON.parse(ctx.localStorage.getItem('kubejs-master-tool-collapsed')), ['vanilla']);
   assert(vanillaHeader.getAttribute('aria-label').includes('Expandir'));
   assert(createHeader.getAttribute('aria-expanded'), 'true');
   vanillaHeader.click();
   assert.strictEqual(vanillaHeader.getAttribute('aria-expanded'), 'true');
-  assert.strictEqual(visible(), 50);
+  assert.strictEqual(visible(), 55);
   assert.deepStrictEqual(JSON.parse(ctx.localStorage.getItem('kubejs-master-tool-collapsed')), []);
 });
 
@@ -1302,7 +1003,7 @@ check('search and favorites expand collapsed categories without hiding matches',
   app('setNavCollapsed(["vanilla", "fw"])');
   const input = $('#nav-search-input');
   const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).map(entry => entry.dataset.screen);
-  assert.strictEqual(visible().length, 36);
+  assert.strictEqual(visible().length, 41);
   input.value = 'smithing';
   input.dispatchEvent(new ctx.Event('input'));
   assert.deepStrictEqual(visible(), ['smithing']);
@@ -1310,7 +1011,7 @@ check('search and favorites expand collapsed categories without hiding matches',
   assert.strictEqual($('.nav-empty').hidden, true);
   input.value = '';
   input.dispatchEvent(new ctx.Event('input'));
-  assert.strictEqual(visible().length, 36);
+  assert.strictEqual(visible().length, 41);
   assert.strictEqual($('.nav-section[data-category="vanilla"]').getAttribute('aria-expanded'), 'false');
 
   app("setNavFavorites(['fwMelting'])");
@@ -1320,7 +1021,7 @@ check('search and favorites expand collapsed categories without hiding matches',
   assert.strictEqual(input.value, '');
   assert.strictEqual($('#nav-favorites-filter').getAttribute('aria-pressed'), 'false');
   assert.strictEqual($('.nav-section[data-category="fw"]').getAttribute('aria-expanded'), 'true');
-  assert.strictEqual(visible().length, 45);
+  assert.strictEqual(visible().length, 50);
   $('#nav-favorites-filter').click();
   $('#nav-favorites-filter').click();
   app('setNavFavorites([])');
@@ -1333,6 +1034,504 @@ check('collapsing every category keeps headers visible without empty-state messa
   assert.strictEqual($$('.nav-section').filter(section => !section.hidden).length, 6);
   assert.strictEqual($('#nav-empty').hidden, true);
   app('setNavCollapsed([])');
+});
+
+/* ------------------------------------------------------------------ */
+/* Recipe utilities: remove filters and replaceInput / replaceOutput   */
+/* ------------------------------------------------------------------ */
+const output = () => $('#code-output-text').textContent;
+const openClean = (key) => {
+  $(`.nav-item[data-screen="${key}"]`).click();
+  $('.js-clear-screen').click();
+};
+const setField = (id, value) => {
+  $(id).value = value;
+  $(id).dispatchEvent(new ctx.Event('input'));
+};
+const assertRecipeJs = (code) =>
+  assert.doesNotThrow(() => new vm.Script(`ServerEvents.recipes(event => {\n${code}\n})`), `invalid JavaScript:\n${code}`);
+
+check('remove keeps the ID-only output and supports each filter alone', () => {
+  assert.strictEqual(clickExampleFor('remove'), "event.remove({ id: 'minecraft:iron_ingot_from_blasting' })");
+  assert.strictEqual(output(), "  event.remove({ id: 'minecraft:iron_ingot_from_blasting' })");
+  for (const [name, value, tag, expected] of [
+    ['id', 'create:mixing/brass', false, "{ id: 'create:mixing/brass' }"],
+    ['output', 'minecraft:chest', false, "{ output: 'minecraft:chest' }"],
+    ['output', 'minecraft:wool', true, "{ output: '#minecraft:wool' }"],
+    ['input', 'minecraft:stick', false, "{ input: 'minecraft:stick' }"],
+    ['input', '#c:ingots/iron', false, "{ input: '#c:ingots/iron' }"],
+    ['input', '#c:ingots/iron', true, "{ input: '#c:ingots/iron' }"],
+    ['type', 'minecraft:smelting', false, "{ type: 'minecraft:smelting' }"],
+    ['mod', 'create', false, "{ mod: 'create' }"]
+  ]) {
+    openClean('remove');
+    setField(`#rm-${name}`, value);
+    if (tag) $(`#rm-${name}-tag`).checked = true;
+    $('#rm-generate').click();
+    assert.strictEqual(output(), `  event.remove(${expected})`);
+    assertRecipeJs(output());
+  }
+});
+
+check('remove combines filters in one object (AND)', () => {
+  openClean('remove');
+  setField('#rm-type', 'minecraft:smelting');
+  setField('#rm-output', 'minecraft:iron_ingot');
+  $('#rm-generate').click();
+  assert.strictEqual(output(), "  event.remove({ output: 'minecraft:iron_ingot', type: 'minecraft:smelting' })");
+  setField('#rm-id', 'minecraft:x');
+  setField('#rm-input', 'c:ores/iron');
+  $('#rm-input-tag').checked = true;
+  setField('#rm-mod', 'minecraft');
+  $('#rm-generate').click();
+  let received;
+  vm.runInNewContext(output(), { event: { remove: filter => { received = filter; } } });
+  assert.deepStrictEqual({ ...received }, {
+    id: 'minecraft:x', output: 'minecraft:iron_ingot', input: '#c:ores/iron', type: 'minecraft:smelting', mod: 'minecraft'
+  });
+});
+
+check('remove blocks an empty filter and invalid values', () => {
+  openClean('remove');
+  $('#rm-output-tag').checked = true;
+  $('#rm-generate').click();
+  assert(output().startsWith('//'), 'an empty remove must not generate code');
+  assert.strictEqual($('#toast-msg').textContent, app("t('remove.err')"));
+  setField('#rm-mod', "create' })");
+  $('#rm-generate').click();
+  assert(output().startsWith('//'));
+  assert($('#rm-mod').classList.contains('input-error'));
+  setField('#rm-mod', '');
+  setField('#rm-type', 'smelting');
+  $('#rm-generate').click();
+  assert(output().startsWith('//'));
+  assert($('#rm-type').classList.contains('input-error'));
+});
+
+check('recipe filters escape quotes and backslashes', () => {
+  openClean('remove');
+  setField('#rm-id', "a:b'c\\d");
+  const code = app("`event.remove(${jsLiteral(readRecipeFilter('rm'), 1)})`");
+  let received;
+  vm.runInNewContext(code, { event: { remove: filter => { received = filter; } } });
+  assert.strictEqual(received.id, "a:b'c\\d");
+});
+
+check('old ID-only drafts, history, script entries and backups still load on remove', () => {
+  const code = "  event.remove({ id: 'minecraft:stick' })";
+  const snapshot = { fields: { '#rm-id': 'minecraft:stick' }, lists: {}, order: {}, shaped: null };
+  const load = (key, value) => ctx.localStorage.setItem(`kubejs-master-tool-${key}`, JSON.stringify(value));
+  const assertLoaded = () => {
+    assert.strictEqual(app('currentScreen'), 'remove');
+    assert.strictEqual($('#rm-id').value, 'minecraft:stick');
+    for (const name of ['output', 'input', 'type', 'mod']) assert.strictEqual($(`#rm-${name}`).value, '');
+    $('#rm-generate').click();
+    assert.strictEqual(output(), code);
+  };
+  const leaveWith = (prepare) => {
+    $('.nav-item[data-screen="shaped"]').click();
+    ctx.localStorage.clear();
+    prepare();
+  };
+
+  leaveWith(() => load('drafts', { remove: snapshot }));
+  $('.nav-item[data-screen="remove"]').click();
+  assertLoaded();
+
+  leaveWith(() => load('history', [{ id: 'h1', screen: 'remove', code, snapshot, pinned: false }]));
+  app('renderHistory()');
+  $('#history-list .history-item-main').click();
+  assertLoaded();
+
+  leaveWith(() => load('script', [{ id: 's1', screen: 'remove', registry: '', code, snapshot }]));
+  app("startEditScriptItem('s1')");
+  assertLoaded();
+  setField('#rm-type', 'minecraft:crafting_shaped');
+  $('#rm-generate').click();
+  $('#btn-add-script').click();
+  assert.strictEqual(app('loadScript().length'), 1);
+  assert.strictEqual(app('loadScript()[0].id'), 's1');
+  assert(app('loadScript()[0].code').includes("type: 'minecraft:crafting_shaped'"));
+
+  leaveWith(() => {});
+  const backup = { version: 1, script: [], history: [], drafts: { remove: snapshot } };
+  app(`ProjectPanel.openText(${JSON.stringify(JSON.stringify(backup))}, 'backup.json')`);
+  $('.nav-item[data-screen="remove"]').click();
+  assertLoaded();
+  ctx.localStorage.clear();
+  app('Projects.open("default")');
+});
+
+check('replace generates replaceInput and replaceOutput with (filter, find, replacement)', () => {
+  openClean('replace');
+  assert.strictEqual(clickExampleFor('replace'), "event.replaceInput({ type: 'minecraft:crafting_shaped' }, 'minecraft:stick', '#c:rods/wooden')");
+  $('#rp-mode').value = 'output';
+  $('#rp-mode').dispatchEvent(new ctx.Event('change'));
+  assert.strictEqual($('#rp-with-tag').closest('.check').hidden, true);
+  // The replacement tag checkbox is hidden and ignored for outputs
+  $('#rp-generate').click();
+  assert.strictEqual(output(), "  event.replaceOutput({ type: 'minecraft:crafting_shaped' }, 'minecraft:stick', 'c:rods/wooden')");
+  $('.actions .btn-secondary').click();
+  assert.strictEqual(output(), "  event.replaceOutput({ type: 'minecraft:smelting' }, 'minecraft:charcoal', 'minecraft:coal')");
+  $('#rp-find-tag').checked = true;
+  setField('#rp-mod', 'minecraft');
+  setField('#rp-input', '#minecraft:logs');
+  $('#rp-generate').click();
+  const args = [];
+  vm.runInNewContext(output(), { event: { replaceOutput: (...received) => args.push(...received) } });
+  assert.deepStrictEqual([{ ...args[0] }, args[1], args[2]], [
+    { input: '#minecraft:logs', type: 'minecraft:smelting', mod: 'minecraft' }, '#minecraft:charcoal', 'minecraft:coal'
+  ]);
+});
+
+check('replace allows an empty filter with a visible warning and requires both items', () => {
+  openClean('replace');
+  assert.strictEqual($('#rp-warning').hidden, false);
+  setField('#rp-find', 'minecraft:stick');
+  $('#rp-generate').click();
+  assert(output().startsWith('//'), 'missing replacement must not generate code');
+  setField('#rp-with', 'minecraft:bamboo');
+  $('#rp-generate').click();
+  assert.strictEqual(output(), "  event.replaceInput({}, 'minecraft:stick', 'minecraft:bamboo')");
+  setField('#rp-mod', 'create');
+  assert.strictEqual($('#rp-warning').hidden, true);
+  setField('#rp-mod', '');
+  assert.strictEqual($('#rp-warning').hidden, false);
+
+  $('#rp-mode').value = 'output';
+  $('#rp-mode').dispatchEvent(new ctx.Event('change'));
+  const before = output();
+  setField('#rp-with', '#c:rods/wooden');
+  $('#rp-generate').click();
+  assert.strictEqual(output(), before, 'a tag cannot replace an output');
+  assert.strictEqual($('#toast-msg').textContent, app("t('replace.errOutputTag')"));
+});
+
+check('replace drafts, history, script editing and search work', () => {
+  ctx.localStorage.clear();
+  openClean('replace');
+  $('#rp-mode').value = 'output';
+  $('#rp-mode').dispatchEvent(new ctx.Event('change'));
+  $('.actions .btn-secondary').click();
+  const code = output();
+  $('#btn-add-script').click();
+  clickExampleFor('remove');
+  $('#btn-add-script').click();
+  assert.strictEqual((app('buildScript()').match(/ServerEvents\.recipes\(/g) || []).length, 1);
+  assert.doesNotThrow(() => new vm.Script(app('buildScript()')));
+
+  // Draft
+  $('.nav-item[data-screen="replace"]').click();
+  assert.strictEqual($('#rp-mode').value, 'output');
+  assert.strictEqual($('#rp-with-tag').closest('.check').hidden, true);
+  assert.strictEqual($('#rp-warning').hidden, true);
+  // Language change keeps the form
+  $('.lang-btn[data-lang="en"]').click();
+  assert.strictEqual($('#rp-mode').value, 'output');
+  assert.strictEqual($('#rp-warning').hidden, true);
+  $('.lang-btn[data-lang="pt"]').click();
+  // History
+  $('.js-clear-screen').click();
+  app(`loadHistoryEntry(loadHistory().find(entry => entry.screen === 'replace'))`);
+  assert.strictEqual(output(), code);
+  assert.strictEqual($('#rp-find').value, 'minecraft:charcoal');
+  // Script edit in place
+  app('startEditScriptItem(loadScript()[0].id)');
+  setField('#rp-with', 'minecraft:diamond');
+  $('#rp-generate').click();
+  $('#btn-add-script').click();
+  assert.strictEqual(app('loadScript().map(e => e.screen)').join(','), 'replace,remove');
+  assert(app('loadScript()[0].code').includes("'minecraft:diamond'"));
+  // Search
+  const input = $('#nav-search-input');
+  const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).map(entry => entry.dataset.screen);
+  for (const query of ['substituir', 'replace', 'input/output']) {
+    input.value = query;
+    input.dispatchEvent(new ctx.Event('input'));
+    assert.deepStrictEqual(visible(), ['replace'], query);
+  }
+  $('#nav-search-clear').click();
+  ctx.localStorage.clear();
+});
+
+/* ------------------------------------------------------------------ */
+/* Create: Mechanical Crafting and Item Drain                           */
+/* ------------------------------------------------------------------ */
+/* Runs a generated snippet and returns the recipe JSON it describes. */
+function evalRecipe(code) {
+  let json = null;
+  const ingredient = value => (value.startsWith('#') ? { tag: value.slice(1) } : { item: value });
+  const event = {
+    custom: data => { json = data; },
+    recipes: { create: { mechanical_crafting: (result, pattern, key) => {
+      json = {
+        type: 'create:mechanical_crafting',
+        accept_mirrored: true,
+        key: Object.fromEntries(Object.entries(key).map(([k, v]) => [k, ingredient(v)])),
+        pattern,
+        result
+      };
+      return { acceptMirrored: value => { json.accept_mirrored = value; } };
+    } } }
+  };
+  vm.runInNewContext(code, { event, Item: { of: (id, count) => ({ count, id }) } });
+  return JSON.parse(JSON.stringify(json));
+}
+
+function changeField(sel, value) {
+  $(sel).value = value;
+  $(sel).dispatchEvent(new ctx.Event('change'));
+}
+
+/* Draws a pattern by picking keys and clicking slots, like a user would. */
+function drawMechanical({ result, pattern, key, accept_mirrored: mirrored }) {
+  $('.nav-item[data-screen="mechanicalCrafting"]').click();
+  $('.js-clear-screen').click();
+  changeField('#mc-width', String(pattern[0].length));
+  changeField('#mc-height', String(pattern.length));
+  $('#mc-out').value = result.id;
+  $('#mc-out-qty').value = String(result.count);
+  $('#mc-mirrored').checked = mirrored;
+  Object.entries(key).forEach(([symbol, ing]) => {
+    const index = app('MC_SYMBOLS').indexOf(symbol);
+    while (!$(`#mc-key-${index}`)) $('#mc-add-key').click();
+    $(`#mc-key-${index}`).value = ing.item || ing.tag;
+    $(`#mc-tag-${index}`).checked = Boolean(ing.tag);
+    $$('#mc-keys .key-badge')[index].click();
+    pattern.forEach((row, r) => row.split('').forEach((char, c) => {
+      if (char === symbol) $(`#mc-grid [data-r="${r}"][data-c="${c}"]`).click();
+    }));
+  });
+  $('#mc-generate').click();
+  return $('#code-output-text').textContent;
+}
+
+/* Copied from Create mc1.21.1/dev, src/generated/resources/data/create/recipe/mechanical_crafting
+   (without category and show_notification, which this recipe type does not use). */
+const createMechanicalRecipes = [
+  {
+    type: 'create:mechanical_crafting',
+    accept_mirrored: false,
+    key: { A: { item: 'create:andesite_alloy' }, P: { tag: 'minecraft:planks' }, S: { tag: 'c:stones' } },
+    pattern: [' AAA ', 'AAPAA', 'APSPA', 'AAPAA', ' AAA '],
+    result: { count: 2, id: 'create:crushing_wheel' }
+  },
+  {
+    type: 'create:mechanical_crafting',
+    accept_mirrored: false,
+    key: { H: { item: 'create:brass_hand' }, L: { tag: 'c:ingots/brass' }, R: { item: 'create:precision_mechanism' }, S: { tag: 'c:rods/wooden' } },
+    pattern: [' L ', ' R ', 'SSS', 'SSS', ' H '],
+    result: { count: 1, id: 'create:extendo_grip' }
+  },
+  {
+    type: 'create:mechanical_crafting',
+    accept_mirrored: true,
+    key: { C: { tag: 'c:ingots/copper' }, L: { item: 'create:andesite_alloy' }, R: { item: 'create:precision_mechanism' }, S: { item: 'create:fluid_pipe' } },
+    pattern: ['LRSSS', 'CC   '],
+    result: { count: 1, id: 'create:potato_cannon' }
+  },
+  {
+    type: 'create:mechanical_crafting',
+    accept_mirrored: true,
+    key: { B: { tag: 'c:ingots/brass' }, E: { tag: 'c:ender_pearls' }, G: { tag: 'c:glass_blocks' }, O: { tag: 'c:obsidians' }, P: { item: 'create:precision_mechanism' } },
+    pattern: [' G ', 'GEG', ' P ', ' B ', ' O '],
+    result: { count: 1, id: 'create:wand_of_symmetry' }
+  }
+];
+
+check('Mechanical Crafting reproduces every recipe shipped by Create', () => {
+  for (const recipe of createMechanicalRecipes) {
+    assert.deepStrictEqual(evalRecipe(drawMechanical(recipe)), recipe, recipe.result.id);
+  }
+});
+
+check('Mechanical Crafting resizing keeps hidden slots recoverable and out of the recipe', () => {
+  drawMechanical(createMechanicalRecipes[0]);
+  const full = $('#code-output-text').textContent;
+  changeField('#mc-width', '2');
+  changeField('#mc-height', '2');
+  assert.strictEqual($$('#mc-grid .grid-cell').length, 4);
+  assert.strictEqual($('#mc-outside').hidden, false);
+  assert($('#mc-outside').textContent.includes('18'));
+  $('#mc-generate').click();
+  const small = evalRecipe($('#code-output-text').textContent);
+  assert.deepStrictEqual(small.pattern, [' A', 'AA']);
+  assert.deepStrictEqual(Object.keys(small.key), ['A']);
+
+  app('saveDraft("mechanicalCrafting")');
+  $('.nav-item[data-screen="furnace"]').click();
+  $('.nav-item[data-screen="mechanicalCrafting"]').click();
+  assert.strictEqual($$('#mc-grid .grid-cell').length, 4);
+  changeField('#mc-width', '5');
+  changeField('#mc-height', '5');
+  assert.strictEqual($('#mc-outside').hidden, true);
+  $('#mc-generate').click();
+  assert.strictEqual($('#code-output-text').textContent, full);
+});
+
+check('Mechanical Crafting supports 81 distinct ingredients on a 9x9 grid', () => {
+  const symbols = app('MC_SYMBOLS').split('');
+  assert.strictEqual(new Set(symbols).size, 81);
+  const recipe = {
+    type: 'create:mechanical_crafting',
+    accept_mirrored: true,
+    key: Object.fromEntries(symbols.map((s, i) => [s, { item: `mypack:part_${i}` }])),
+    pattern: Array.from({ length: 9 }, (_, r) => symbols.slice(r * 9, r * 9 + 9).join('')),
+    result: { count: 1, id: 'mypack:machine' }
+  };
+  assert.deepStrictEqual(evalRecipe(drawMechanical(recipe)), recipe);
+  assert.strictEqual($('#mc-add-key').hidden, true);
+  $('.lang-btn[data-lang="en"]').click();
+  $('#mc-generate').click();
+  assert.deepStrictEqual(evalRecipe($('#code-output-text').textContent), recipe, 'extra keys must survive a language change');
+  $('.lang-btn[data-lang="pt"]').click();
+  $('.js-clear-screen').click();
+  assert.strictEqual($$('#mc-keys .key-row').length, 4);
+});
+
+check('Mechanical Crafting slots erase, and empty grids or missing keys are rejected', () => {
+  $('.nav-item[data-screen="mechanicalCrafting"]').click();
+  $('.js-clear-screen').click();
+  const slot = $('#mc-grid .grid-cell');
+  slot.click();
+  assert.strictEqual(slot.textContent, 'A');
+  slot.click();
+  assert.strictEqual(slot.textContent, ' ');
+  slot.click();
+  const rightClick = new ctx.Event('contextmenu');
+  slot.dispatchEvent(rightClick);
+  assert.strictEqual(slot.textContent, ' ');
+  assert.strictEqual(rightClick.defaultPrevented, true);
+
+  $('#mc-out').value = 'minecraft:chest';
+  $('#mc-generate').click();
+  assert.strictEqual($('#toast-msg').textContent, 'Preencha ao menos um slot da grade.');
+  slot.click();
+  $('#mc-generate').click();
+  assert.strictEqual($('#toast-msg').textContent, 'Defina o item para: A.');
+  $('#mc-key-0').value = 'bad id';
+  $('#mc-generate').click();
+  assert($('#mc-key-0').classList.contains('input-error'));
+  assert($('#code-output-text').textContent.startsWith('//'));
+  $('#mc-key-0').value = '#c:stones';
+  $('#mc-generate').click();
+  assert($('#code-output-text').textContent.includes("A: '#c:stones'"));
+  $('#mc-clear').click();
+  assert.strictEqual($$('#mc-grid .filled').length, 0);
+});
+
+check('Mechanical Crafting loads from history and edits a script entry in place', () => {
+  ctx.localStorage.clear();
+  const code = drawMechanical(createMechanicalRecipes[3]);
+  $('#btn-add-script').click();
+  drawMechanical(createMechanicalRecipes[2]);
+  app(`loadHistoryEntry(loadHistory().find(e => e.code.includes('wand_of_symmetry')))`);
+  $('#mc-generate').click();
+  assert.strictEqual($('#code-output-text').textContent, code);
+
+  app('startEditScriptItem(loadScript()[0].id)');
+  $('#mc-out-qty').value = '3';
+  $('#mc-generate').click();
+  $('#btn-add-script').click();
+  assert.strictEqual(app('loadScript().length'), 1);
+  const built = app('buildScript()');
+  assert(built.includes("Item.of('create:wand_of_symmetry', 3)"));
+  assert.doesNotThrow(() => new vm.Script(built));
+});
+
+check('Item Drain matches Create emptying recipes and its optional output', () => {
+  // Create mc1.21.1/dev: recipe/emptying/honey_bottle.json
+  assert.deepStrictEqual(evalRecipe(clickExampleFor('emptying')), {
+    type: 'create:emptying',
+    ingredients: [{ item: 'minecraft:honey_bottle' }],
+    results: [{ id: 'minecraft:glass_bottle' }, { id: 'create:honey', amount: 250 }]
+  });
+  $('#em-in').value = '#c:buckets/milk';
+  $('#em-fluid').value = 'minecraft:milk';
+  $('#em-mb').value = '1000';
+  $('#em-out-qty').value = '2';
+  $('#em-generate').click();
+  const tagged = evalRecipe($('#code-output-text').textContent);
+  assert.deepStrictEqual(tagged.ingredients, [{ tag: 'c:buckets/milk' }]);
+  assert.deepStrictEqual(tagged.results, [{ id: 'minecraft:glass_bottle', count: 2 }, { id: 'minecraft:milk', amount: 1000 }]);
+  $('#em-out').value = '';
+  $('#em-generate').click();
+  const before = $('#code-output-text').textContent;
+  assert.deepStrictEqual(evalRecipe(before).results, [{ id: 'minecraft:milk', amount: 1000 }]);
+
+  $('#em-mb').value = '1.5';
+  $('#em-generate').click();
+  assert($('#em-mb').classList.contains('input-error'));
+  $('#em-mb').value = '';
+  $('#em-generate').click();
+  $('#em-mb').value = '250';
+  $('#em-fluid').value = '';
+  $('#em-generate').click();
+  assert.strictEqual($('#code-output-text').textContent, before);
+});
+
+check('Item Drain is found by draining, drenagem and emptying', () => {
+  const input = $('#nav-search-input');
+  for (const query of ['draining', 'drenagem', 'emptying', 'item drain']) {
+    input.value = query;
+    input.dispatchEvent(new ctx.Event('input'));
+    const visible = $$('.nav-entry').filter(entry => !entry.hidden).map(entry => entry.dataset.screen);
+    assert.deepStrictEqual(visible, ['emptying'], query);
+  }
+  $('#nav-search-clear').click();
+});
+
+check('every ID field declares what it suggests, except new recipe IDs, recipe types and modifiers', () => {
+  const kinds = new Set(['item', 'item|tag', 'block', 'fluid', 'chemical', 'recipe', 'itemTag', 'fluidTag']);
+  const untyped = [];
+  for (const screen of Object.keys(app('SCREENS'))) {
+    app(`renderScreen('${screen}', {})`);
+    for (const el of $$('#screen-root input')) {
+      if (el.dataset.ids) assert(kinds.has(el.dataset.ids), `${screen}: unknown kind ${el.dataset.ids}`);
+      else if (el.dataset.v === 'id') untyped.push(el.id);
+    }
+  }
+  assert.deepStrictEqual(untyped.sort(), ['fwa-id', 'fwc-id', 'fwct-id', 'fwe-id', 'fwem-id', 'fwf-id', 'fwm-id', 'fwmd-id', 'fwmd-modifier', 'fwwt-id', 'rm-type', 'rp-type']);
+});
+
+check('recipe utilities and the newer Create and Mekanism screens suggest the right kind', () => {
+  const kinds = {
+    remove: { 'rm-id': 'recipe', 'rm-output': 'item', 'rm-input': 'item', 'rm-mod': undefined },
+    replace: { 'rp-id': 'recipe', 'rp-find': 'item', 'rp-with': 'item', 'rp-output': 'item', 'rp-input': 'item', 'rp-mod': undefined },
+    mekCentrifuging: { 'mek-centrifuging-chemical-in': 'chemical', 'mek-centrifuging-out': 'chemical' },
+    mekEvaporating: { 'mek-evaporating-fluid-in': 'fluid', 'mek-evaporating-out': 'fluid' },
+    emptying: { 'em-in': 'item', 'em-fluid': 'fluid', 'em-out': 'item' },
+    mechanicalCrafting: { 'mc-out': 'item', 'mc-key-0': 'item' }
+  };
+  for (const [screen, fields] of Object.entries(kinds)) {
+    app(`renderScreen('${screen}', {})`);
+    for (const [id, kind] of Object.entries(fields)) assert.strictEqual($(`#${id}`).dataset.ids, kind, id);
+  }
+});
+
+check('Mechanical Crafting slots point to the key field that names their icon', () => {
+  app("renderScreen('mechanicalCrafting', {})");
+  $('#mc-add-key').click();
+  $('#mc-grid .grid-cell').click();
+  assert.strictEqual(app("slotKeyInput($$('#mc-grid .grid-cell')[0]).id"), 'mc-key-4');
+  assert.strictEqual(app("slotKeyInput($$('#mc-grid .grid-cell')[1])"), null);
+});
+
+check('suggestion kind follows the selected type', () => {
+  app("renderScreen('aeEntropy', {})");
+  assert.strictEqual($('#ae-entropy-in').dataset.ids, 'block');
+  $('#ae-entropy-in-type').value = 'fluid';
+  $('#ae-entropy-out-type').value = 'drops';
+  $('#ae-entropy-in-type').dispatchEvent(new ctx.Event('change'));
+  assert.deepStrictEqual([$('#ae-entropy-in').dataset.ids, $('#ae-entropy-out').dataset.ids], ['fluid', 'item']);
+  app("renderScreen('sequenced', {})");
+  const [type, value] = [$('.sq-type'), $('.sq-val')];
+  for (const [step, kind] of [['Filling', 'fluid'], ['Energizing', undefined], ['Deploying', 'item|tag']]) {
+    type.value = step;
+    type.dispatchEvent(new ctx.Event('change'));
+    assert.strictEqual(value.dataset.ids, kind);
+  }
+  app("renderScreen('shaped', {})");
 });
 
 console.log(`\n${passed} tests passed.`);

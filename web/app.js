@@ -21,6 +21,7 @@ const I18N = {
     'nav.pressing.label': 'Pressing', 'nav.pressing.hint': 'Create',
     'nav.sequenced.label': 'Sequenced', 'nav.sequenced.hint': 'Assembly',
     'nav.remove.label': 'Remover', 'nav.remove.hint': 'Receita',
+    'nav.replace.label': 'Substituir', 'nav.replace.hint': 'Input/Output',
     'topbar.eyebrow': 'KubeJS recipe builder',
     'panel.config': 'Configuração',
     'panel.output': 'Código gerado',
@@ -43,6 +44,20 @@ const I18N = {
     'validation.qty': 'Quantidade deve ser um inteiro maior ou igual a 1.',
     'validation.chance': 'Chance deve ser um número entre 0 e 1.',
     'validation.amount': 'Informe um número válido maior que 0.',
+    'validation.required': 'Preencha este campo.',
+    'issue.error': 'Erro:',
+    'issue.warning': 'Aviso:',
+    'warn.pack': '{id} não foi encontrado no modpack carregado.',
+    'warn.vanilla': '{id} não foi encontrado no Minecraft {v}.',
+    'warn.near': 'Quis dizer {id}?',
+    'warn.noItem': '{id} é um bloco que não tem item.',
+    'warn.kind': '{id} é {found}, e este campo pede {wanted}.',
+    'warn.a.item': 'um item',
+    'warn.a.block': 'um bloco',
+    'warn.a.fluid': 'um fluido',
+    'warn.a.chemical': 'um químico',
+    'validation.amountNeeded': 'Informe a quantidade: o ID deste campo está preenchido.',
+    'storage.failed': 'O navegador não deixou salvar. Libere espaço ou exporte um backup antes de fechar a página.',
     'script.title': 'Script',
     'script.add': 'Adicionar ao script',
     'script.copyAll': 'Copiar tudo',
@@ -54,11 +69,89 @@ const I18N = {
     'script.cleared': 'Script limpo.',
     'script.moveUp': 'Mover para cima',
     'script.moveDown': 'Mover para baixo',
-    'script.export': 'Exportar backup',
-    'script.import': 'Importar backup',
-    'script.exported': 'Backup exportado.',
-    'script.imported': 'Backup importado.',
-    'script.importError': 'Não foi possível importar o backup.',
+    'project.title': 'Projetos',
+    'project.open': 'Projetos: trocar, salvar e abrir',
+    'project.default': 'Meu projeto',
+    'project.new': 'Novo projeto',
+    'project.name': 'Nome do projeto',
+    'project.saveName': 'OK',
+    'project.rename': 'Renomear',
+    'project.delete': 'Excluir',
+    'project.isOpen': 'Aberto',
+    'project.recipes': '{n} receita|{n} receitas',
+    'project.openFile': 'Abrir arquivo',
+    'project.save': 'Salvar este projeto',
+    'project.backup': 'Backup de tudo',
+    'project.hint': 'Abrir um arquivo sempre cria um projeto novo. Serve um projeto salvo, um backup ou um recipes.js baixado daqui.',
+    'project.saveTitle': 'Baixa um arquivo só com as receitas e os rascunhos do projeto aberto',
+    'project.backupTitle': 'Baixa um arquivo com todos os projetos, o histórico, os favoritos e o idioma',
+    'project.confirmDelete': 'Excluir "{name}" ({n})? Não dá para desfazer.',
+    'project.deleted': 'Projeto excluído.',
+    'project.fileSaved': 'Projeto salvo em arquivo.',
+    'project.backupSaved': 'Backup de tudo salvo em arquivo.',
+    'project.opened': 'Aberto como projeto novo: {name}, com {n}.',
+    'project.openedMany': '{n} projetos adicionados. Os que você já tinha não mudaram.',
+    'project.edited': 'O código de {file} foi editado depois de baixado. Essas edições não estão nos formulários: só veio o que foi gerado aqui.',
+    'project.newer': '{file} foi salvo por uma versão mais nova deste site. Pode faltar alguma coisa.',
+    'project.noForms': '{file} não pode ser aberto como formulário. Só um recipes.js baixado por este site guarda os dados dos formulários.',
+    'project.badFile': '{file} não é um projeto nem um backup válido.',
+    'project.noRoom': 'O navegador não teve espaço para abrir {file}. Nada foi alterado.',
+    'project.shared': 'O backup também traz histórico, favoritos e idioma. Os seus não foram alterados.',
+    'project.sharedAdded': 'Histórico e favoritos adicionados.',
+    'project.twoTabs': 'Este projeto está aberto em outra aba. As duas salvam nos mesmos rascunhos: feche uma delas ou abra outro projeto aqui.',
+    'project.twoTabsShort': 'Este projeto está aberto em outra aba.',
+    'project.otherPack': 'Este projeto foi feito com o modpack {made}, e o carregado é {loaded}. Os avisos de ID ficam desligados.',
+    'project.packUnnamed': 'sem nome',
+    'project.deletedElsewhere': 'Este projeto foi excluído em outra aba.',
+    'project.found': 'A pasta tem scripts feitos neste site. Abra como projeto para continuar editando:',
+    'project.action.addShared': 'Juntar aos meus e usar o idioma do backup',
+    'project.action.usePack': 'Usar o modpack carregado neste projeto',
+    'pack.title': 'Modpack',
+    'pack.open': 'Carregar itens do modpack',
+    'pack.intro': 'Carregue os mods do seu modpack para preencher os campos pelo nome dos itens. Os arquivos são lidos no seu navegador e nada é enviado.',
+    'pack.dropHint': 'Arraste a pasta da instância ou os arquivos para cá, ou escolha:',
+    'pack.pickFolder': 'Escolher pasta',
+    'pack.pickFiles': 'Escolher .jar, .zip ou .mrpack',
+    'pack.cancel': 'Cancelar',
+    'pack.close': 'Fechar',
+    'pack.empty': 'Nenhum modpack carregado. As sugestões mostram só o vanilla.',
+    'pack.phase.read': 'Lendo mods: {done} de {total}',
+    'pack.phase.download': 'Baixando mods: {done} de {total}',
+    'pack.phase.icons': 'Gerando ícones: {done} de {total} (os IDs já podem ser usados)',
+    'pack.n.items': '{n} item|{n} itens',
+    'pack.n.blocks': '{n} bloco sem item|{n} blocos sem item',
+    'pack.n.fluids': '{n} fluido|{n} fluidos',
+    'pack.n.chemicals': '{n} químico|{n} químicos',
+    'pack.n.tags': '{n} tag|{n} tags',
+    'pack.n.recipes': '{n} receita|{n} receitas',
+    'pack.noRecipes': 'Este modpack foi carregado antes de o site ler os IDs de receita. Carregue de novo para vê-los em Remover e Substituir.',
+    'pack.icons': 'Ícones: {n} de {total} ({size})',
+    'pack.noIcons': 'Sem ícones. Carregue o modpack de novo para gerá-los.',
+    'pack.otherTags': 'Tags comuns e de outros mods',
+    'pack.gameHint': 'Para ver ícones do vanilla e completar os dos mods, escolha também o .jar do Minecraft {v}. No launcher oficial ele fica em .minecraft/versions/{v}/{v}.jar.',
+    'pack.removeIcons': 'Remover ícones',
+    'pack.loaded': '{n} itens do modpack carregados.',
+    'pack.removed': 'Modpack removido.',
+    'pack.busy': 'Espere a importação atual terminar.',
+    'pack.cancelled': 'Importação cancelada.',
+    'pack.iconsCancelled': 'Geração de ícones cancelada. Os IDs e nomes já carregados continuam valendo.',
+    'pack.failed': 'A importação falhou. Tente de novo ou escolha a pasta mods.',
+    'pack.noInflate': 'Este navegador não consegue abrir arquivos .jar. Atualize o navegador ou use um mais recente.',
+    'pack.dropFolder': 'O navegador não deixou ler a pasta arrastada. Use o botão "Escolher pasta".',
+    'pack.noJars': 'Nenhum .jar encontrado. Escolha a pasta da instância ou a pasta mods.',
+    'pack.noIds': 'Os .jar foram lidos, mas nenhum tem itens, fluidos ou tags.',
+    'pack.curseforge': 'Este .zip do CurseForge só lista {n} mods, sem os arquivos deles. Instale o modpack no launcher e escolha a pasta da instância.',
+    'pack.mrpack': 'Este .mrpack lista {n} mods para baixar, sem os arquivos deles. Baixe daqui, ou escolha a pasta da instância instalada.',
+    'pack.download': 'Baixar {n} mods ({size})',
+    'pack.problems': 'Arquivos ignorados por erro de leitura: {n}.',
+    'pack.problemsShow': 'Ver arquivos',
+    'pack.problem.zip': 'está corrompido ou incompleto',
+    'pack.problem.json': 'tem um JSON inválido:',
+    'pack.problem.download': 'não pôde ser baixado',
+    'pack.notSaved': 'O navegador não permitiu salvar os dados. Eles valem só até você fechar ou recarregar esta página.',
+    'pack.iconsDropped': 'Não houve espaço para salvar os ícones. Os IDs e nomes continuam funcionando.',
+    'pack.reimport': 'Ícones do vanilla prontos. Carregue o modpack de novo para completar os ícones dos mods.',
+    'ids.list': 'Sugestões de ID',
     'script.edit': 'Editar',
     'script.update': 'Atualizar no script',
     'script.updated': 'Receita atualizada no script.',
@@ -84,6 +177,8 @@ const I18N = {
     'nav.milling.label': 'Milling', 'nav.milling.hint': 'Create',
     'nav.cutting.label': 'Cutting', 'nav.cutting.hint': 'Create',
     'nav.filling.label': 'Filling', 'nav.filling.hint': 'Create',
+    'nav.mechanicalCrafting.label': 'Mech. Crafting', 'nav.mechanicalCrafting.hint': 'Create',
+    'nav.emptying.label': 'Item Drain', 'nav.emptying.hint': 'Emptying',
     'nav.sandpaper.label': 'Sandpaper', 'nav.sandpaper.hint': 'Create',
     'common.qty': 'Qtd',
     'common.input': 'Input',
@@ -181,6 +276,30 @@ const I18N = {
     'filling.mb': 'Quantidade (mB)',
     'filling.generate': 'Gerar Filling',
     'filling.err': 'Preencha output, input e fluido.',
+
+    'mechanicalCrafting.title': 'Receita Mechanical Crafting',
+    'mechanicalCrafting.accent': '(Create)',
+    'mechanicalCrafting.desc': 'Gera <code>event.recipes.create.mechanical_crafting</code> com grade de até 9×9 (Mechanical Crafter).',
+    'mechanicalCrafting.width': 'Largura',
+    'mechanicalCrafting.height': 'Altura',
+    'mechanicalCrafting.grid': 'Grade',
+    'mechanicalCrafting.gridHint': 'Escolha a letra na lista de chaves e clique nos slots. Clique de novo no slot, ou use o botão direito, para apagar.',
+    'mechanicalCrafting.outside': 'Slots preenchidos fora do tamanho atual: {n}. Eles não entram na receita, mas continuam guardados: aumente a grade para vê-los de novo.',
+    'mechanicalCrafting.pick': 'Usar {key} na grade',
+    'mechanicalCrafting.mirrored': 'Aceitar versão espelhada (accept_mirrored)',
+    'mechanicalCrafting.mirroredHint': 'Desmarque para aceitar só o desenho exato da grade.',
+    'mechanicalCrafting.generate': 'Gerar Mechanical Crafting',
+    'mechanicalCrafting.errGrid': 'Preencha ao menos um slot da grade.',
+
+    'emptying.title': 'Receita Item Drain: Drenagem / Draining',
+    'emptying.accent': '(Create)',
+    'emptying.desc': 'Tira o fluido de um item no Item Drain. O tipo no Create é <code>create:emptying</code>; não existe <code>create:draining</code>.',
+    'emptying.in': 'Item a drenar',
+    'emptying.fluid': 'Fluido extraído',
+    'emptying.mbHint': 'O tanque do Item Drain comporta 1500 mB. Acima disso, o item fica parado no bloco.',
+    'emptying.out': 'Item devolvido (opcional)',
+    'emptying.generate': 'Gerar Item Drain',
+    'emptying.err': 'Preencha o item a drenar, o fluido e a quantidade.',
 
     'sandpaper.label': 'Sandpaper',
     'sandpaper.title': 'Receita Sandpaper Polishing',
@@ -305,13 +424,39 @@ const I18N = {
 
     'remove.label': 'Remover',
     'remove.title': 'Remover Receita',
-    'remove.desc': 'Gera o código para remover uma receita pelo ID.',
+    'remove.desc': 'Gera o código para remover receitas por ID, output, input, tipo ou mod.',
     'remove.badge': 'Utilitário',
     'remove.id': 'ID da receita',
     'remove.example': 'Exemplo: <code style="font-family:var(--mono);font-size:11px;">minecraft:iron_ingot_from_blasting</code>',
-    'remove.note': 'Isso gera <code>event.remove({ id: \'...\' })</code>. Você pode colar dentro do bloco <code>ServerEvents.recipes</code>.',
+    'remove.note': 'Preencha um ou mais campos: a receita só é removida se atender a <strong>todos</strong>. Isso gera <code>event.remove({ ... })</code>, para usar dentro do bloco <code>ServerEvents.recipes</code>.',
     'remove.generate': 'Gerar Remoção',
-    'remove.err': 'Informe o ID da receita.',
+    'remove.err': 'Preencha ao menos um filtro: sem filtro, todas as receitas seriam removidas.',
+
+    'filter.output': 'Output da receita',
+    'filter.input': 'Input da receita',
+    'filter.type': 'Tipo da receita',
+    'filter.typeHint': 'Exemplo: minecraft:smelting',
+    'filter.mod': 'Mod',
+    'filter.modHint': 'Namespace do ID da receita. Exemplo: create',
+    'filter.tagHint': 'Marque # para usar uma tag.',
+    'validation.modId': 'Mod inválido: use só o namespace em minúsculas, ex.: create.',
+
+    'replace.title': 'Substituir Input/Output',
+    'replace.desc': 'Troca um item ou tag em várias receitas de uma vez com <code>event.replaceInput</code> ou <code>event.replaceOutput</code>.',
+    'replace.mode': 'O que trocar',
+    'replace.modeInput': 'Inputs (replaceInput)',
+    'replace.modeOutput': 'Outputs (replaceOutput)',
+    'replace.find': 'Procurar',
+    'replace.findInputHint': 'Marque # para uma tag. Um item também encontra ingredientes em tag que o contêm: <code>minecraft:oak_planks</code> troca <code>#minecraft:planks</code>.',
+    'replace.findOutputHint': 'Marque # para encontrar qualquer item da tag.',
+    'replace.with': 'Trocar por',
+    'replace.withOutputHint': 'Precisa ser um item: um output não pode ser uma tag. A quantidade original é mantida.',
+    'replace.filters': 'Em quais receitas (opcional)',
+    'replace.warning': 'Sem filtro, a troca vale para <strong>todas as receitas do modpack</strong> que tenham o item procurado.',
+    'replace.note': 'Com mais de um filtro, a receita precisa atender a <strong>todos</strong>. Tipos de receita que o KubeJS não conhece não são alterados, nem as receitas criadas no seu próprio script.',
+    'replace.generate': 'Gerar Substituição',
+    'replace.err': 'Informe o item procurado e o substituto.',
+    'replace.errOutputTag': 'O substituto de um output precisa ser um item, não uma tag.',
 
     /* ForgeWeave */
     'nav.fw.section': 'ForgeWeave',
@@ -560,6 +705,8 @@ const I18N = {
     'nav.mekReaction.label': 'Reaction (PRC)', 'nav.mekReaction.hint': 'Mekanism',
     'nav.mekRotary.label': 'Rotary', 'nav.mekRotary.hint': 'Mekanism',
     'nav.mekSeparating.label': 'Separator', 'nav.mekSeparating.hint': 'Mekanism',
+    'nav.mekCentrifuging.label': 'Centrifuge', 'nav.mekCentrifuging.hint': 'Mekanism',
+    'nav.mekEvaporating.label': 'Evaporation', 'nav.mekEvaporating.hint': 'Mekanism',
     'mek.chemicalOutput': 'Químico de saída',
     'mek.chemicalOutputOptional': 'Output químico (opcional)',
     'mek.fluidInput': 'Fluido de entrada',
@@ -602,7 +749,13 @@ const I18N = {
     'mek.rotary.generate': 'Gerar Rotary',
     'mek.separating.title': 'Electrolytic Separator',
     'mek.separating.desc': 'Separa fluido em dois químicos com <code>event.recipes.mekanism.separating</code>. Requer KubeJS Mekanism.',
-    'mek.separating.generate': 'Gerar Separating'
+    'mek.separating.generate': 'Gerar Separating',
+    'mek.centrifuging.title': 'Isotopic Centrifuge',
+    'mek.centrifuging.desc': 'Transforma um químico em outro com <code>event.recipes.mekanism.centrifuging</code>. Requer KubeJS Mekanism.',
+    'mek.centrifuging.generate': 'Gerar Centrifuging',
+    'mek.evaporating.title': 'Thermal Evaporation Plant',
+    'mek.evaporating.desc': 'Transforma um fluido em outro com <code>event.recipes.mekanism.evaporating</code>. Requer KubeJS Mekanism.',
+    'mek.evaporating.generate': 'Gerar Evaporating'
   },
   en: {
     'brand.sub': 'Recipe generator',
@@ -617,6 +770,7 @@ const I18N = {
     'nav.pressing.label': 'Pressing', 'nav.pressing.hint': 'Create',
     'nav.sequenced.label': 'Sequenced', 'nav.sequenced.hint': 'Assembly',
     'nav.remove.label': 'Remove', 'nav.remove.hint': 'Recipe',
+    'nav.replace.label': 'Replace', 'nav.replace.hint': 'Input/Output',
     'topbar.eyebrow': 'KubeJS recipe builder',
     'panel.config': 'Configuration',
     'panel.output': 'Generated code',
@@ -639,6 +793,20 @@ const I18N = {
     'validation.qty': 'Quantity must be an integer greater than or equal to 1.',
     'validation.chance': 'Chance must be a number between 0 and 1.',
     'validation.amount': 'Enter a valid number greater than 0.',
+    'validation.required': 'Fill in this field.',
+    'issue.error': 'Error:',
+    'issue.warning': 'Warning:',
+    'warn.pack': '{id} was not found in the loaded modpack.',
+    'warn.vanilla': '{id} was not found in Minecraft {v}.',
+    'warn.near': 'Did you mean {id}?',
+    'warn.noItem': '{id} is a block that has no item.',
+    'warn.kind': '{id} is {found}, but this field takes {wanted}.',
+    'warn.a.item': 'an item',
+    'warn.a.block': 'a block',
+    'warn.a.fluid': 'a fluid',
+    'warn.a.chemical': 'a chemical',
+    'validation.amountNeeded': 'Enter the amount: the ID of this field is filled in.',
+    'storage.failed': 'The browser did not allow saving. Free some space or export a backup before closing the page.',
     'script.title': 'Script',
     'script.add': 'Add to script',
     'script.copyAll': 'Copy all',
@@ -650,11 +818,89 @@ const I18N = {
     'script.cleared': 'Script cleared.',
     'script.moveUp': 'Move up',
     'script.moveDown': 'Move down',
-    'script.export': 'Export backup',
-    'script.import': 'Import backup',
-    'script.exported': 'Backup exported.',
-    'script.imported': 'Backup imported.',
-    'script.importError': 'Could not import backup.',
+    'project.title': 'Projects',
+    'project.open': 'Projects: switch, save and open',
+    'project.default': 'My project',
+    'project.new': 'New project',
+    'project.name': 'Project name',
+    'project.saveName': 'OK',
+    'project.rename': 'Rename',
+    'project.delete': 'Delete',
+    'project.isOpen': 'Open',
+    'project.recipes': '{n} recipe|{n} recipes',
+    'project.openFile': 'Open file',
+    'project.save': 'Save this project',
+    'project.backup': 'Back up everything',
+    'project.hint': 'Opening a file always creates a new project. It can be a saved project, a backup or a recipes.js downloaded here.',
+    'project.saveTitle': 'Downloads a file with only the recipes and drafts of the open project',
+    'project.backupTitle': 'Downloads a file with every project, the history, the favorites and the language',
+    'project.confirmDelete': 'Delete "{name}" ({n})? This cannot be undone.',
+    'project.deleted': 'Project deleted.',
+    'project.fileSaved': 'Project saved to a file.',
+    'project.backupSaved': 'Backup of everything saved to a file.',
+    'project.opened': 'Opened as a new project: {name}, with {n}.',
+    'project.openedMany': '{n} projects added. The ones you already had did not change.',
+    'project.edited': 'The code in {file} was edited after it was downloaded. Those edits are not in the forms: only what was generated here came along.',
+    'project.newer': '{file} was saved by a newer version of this site. Something may be missing.',
+    'project.noForms': '{file} cannot be opened as forms. Only a recipes.js downloaded from this site keeps the form data.',
+    'project.badFile': '{file} is not a valid project or backup.',
+    'project.noRoom': 'The browser had no room to open {file}. Nothing was changed.',
+    'project.shared': 'The backup also has history, favorites and language. Yours were not changed.',
+    'project.sharedAdded': 'History and favorites added.',
+    'project.twoTabs': 'This project is open in another tab. Both save to the same drafts: close one of them or open another project here.',
+    'project.twoTabsShort': 'This project is open in another tab.',
+    'project.otherPack': 'This project was made with the modpack {made}, and the loaded one is {loaded}. ID warnings are off.',
+    'project.packUnnamed': 'unnamed',
+    'project.deletedElsewhere': 'This project was deleted in another tab.',
+    'project.found': 'The folder has scripts made on this site. Open one as a project to keep editing it:',
+    'project.action.addShared': 'Add to mine and use the backup\'s language',
+    'project.action.usePack': 'Use the loaded modpack in this project',
+    'pack.title': 'Modpack',
+    'pack.open': 'Load modpack items',
+    'pack.intro': 'Load your modpack\'s mods to fill in fields by item name. Files are read in your browser and nothing is uploaded.',
+    'pack.dropHint': 'Drop the instance folder or files here, or choose:',
+    'pack.pickFolder': 'Choose folder',
+    'pack.pickFiles': 'Choose .jar, .zip or .mrpack',
+    'pack.cancel': 'Cancel',
+    'pack.close': 'Close',
+    'pack.empty': 'No modpack loaded. Suggestions only show vanilla.',
+    'pack.phase.read': 'Reading mods: {done} of {total}',
+    'pack.phase.download': 'Downloading mods: {done} of {total}',
+    'pack.phase.icons': 'Creating icons: {done} of {total} (IDs are ready to use)',
+    'pack.n.items': '{n} item|{n} items',
+    'pack.n.blocks': '{n} block without item|{n} blocks without item',
+    'pack.n.fluids': '{n} fluid|{n} fluids',
+    'pack.n.chemicals': '{n} chemical|{n} chemicals',
+    'pack.n.tags': '{n} tag|{n} tags',
+    'pack.n.recipes': '{n} recipe|{n} recipes',
+    'pack.noRecipes': 'This modpack was loaded before the site read recipe IDs. Load it again to see them in Remove and Replace.',
+    'pack.icons': 'Icons: {n} of {total} ({size})',
+    'pack.noIcons': 'No icons. Load the modpack again to create them.',
+    'pack.otherTags': 'Common tags and tags for other mods',
+    'pack.gameHint': 'To see vanilla icons and complete the mod ones, also choose the Minecraft {v} .jar. In the official launcher it is at .minecraft/versions/{v}/{v}.jar.',
+    'pack.removeIcons': 'Remove icons',
+    'pack.loaded': '{n} modpack items loaded.',
+    'pack.removed': 'Modpack removed.',
+    'pack.busy': 'Wait for the current import to finish.',
+    'pack.cancelled': 'Import cancelled.',
+    'pack.iconsCancelled': 'Icon creation cancelled. The IDs and names already loaded still work.',
+    'pack.failed': 'The import failed. Try again or choose the mods folder.',
+    'pack.noInflate': 'This browser cannot open .jar files. Update it or use a newer one.',
+    'pack.dropFolder': 'The browser did not allow reading the dropped folder. Use the "Choose folder" button.',
+    'pack.noJars': 'No .jar found. Choose the instance folder or the mods folder.',
+    'pack.noIds': 'The .jar files were read, but none has items, fluids or tags.',
+    'pack.curseforge': 'This CurseForge .zip only lists {n} mods, without their files. Install the modpack in your launcher and choose the instance folder.',
+    'pack.mrpack': 'This .mrpack lists {n} mods to download, without their files. Download them here, or choose the installed instance folder.',
+    'pack.download': 'Download {n} mods ({size})',
+    'pack.problems': 'Files skipped because they could not be read: {n}.',
+    'pack.problemsShow': 'Show files',
+    'pack.problem.zip': 'is corrupt or incomplete',
+    'pack.problem.json': 'has invalid JSON:',
+    'pack.problem.download': 'could not be downloaded',
+    'pack.notSaved': 'The browser did not allow saving the data. It lasts until you close or reload this page.',
+    'pack.iconsDropped': 'There was no room to save the icons. IDs and names still work.',
+    'pack.reimport': 'Vanilla icons are ready. Load the modpack again to complete the mod icons.',
+    'ids.list': 'ID suggestions',
     'script.edit': 'Edit',
     'script.update': 'Update in script',
     'script.updated': 'Recipe updated in script.',
@@ -680,6 +926,8 @@ const I18N = {
     'nav.milling.label': 'Milling', 'nav.milling.hint': 'Create',
     'nav.cutting.label': 'Cutting', 'nav.cutting.hint': 'Create',
     'nav.filling.label': 'Filling', 'nav.filling.hint': 'Create',
+    'nav.mechanicalCrafting.label': 'Mech. Crafting', 'nav.mechanicalCrafting.hint': 'Create',
+    'nav.emptying.label': 'Item Drain', 'nav.emptying.hint': 'Emptying',
     'nav.sandpaper.label': 'Sandpaper', 'nav.sandpaper.hint': 'Create',
     'common.qty': 'Qty',
     'common.input': 'Input',
@@ -777,6 +1025,30 @@ const I18N = {
     'filling.mb': 'Amount (mB)',
     'filling.generate': 'Generate Filling',
     'filling.err': 'Fill in output, input, and fluid.',
+
+    'mechanicalCrafting.title': 'Mechanical Crafting Recipe',
+    'mechanicalCrafting.accent': '(Create)',
+    'mechanicalCrafting.desc': 'Generates <code>event.recipes.create.mechanical_crafting</code> with a grid of up to 9×9 (Mechanical Crafter).',
+    'mechanicalCrafting.width': 'Width',
+    'mechanicalCrafting.height': 'Height',
+    'mechanicalCrafting.grid': 'Grid',
+    'mechanicalCrafting.gridHint': 'Pick a letter in the key list, then click the slots. Click a slot again, or right-click it, to erase.',
+    'mechanicalCrafting.outside': 'Filled slots outside the current size: {n}. They are left out of the recipe but still saved: enlarge the grid to see them again.',
+    'mechanicalCrafting.pick': 'Use {key} in the grid',
+    'mechanicalCrafting.mirrored': 'Accept the mirrored version (accept_mirrored)',
+    'mechanicalCrafting.mirroredHint': 'Uncheck to accept only the exact layout of the grid.',
+    'mechanicalCrafting.generate': 'Generate Mechanical Crafting',
+    'mechanicalCrafting.errGrid': 'Fill at least one grid slot.',
+
+    'emptying.title': 'Item Drain Recipe: Draining',
+    'emptying.accent': '(Create)',
+    'emptying.desc': 'Takes the fluid out of an item in the Item Drain. The Create type is <code>create:emptying</code>; there is no <code>create:draining</code>.',
+    'emptying.in': 'Item to drain',
+    'emptying.fluid': 'Extracted fluid',
+    'emptying.mbHint': 'The Item Drain tank holds 1500 mB. Above that, the item stays stuck on the block.',
+    'emptying.out': 'Returned item (optional)',
+    'emptying.generate': 'Generate Item Drain',
+    'emptying.err': 'Fill in the item to drain, the fluid, and the amount.',
 
     'sandpaper.label': 'Sandpaper',
     'sandpaper.title': 'Sandpaper Polishing Recipe',
@@ -901,13 +1173,39 @@ const I18N = {
 
     'remove.label': 'Remove',
     'remove.title': 'Remove Recipe',
-    'remove.desc': 'Generates code to remove a recipe by ID.',
+    'remove.desc': 'Generates code to remove recipes by ID, output, input, type or mod.',
     'remove.badge': 'Utility',
     'remove.id': 'Recipe ID',
     'remove.example': 'Example: <code style="font-family:var(--mono);font-size:11px;">minecraft:iron_ingot_from_blasting</code>',
-    'remove.note': 'This generates <code>event.remove({ id: \'...\' })</code>. You can paste it inside the <code>ServerEvents.recipes</code> block.',
+    'remove.note': 'Fill in one or more fields: a recipe is removed only if it matches <strong>all</strong> of them. This generates <code>event.remove({ ... })</code>, for use inside the <code>ServerEvents.recipes</code> block.',
     'remove.generate': 'Generate Removal',
-    'remove.err': 'Enter the recipe ID.',
+    'remove.err': 'Fill in at least one filter: with none, every recipe would be removed.',
+
+    'filter.output': 'Recipe output',
+    'filter.input': 'Recipe input',
+    'filter.type': 'Recipe type',
+    'filter.typeHint': 'Example: minecraft:smelting',
+    'filter.mod': 'Mod',
+    'filter.modHint': 'Namespace of the recipe ID. Example: create',
+    'filter.tagHint': 'Check # to use a tag.',
+    'validation.modId': 'Invalid mod: use only the lowercase namespace, e.g. create.',
+
+    'replace.title': 'Replace Input/Output',
+    'replace.desc': 'Swaps an item or tag across many recipes at once with <code>event.replaceInput</code> or <code>event.replaceOutput</code>.',
+    'replace.mode': 'What to replace',
+    'replace.modeInput': 'Inputs (replaceInput)',
+    'replace.modeOutput': 'Outputs (replaceOutput)',
+    'replace.find': 'Find',
+    'replace.findInputHint': 'Check # for a tag. An item also finds tag ingredients that contain it: <code>minecraft:oak_planks</code> replaces <code>#minecraft:planks</code>.',
+    'replace.findOutputHint': 'Check # to find any item in the tag.',
+    'replace.with': 'Replace with',
+    'replace.withOutputHint': 'Must be an item: an output cannot be a tag. The original amount is kept.',
+    'replace.filters': 'In which recipes (optional)',
+    'replace.warning': 'With no filter, the swap applies to <strong>every recipe in the modpack</strong> that has the item you are looking for.',
+    'replace.note': 'With more than one filter, a recipe must match <strong>all</strong> of them. Recipe types KubeJS does not know are left unchanged, and so are recipes created in your own script.',
+    'replace.generate': 'Generate Replacement',
+    'replace.err': 'Enter the item to find and its replacement.',
+    'replace.errOutputTag': 'An output replacement must be an item, not a tag.',
 
     /* ForgeWeave */
     'nav.fw.section': 'ForgeWeave',
@@ -1156,6 +1454,8 @@ const I18N = {
     'nav.mekReaction.label': 'Reaction (PRC)', 'nav.mekReaction.hint': 'Mekanism',
     'nav.mekRotary.label': 'Rotary', 'nav.mekRotary.hint': 'Mekanism',
     'nav.mekSeparating.label': 'Separator', 'nav.mekSeparating.hint': 'Mekanism',
+    'nav.mekCentrifuging.label': 'Centrifuge', 'nav.mekCentrifuging.hint': 'Mekanism',
+    'nav.mekEvaporating.label': 'Evaporation', 'nav.mekEvaporating.hint': 'Mekanism',
     'mek.chemicalOutput': 'Chemical output',
     'mek.chemicalOutputOptional': 'Chemical output (optional)',
     'mek.fluidInput': 'Fluid input',
@@ -1198,13 +1498,20 @@ const I18N = {
     'mek.rotary.generate': 'Generate Rotary',
     'mek.separating.title': 'Electrolytic Separator',
     'mek.separating.desc': 'Splits a fluid into two chemicals with <code>event.recipes.mekanism.separating</code>. Requires KubeJS Mekanism.',
-    'mek.separating.generate': 'Generate Separating'
+    'mek.separating.generate': 'Generate Separating',
+    'mek.centrifuging.title': 'Isotopic Centrifuge',
+    'mek.centrifuging.desc': 'Turns one chemical into another with <code>event.recipes.mekanism.centrifuging</code>. Requires KubeJS Mekanism.',
+    'mek.centrifuging.generate': 'Generate Centrifuging',
+    'mek.evaporating.title': 'Thermal Evaporation Plant',
+    'mek.evaporating.desc': 'Turns one fluid into another with <code>event.recipes.mekanism.evaporating</code>. Requires KubeJS Mekanism.',
+    'mek.evaporating.generate': 'Generate Evaporating'
   }
 };
 
+const LANG_KEY = 'kubejs-master-tool-lang';
 let lang = (() => {
   try {
-    const saved = localStorage.getItem('kubejs-master-tool-lang');
+    const saved = localStorage.getItem(LANG_KEY);
     if (saved === 'pt' || saved === 'en') return saved;
   } catch (_) {}
   return 'pt';
@@ -1212,7 +1519,7 @@ let lang = (() => {
 
 function t(key, vars) {
   let s = I18N[lang]?.[key] ?? I18N.pt[key] ?? key;
-  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, () => String(v));
   return s;
 }
 
@@ -1318,6 +1625,24 @@ async function copyText(text) {
   }
 }
 
+/* Every write goes through here, so a full or blocked storage is reported instead of ignored. */
+const unsavedKeys = new Set();
+
+function storeSet(key, value) {
+  try {
+    localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+    unsavedKeys.delete(key);
+  } catch (_) { unsavedKeys.add(key); }
+  $('#storage-note').hidden = !unsavedKeys.size;
+  return !unsavedKeys.has(key);
+}
+
+/* For actions that announce success: says what happened instead. */
+function savedOrWarn(ok) {
+  if (!ok) showToast(t('storage.failed'), 'error');
+  return ok;
+}
+
 function setOutput(code) {
   $('#code-output-text').textContent = code;
   window.__lastCode = code;
@@ -1343,9 +1668,7 @@ function loadHistory() {
   } catch (_) { return []; }
 }
 
-function saveHistory(list) {
-  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (_) {}
-}
+function saveHistory(list) { return storeSet(HISTORY_KEY, list); }
 
 function sortHistory(list) {
   const pinned = list.filter(entry => entry.pinned);
@@ -1378,6 +1701,7 @@ function closeHistory() {
 
 function loadHistoryEntry(entry) {
   closeHistory();
+  cancelScriptEdit();
   renderScreen(entry.screen, entry.snapshot);
   setOutput(entry.code);
   saveDraft(entry.screen);
@@ -1436,19 +1760,9 @@ function renderHistory() {
 /* ------------------------------------------------------------------ */
 /* Script builder (multiple recipes in one file)                      */
 /* ------------------------------------------------------------------ */
-const SCRIPT_KEY = 'kubejs-master-tool-script';
+function loadScript() { return Projects.load('script'); }
 
-function loadScript() {
-  try {
-    const raw = localStorage.getItem(SCRIPT_KEY);
-    const list = raw ? JSON.parse(raw) : [];
-    return Array.isArray(list) ? list : [];
-  } catch (_) { return []; }
-}
-
-function saveScript(list) {
-  try { localStorage.setItem(SCRIPT_KEY, JSON.stringify(list)); } catch (_) {}
-}
+function saveScript(list) { return Projects.save('script', list); }
 
 function buildScript() {
   const items = loadScript();
@@ -1498,8 +1812,10 @@ function cancelScriptEdit() {
       if (prev.snapshot) drafts[prev.screen] = prev.snapshot;
       else delete drafts[prev.screen];
     });
-    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch (_) {}
+    saveDrafts(drafts);
   }
+  clearTimeout(draftTimer);
+  discardForm = true;
   editingScriptId = null;
   editPrevDraft = null;
   syncScriptEditUI();
@@ -1521,7 +1837,7 @@ function addToScript() {
     entry.code = code;
     entry.registry = registry;
     entry.snapshot = snapshot;
-    saveScript(list);
+    if (!savedOrWarn(saveScript(list))) return;
     editingScriptId = null;
     editPrevDraft = null;
     syncScriptEditUI();
@@ -1532,8 +1848,10 @@ function addToScript() {
   const list = loadScript();
   if (list.some(entry => scriptEntryKey(entry) === key)) { showToast(t('script.duplicate'), 'error'); return; }
   list.push({ id: uid(), screen: currentScreen, registry, code, snapshot });
-  saveScript(list);
+  if (!savedOrWarn(saveScript(list))) return;
   renderScript();
+  ProjectPanel.adoptPack();
+  ProjectPanel.render();
   showToast(t('script.added'));
 }
 
@@ -1547,6 +1865,8 @@ function startEditScriptItem(id) {
     return;
   }
   if (!$('#script-popover').hidden) closeScript();
+  cancelScriptEdit();
+  saveDraft(currentScreen);
   editPrevDraft = {
     current: { screen: currentScreen, snapshot: loadDraft(currentScreen) },
     target: { screen: entry.screen, snapshot: loadDraft(entry.screen) }
@@ -1560,7 +1880,7 @@ function startEditScriptItem(id) {
 
 function removeScriptItem(id) {
   if (editingScriptId === id) cancelScriptEdit();
-  saveScript(loadScript().filter(entry => entry.id !== id));
+  savedOrWarn(saveScript(loadScript().filter(entry => entry.id !== id)));
   renderScript();
 }
 
@@ -1571,16 +1891,16 @@ function moveScriptItem(id, dir) {
   if (idx < 0 || j < 0 || j >= list.length) return;
   const [item] = list.splice(idx, 1);
   list.splice(j, 0, item);
-  saveScript(list);
+  savedOrWarn(saveScript(list));
   renderScript();
 }
 
 function clearScript() {
   if (!loadScript().length) { showToast(t('script.empty'), 'error'); return; }
   cancelScriptEdit();
-  saveScript([]);
+  const saved = savedOrWarn(saveScript([]));
   renderScript();
-  showToast(t('script.cleared'));
+  if (saved) showToast(t('script.cleared'));
 }
 
 function closeScript() {
@@ -1623,68 +1943,6 @@ function renderScript() {
   });
 }
 
-function downloadScript() {
-  const content = buildScript();
-  if (!content) { showToast(t('script.empty'), 'error'); return; }
-  const blob = new Blob([content], { type: 'text/javascript;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'recipes.js';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function exportBackup() {
-  const data = {
-    version: 1,
-    exportedAt: new Date().toISOString(),
-    lang,
-    drafts: loadDrafts(),
-    history: loadHistory(),
-    script: loadScript(),
-    favorites: [...navFavorites],
-    collapsed: [...navCollapsed]
-  };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'kubejs-master-tool-backup.json';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast(t('script.exported'));
-}
-
-function importBackupFile(file) {
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const data = JSON.parse(String(reader.result || ''));
-      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('bad');
-      if (Array.isArray(data.script)) saveScript(data.script.filter(e => e && typeof e.code === 'string' && typeof e.id === 'string'));
-      if (Array.isArray(data.history)) { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(data.history)); } catch (_) {} }
-      if (data.drafts && typeof data.drafts === 'object' && !Array.isArray(data.drafts)) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data.drafts)); } catch (_) {} }
-      if (data.lang === 'pt' || data.lang === 'en') { lang = data.lang; try { localStorage.setItem(LANG_KEY, lang); } catch (_) {} }
-      if (Array.isArray(data.favorites)) setNavFavorites(data.favorites);
-      if (Array.isArray(data.collapsed)) setNavCollapsed(data.collapsed);
-      cancelScriptEdit();
-      applyStaticI18n();
-      renderScript();
-      renderHistory();
-      renderScreen(currentScreen, loadDraft(currentScreen));
-      showToast(t('script.imported'));
-    } catch (_) {
-      showToast(t('script.importError'), 'error');
-    }
-  };
-  reader.readAsText(file);
-}
-
 /* ------------------------------------------------------------------ */
 /* Shared small builders                                              */
 /* ------------------------------------------------------------------ */
@@ -1710,6 +1968,7 @@ const ID_RE = /^[a-z0-9_.-]+:[a-z0-9_/.-]+$/i;
 
 const VALIDATORS = {
   id: el => ID_RE.test(el.value.trim().replace(/^#/, '')),
+  modId: el => /^[a-z0-9_.-]+$/.test(el.value.trim()),
   qty: el => /^\d+$/.test(el.value.trim()) && Number(el.value.trim()) >= 1,
   chance: el => {
     const n = Number(el.value.trim());
@@ -1727,6 +1986,7 @@ const VALIDATORS = {
 
 const VALIDATION_MSG = {
   id: 'validation.id',
+  modId: 'validation.modId',
   qty: 'validation.qty',
   chance: 'validation.chance',
   amount: 'validation.amount',
@@ -1736,25 +1996,13 @@ const VALIDATION_MSG = {
   posIntList: 'validation.amount'
 };
 
-function validateForm(root) {
-  let first = null;
-  let msgKey = null;
-  $$('[data-v]', root).forEach(el => {
-    el.classList.remove('input-error');
-    if (el.closest('[hidden]') || !el.value.trim() || first) return;
-    const kind = el.dataset.v;
-    if (VALIDATORS[kind] && !VALIDATORS[kind](el)) {
-      first = el;
-      msgKey = VALIDATION_MSG[kind];
-    }
-  });
-  if (first) {
-    showToast(t(msgKey), 'error');
-    first.classList.add('input-error');
-    first.focus();
-    return false;
-  }
-  return true;
+/* Generate checks the page again on the spot, so it never waits for a check still pending from typing. */
+function validateForm() {
+  const first = RecipeForm.submit();
+  if (!first) return true;
+  showToast(first.text === t('validation.required') ? t('common.errFields') : first.text, 'error');
+  first.el.focus();
+  return false;
 }
 
 function moveControls(list, row, onReorder = () => {}) {
@@ -1789,9 +2037,9 @@ function field(label, inputHtml, hint = '') {
     </label>`;
 }
 
-function textInput(id, placeholder = '', { mono = true, value = '', small = false, v = 'id' } = {}) {
+function textInput(id, placeholder = '', { mono = true, value = '', small = false, v = 'id', ids = v === 'id' ? 'item' : '' } = {}) {
   const cls = ['input', mono ? 'mono' : '', small ? 'input-sm' : ''].filter(Boolean).join(' ');
-  return `<input type="text" id="${id}" class="${cls}" placeholder="${escAttr(placeholder)}" value="${escAttr(value)}" ${v ? `data-v="${v}"` : ''} spellcheck="false" autocomplete="off">`;
+  return `<input type="text" id="${id}" class="${cls}" placeholder="${escAttr(placeholder)}" value="${escAttr(value)}" ${v ? `data-v="${v}"` : ''}${ids ? ` data-ids="${ids}"` : ''} spellcheck="false" autocomplete="off">`;
 }
 
 function escAttr(value) {
@@ -1824,7 +2072,7 @@ function createFanScreen(kind) {
               <input type="checkbox" id="${id}-tag">
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="${id}-in" class="input mono" placeholder="mod:item_id" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+            <input type="text" id="${id}-in" class="input mono" placeholder="mod:item_id" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" style="flex:1;">
           </div>
           <span class="field-hint">${t('common.inputTagHint')}</span>
         </div>
@@ -1849,7 +2097,7 @@ function createFanScreen(kind) {
         row.className = 'output-row';
         row.dataset.rowId = uid();
         row.innerHTML = `
-          <input type="text" class="input mono out-item" placeholder="mod:item_id" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('common.item'))}">
+          <input type="text" class="input mono out-item" placeholder="mod:item_id" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('common.item'))}">
           <input type="number" class="input mono out-qty" min="1" data-v="qty" value="${escAttr(defaults.qty || '1')}" title="${escAttr(t('common.qty'))}" aria-label="${escAttr(t('common.qty'))}">
           <input type="text" class="input mono out-chance" data-v="chance" value="${escAttr(defaults.chance || '1.0')}" title="${escAttr(t('common.chance'))}" aria-label="${escAttr(t('common.chance'))}">
           <button type="button" class="btn-icon out-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.remove'))}">&times;</button>
@@ -1923,7 +2171,7 @@ function numInput(id, placeholder, v = 'qty') {
   return `<input type="text" inputmode="numeric" id="${id}" class="input mono" placeholder="${escAttr(placeholder)}" data-v="${v}" spellcheck="false" autocomplete="off">`;
 }
 
-function tagInputField(tagId, inputId, label, placeholder, hint = t('common.inputTagHint')) {
+function tagInputField(tagId, inputId, label, placeholder, hint = t('common.inputTagHint'), ids = 'item') {
   return `
     <div class="field">
       <span class="field-label">${label}</span>
@@ -1932,7 +2180,7 @@ function tagInputField(tagId, inputId, label, placeholder, hint = t('common.inpu
           <input type="checkbox" id="${tagId}">
           <span class="tag-pill">#</span>
         </label>
-        <input type="text" id="${inputId}" class="input mono" placeholder="${escAttr(placeholder)}" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+        <input type="text" id="${inputId}" class="input mono" placeholder="${escAttr(placeholder)}" data-v="id" data-ids="${ids}" spellcheck="false" autocomplete="off" style="flex:1;">
       </div>
       <span class="field-hint">${hint}</span>
     </div>`;
@@ -1970,10 +2218,10 @@ function fwRowDel() {
 const FORGEWEAVE_SCREENS = {
   fwMelting: fwScreen('fwMelting', 'melting', 'fw.melting.accent', 'orange', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwm-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwm-id', t('fw.idPlaceholder'), { ids: '' }))}
       ${tagInputField('fwm-tag', 'fwm-in', t('fw.melting.in'), 'c:ingots/iron')}
       <div class="field-row">
-        ${field(t('fw.fluid'), textInput('fwm-fluid', 'forgeweave:molten_iron', { v: 'id' }))}
+        ${field(t('fw.fluid'), textInput('fwm-fluid', 'forgeweave:molten_iron', { v: 'id', ids: 'fluid' }))}
         ${field(t('fw.mb'), numInput('fwm-amount', '144'))}
       </div>
       <div class="field-row">
@@ -1988,11 +2236,13 @@ const FORGEWEAVE_SCREENS = {
       <div class="section-divider"></div>
       <div class="subsection-title">${t('fw.melting.bpFluid')} ${t('fw.optional')}</div>
       <div class="field-row">
-        ${field(t('fw.melting.bpFluid'), textInput('fwm-bp-fluid', 'forgeweave:steam', { v: 'id' }))}
+        ${field(t('fw.melting.bpFluid'), textInput('fwm-bp-fluid', 'forgeweave:steam', { v: 'id', ids: 'fluid' }))}
         ${field(t('fw.melting.bpAmount'), numInput('fwm-bp-amount', '20'))}
       </div>
       ${addonActions('fwm', 'fw.melting.generate')}
     `;
+    $('#fwm-bp-fluid').dataset.needs = '#fwm-bp-amount';
+    $('#fwm-bp-amount').dataset.needs = '#fwm-bp-fluid';
     bindExample('fwm-example', 'fwm-generate', () => {
       $('#fwm-id').value = 'mypack:molten_mythril';
       $('#fwm-in').value = 'c:ingots/mythril';
@@ -2035,7 +2285,7 @@ const FORGEWEAVE_SCREENS = {
 
   fwCasting: fwScreen('fwCasting', 'casting', 'fw.casting.accent', 'orange', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwc-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwc-id', t('fw.idPlaceholder'), { ids: '' }))}
       <div class="field-row">
         ${field(t('fw.casting.station'), addonSelect('fwc-station', [
           ['table', 'fw.casting.table'],
@@ -2045,13 +2295,13 @@ const FORGEWEAVE_SCREENS = {
       </div>
       ${tagInputField('fwc-cast-tag', 'fwc-cast', t('fw.casting.cast'), 'forgeweave:cast_pickaxe_head')}
       <div class="field-row">
-        ${field(t('fw.casting.fluid'), textInput('fwc-fluid', 'forgeweave:molten_iron', { v: 'id' }), t('fw.casting.fluidHint'))}
+        ${field(t('fw.casting.fluid'), textInput('fwc-fluid', 'forgeweave:molten_iron', { v: 'id', ids: 'fluid' }), t('fw.casting.fluidHint'))}
         ${field(t('fw.casting.time'), numInput('fwc-time', '40'))}
       </div>
       <div class="section-divider"></div>
       ${field(t('fw.casting.result'), textInput('fwc-result', 'forgeweave:pickaxe_head', { v: 'id' }))}
       <div class="field-row">
-        ${field(t('fw.casting.resultTags'), textInput('fwc-tags', 'c:ingots/lead', { v: 'idList' }), t('fw.casting.resultTagsHint'))}
+        ${field(t('fw.casting.resultTags'), textInput('fwc-tags', 'c:ingots/lead', { v: 'idList', ids: 'itemTag' }), t('fw.casting.resultTagsHint'))}
         ${field(t('fw.casting.prefer'), textInput('fwc-prefer', 'mekanism, create', { v: '' }), t('fw.casting.preferHint'))}
       </div>
       <div class="field-row">
@@ -2111,7 +2361,7 @@ const FORGEWEAVE_SCREENS = {
 
   fwAlloy: fwScreen('fwAlloy', 'alloy', 'fw.alloy.accent', 'orange', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwa-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwa-id', t('fw.idPlaceholder'), { ids: '' }))}
       <div class="section-divider"></div>
       <div class="subsection-title">${t('fw.alloy.inputs')}</div>
       <div id="fwa-inputs" class="output-rows"></div>
@@ -2120,7 +2370,7 @@ const FORGEWEAVE_SCREENS = {
       </div>
       <div class="section-divider"></div>
       <div class="field-row">
-        ${field(t('fw.alloy.resultFluid'), textInput('fwa-out-fluid', 'forgeweave:molten_brass', { v: 'id' }))}
+        ${field(t('fw.alloy.resultFluid'), textInput('fwa-out-fluid', 'forgeweave:molten_brass', { v: 'id', ids: 'fluid' }))}
         ${field(t('fw.alloy.resultAmount'), numInput('fwa-out-amount', '288'))}
       </div>
       ${field(t('fw.alloy.priority'), numInput('fwa-priority', '1', 'int'))}
@@ -2132,8 +2382,8 @@ const FORGEWEAVE_SCREENS = {
       row.className = 'fw-fluid-row output-row';
       row.dataset.rowId = uid();
       row.innerHTML = `
-        <input type="text" class="input mono fw-in-fluid" placeholder="forgeweave:molten_iron" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.fluid || '')}" aria-label="${escAttr(t('fw.fluid'))}">
-        <input type="text" inputmode="numeric" class="input mono fw-in-amount" placeholder="144" data-v="qty" value="${escAttr(defaults.amount || '')}" title="${escAttr(t('fw.mb'))}" aria-label="${escAttr(t('fw.mb'))}">
+        <input type="text" class="input mono fw-in-fluid" placeholder="forgeweave:molten_iron" data-v="id" data-ids="fluid" spellcheck="false" autocomplete="off" value="${escAttr(defaults.fluid || '')}" aria-label="${escAttr(t('fw.fluid'))}">
+        <input type="text" inputmode="numeric" class="input mono fw-in-amount" placeholder="144" data-v="qty" data-needs=".fw-in-fluid" value="${escAttr(defaults.amount || '')}" title="${escAttr(t('fw.mb'))}" aria-label="${escAttr(t('fw.mb'))}">
         ${fwRowDel()}
       `;
       row.insertBefore(moveControls(list, row), row.querySelector('.fw-row-del'));
@@ -2181,9 +2431,9 @@ const FORGEWEAVE_SCREENS = {
 
   fwFuel: fwScreen('fwFuel', 'fuel', 'fw.fuel.accent', 'orange', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwf-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwf-id', t('fw.idPlaceholder'), { ids: '' }))}
       <div class="field-row">
-        ${field(t('fw.fluid'), textInput('fwf-fluid', 'minecraft:lava', { v: 'id' }))}
+        ${field(t('fw.fluid'), textInput('fwf-fluid', 'minecraft:lava', { v: 'id', ids: 'fluid' }))}
         ${field(t('fw.mb'), numInput('fwf-amount', '50'))}
       </div>
       <div class="field-row">
@@ -2214,10 +2464,10 @@ const FORGEWEAVE_SCREENS = {
 
   fwEntityMelting: fwScreen('fwEntityMelting', 'entity', 'fw.entity.accent', 'orange', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwe-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwe-id', t('fw.idPlaceholder'), { ids: '' }))}
       ${field(t('fw.entity.entities'), textInput('fwe-entities', 'minecraft:blaze, minecraft:magma_cube', { v: 'idList' }), t('fw.entity.entitiesHint'))}
       <div class="field-row">
-        ${field(t('fw.fluid'), textInput('fwe-fluid', 'forgeweave:blazing_blood', { v: 'id' }))}
+        ${field(t('fw.fluid'), textInput('fwe-fluid', 'forgeweave:blazing_blood', { v: 'id', ids: 'fluid' }))}
         ${field(t('fw.mb'), numInput('fwe-amount', '20'))}
       </div>
       ${addonActions('fwe', 'fw.entity.generate')}
@@ -2240,13 +2490,13 @@ const FORGEWEAVE_SCREENS = {
 
   fwCoreTransform: fwScreen('fwCoreTransform', 'core', 'fw.core.accent', 'purple', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwct-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwct-id', t('fw.idPlaceholder'), { ids: '' }))}
       <div class="field-row">
-        ${field(t('fw.core.from'), textInput('fwct-from', 'forgeweave:end_core', { v: 'id' }))}
-        ${field(t('fw.core.to'), textInput('fwct-to', 'forgeweave:deep_core', { v: 'id' }))}
+        ${field(t('fw.core.from'), textInput('fwct-from', 'forgeweave:end_core', { v: 'id', ids: 'block' }))}
+        ${field(t('fw.core.to'), textInput('fwct-to', 'forgeweave:deep_core', { v: 'id', ids: 'block' }))}
       </div>
       <div class="field-row">
-        ${field(t('fw.fluid'), textInput('fwct-fluid', 'forgeweave:deep_blood', { v: 'id' }))}
+        ${field(t('fw.fluid'), textInput('fwct-fluid', 'forgeweave:deep_blood', { v: 'id', ids: 'fluid' }))}
         ${field(t('fw.mb'), numInput('fwct-amount', '2000'))}
       </div>
       ${addonActions('fwct', 'fw.core.generate', 'btn-purple')}
@@ -2271,9 +2521,9 @@ const FORGEWEAVE_SCREENS = {
 
   fwModifier: fwScreen('fwModifier', 'modifier', 'fw.modifier.accent', 'purple', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwmd-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwmd-id', t('fw.idPlaceholder'), { ids: '' }))}
       <div class="field-row">
-        ${field(t('fw.modifier.modifier'), textInput('fwmd-modifier', 'forgeweave:haste', { v: 'id' }))}
+        ${field(t('fw.modifier.modifier'), textInput('fwmd-modifier', 'forgeweave:haste', { v: 'id', ids: '' }))}
         ${field(t('fw.modifier.maxLevel'), numInput('fwmd-max-level', '1', 'qty'))}
       </div>
       <div class="section-divider"></div>
@@ -2300,7 +2550,7 @@ const FORGEWEAVE_SCREENS = {
           <input type="checkbox" class="fw-re-tag" ${defaults.tag ? 'checked' : ''}>
           <span class="tag-pill">#</span>
         </label>
-        <input type="text" class="input mono fw-re-ing" placeholder="minecraft:redstone" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.ingredient || '')}" aria-label="${escAttr(t('fw.ingredient'))}">
+        <input type="text" class="input mono fw-re-ing" placeholder="minecraft:redstone" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" value="${escAttr(defaults.ingredient || '')}" aria-label="${escAttr(t('fw.ingredient'))}">
         <input type="text" inputmode="numeric" class="input mono fw-re-units" placeholder="1" data-v="qty" value="${escAttr(defaults.units || '')}" title="${escAttr(t('fw.modifier.units'))}" aria-label="${escAttr(t('fw.modifier.units'))}">
         ${fwRowDel()}
       `;
@@ -2357,7 +2607,7 @@ const FORGEWEAVE_SCREENS = {
 
   fwEmbossing: fwScreen('fwEmbossing', 'embossing', 'fw.embossing.accent', 'purple', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwem-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwem-id', t('fw.idPlaceholder'), { ids: '' }))}
       <div class="section-divider"></div>
       <div class="subsection-title">${t('fw.embossing.reagents')}</div>
       <div id="fwem-reagents" class="output-rows"></div>
@@ -2376,7 +2626,7 @@ const FORGEWEAVE_SCREENS = {
           <input type="checkbox" class="fw-em-tag" ${defaults.tag ? 'checked' : ''}>
           <span class="tag-pill">#</span>
         </label>
-        <input type="text" class="input mono fw-em-ing" placeholder="minecraft:gold_block" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('fw.ingredient'))}">
+        <input type="text" class="input mono fw-em-ing" placeholder="minecraft:gold_block" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('fw.ingredient'))}">
         ${fwRowDel()}
       `;
       row.insertBefore(moveControls(list, row), row.querySelector('.fw-row-del'));
@@ -2414,7 +2664,7 @@ const FORGEWEAVE_SCREENS = {
 
   fwWorktable: fwScreen('fwWorktable', 'worktable', 'fw.worktable.accent', 'purple', (root) => {
     root.innerHTML = `
-      ${field(t('fw.id'), textInput('fwwt-id', t('fw.idPlaceholder')))}
+      ${field(t('fw.id'), textInput('fwwt-id', t('fw.idPlaceholder'), { ids: '' }))}
       ${field(t('fw.worktable.kind'), addonSelect('fwwt-kind', [
         ['remove', 'fw.worktable.kindRemove'],
         ['sort', 'fw.worktable.kindSort'],
@@ -2436,7 +2686,7 @@ const FORGEWEAVE_SCREENS = {
       row.className = 'fw-item-row output-row';
       row.dataset.rowId = uid();
       row.innerHTML = `
-        <input type="text" class="input mono fw-lo-item" placeholder="minecraft:sponge" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('fw.item'))}">
+        <input type="text" class="input mono fw-lo-item" placeholder="minecraft:sponge" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}" aria-label="${escAttr(t('fw.item'))}">
         ${fwRowDel()}
       `;
       row.insertBefore(moveControls(list, row), row.querySelector('.fw-row-del'));
@@ -2554,10 +2804,10 @@ function mekChemicalScreen(key, ns, method, prefix, example) {
       ${itemOutputField(prefix, example.out)}
       ${mekInputField(`${prefix}-input`, t('common.input'), example.input)}
       <div class="field-row">
-        ${tagInputField(`${prefix}-chemical-tag`, `${prefix}-chemical`, t('mek.chemical'), example.chemical, t('mek.chemicalTagHint'))}
+        ${tagInputField(`${prefix}-chemical-tag`, `${prefix}-chemical`, t('mek.chemical'), example.chemical, t('mek.chemicalTagHint'), 'chemical')}
         <div class="field narrow">
           <span class="field-label">${t('mek.chemicalAmount')}</span>
-          <input type="number" id="${prefix}-chemical-amount" class="input mono" min="1" data-v="qty" value="10">
+          <input type="number" id="${prefix}-chemical-amount" class="input mono" min="1" data-v="qty" data-needs="#${prefix}-chemical" value="10">
         </div>
       </div>
       <label class="check"><input type="checkbox" id="${prefix}-per-tick"><span class="check-label">${t('mek.perTick')}</span></label>
@@ -2654,7 +2904,7 @@ const MEKANISM_SCREENS = {
       ${itemOutputField(`${p}-secondary`, 'mekanism:sawdust', t('mek.secondaryOutput'))}
       <div class="field narrow">
         <span class="field-label">${t('mek.secondaryChance')}</span>
-        <input type="text" inputmode="decimal" id="${p}-chance" class="input mono" data-v="chance" value="0.25">
+        <input type="text" inputmode="decimal" id="${p}-chance" class="input mono" data-v="chance" data-needs="#${p}-secondary-out" value="0.25">
       </div>
       ${addonActions(p, 'mek.sawing.generate', 'btn-blue')}
     `;
@@ -2702,10 +2952,10 @@ const MEKANISM_SCREENS = {
 function mekChemicalOutputField(prefix, placeholder, label = t('mek.chemicalOutput'), amount = '1000') {
   return `
     <div class="field-row">
-      ${field(label, textInput(`${prefix}-out`, placeholder))}
+      ${field(label, textInput(`${prefix}-out`, placeholder, { ids: 'chemical' }))}
       <div class="field narrow">
         <span class="field-label">${t('mek.chemicalAmount')}</span>
-        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
+        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" data-needs="#${prefix}-out" value="${escAttr(amount)}">
       </div>
     </div>`;
 }
@@ -2713,10 +2963,10 @@ function mekChemicalOutputField(prefix, placeholder, label = t('mek.chemicalOutp
 function mekChemicalInputField(prefix, label, placeholder, amount = '100') {
   return `
     <div class="field-row">
-      ${tagInputField(`${prefix}-tag`, `${prefix}-in`, label, placeholder, t('mek.chemicalTagHint'))}
+      ${tagInputField(`${prefix}-tag`, `${prefix}-in`, label, placeholder, t('mek.chemicalTagHint'), 'chemical')}
       <div class="field narrow">
         <span class="field-label">${t('mek.chemicalAmount')}</span>
-        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
+        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" data-needs="#${prefix}-in" value="${escAttr(amount)}">
       </div>
     </div>`;
 }
@@ -2724,10 +2974,10 @@ function mekChemicalInputField(prefix, label, placeholder, amount = '100') {
 function mekFluidInputField(prefix, label, placeholder, amount = '1000') {
   return `
     <div class="field-row">
-      ${tagInputField(`${prefix}-tag`, `${prefix}-in`, label, placeholder, t('mek.fluidTagHint'))}
+      ${tagInputField(`${prefix}-tag`, `${prefix}-in`, label, placeholder, t('mek.fluidTagHint'), 'fluid')}
       <div class="field narrow">
         <span class="field-label">${t('mek.fluidAmount')}</span>
-        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
+        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" data-needs="#${prefix}-in" value="${escAttr(amount)}">
       </div>
     </div>`;
 }
@@ -2735,10 +2985,10 @@ function mekFluidInputField(prefix, label, placeholder, amount = '1000') {
 function mekFluidOutputField(prefix, label, placeholder, amount = '1000') {
   return `
     <div class="field-row">
-      ${field(label, textInput(`${prefix}-out`, placeholder))}
+      ${field(label, textInput(`${prefix}-out`, placeholder, { ids: 'fluid' }))}
       <div class="field narrow">
         <span class="field-label">${t('mek.fluidAmount')}</span>
-        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
+        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" data-needs="#${prefix}-out" value="${escAttr(amount)}">
       </div>
     </div>`;
 }
@@ -3071,6 +3321,60 @@ Object.assign(MEKANISM_SCREENS, {
       if (energy && energy !== '1') args.push(energy);
       mekGenerate('separating', args);
     });
+  }),
+
+  mekCentrifuging: addonScreen('mekCentrifuging', 'mek.centrifuging', 'mekanism.accent', 'common.mekanism', 'purple', (root) => {
+    const p = 'mek-centrifuging';
+    root.innerHTML = `
+      ${mekChemicalInputField(`${p}-chemical`, t('mek.chemical'), 'mekanism:uranium_hexafluoride', '1')}
+      ${mekChemicalOutputField(p, 'mekanism:fissile_fuel', t('mek.chemicalOutput'), '1')}
+      ${addonActions(p, 'mek.centrifuging.generate', 'btn-purple')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-chemical-in`).value = 'mekanism:uranium_hexafluoride';
+      $(`#${p}-chemical-amount`).value = '1';
+      $(`#${p}-chemical-tag`).checked = false;
+      $(`#${p}-out`).value = 'mekanism:fissile_fuel';
+      $(`#${p}-amount`).value = '1';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const chemical = $(`#${p}-chemical-in`).value.trim();
+      const chemicalAmount = $(`#${p}-chemical-amount`).value.trim();
+      const out = $(`#${p}-out`).value.trim();
+      const outAmount = $(`#${p}-amount`).value.trim();
+      if (!chemical || !chemicalAmount || !out || !outAmount) { showToast(t('common.errFields'), 'error'); return; }
+      mekGenerate('centrifuging', [
+        `'${esc(mekChemicalOutputValue(out, outAmount))}'`,
+        `'${esc(mekChemicalValue(chemical, $(`#${p}-chemical-tag`).checked, chemicalAmount))}'`
+      ]);
+    });
+  }),
+
+  mekEvaporating: addonScreen('mekEvaporating', 'mek.evaporating', 'mekanism.accent', 'common.mekanism', 'blue', (root) => {
+    const p = 'mek-evaporating';
+    root.innerHTML = `
+      ${mekFluidInputField(`${p}-fluid`, t('mek.fluidInput'), 'minecraft:water', '10')}
+      ${mekFluidOutputField(p, t('mek.fluidOutput'), 'mekanism:brine', '1')}
+      ${addonActions(p, 'mek.evaporating.generate', 'btn-blue')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-fluid-in`).value = 'minecraft:water';
+      $(`#${p}-fluid-amount`).value = '10';
+      $(`#${p}-fluid-tag`).checked = true;
+      $(`#${p}-out`).value = 'mekanism:brine';
+      $(`#${p}-amount`).value = '1';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const fluid = $(`#${p}-fluid-in`).value.trim();
+      const fluidAmount = $(`#${p}-fluid-amount`).value.trim();
+      const out = $(`#${p}-out`).value.trim();
+      const outAmount = $(`#${p}-amount`).value.trim();
+      if (!fluid || !fluidAmount || !out || !outAmount) { showToast(t('common.errFields'), 'error'); return; }
+      mekGenerate('evaporating', [
+        `'${esc(mekChemicalOutputValue(out, outAmount))}'`,
+        `'${esc(mekChemicalValue(fluid, $(`#${p}-fluid-tag`).checked, fluidAmount))}'`
+      ]);
+    });
   })
 });
 
@@ -3162,7 +3466,7 @@ const AE2_SCREENS = {
           ['explosion', 'ae2.explosion']
         ]))}
         <div id="${p}-fluid-field" style="flex:1;">
-          ${field(t('ae2.fluidTag'), textInput(`${p}-fluid`, 'minecraft:water'), t('ae2.fluidTagHint'))}
+          ${field(t('ae2.fluidTag'), textInput(`${p}-fluid`, 'minecraft:water', { ids: 'fluidTag' }), t('ae2.fluidTagHint'))}
         </div>
       </div>
       <div class="section-divider"></div>
@@ -3184,7 +3488,7 @@ const AE2_SCREENS = {
           <input type="checkbox" class="ae-tr-tag" ${isTag ? 'checked' : ''}>
           <span class="tag-pill">#</span>
         </label>
-        <input type="text" class="input mono ae-tr-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+        <input type="text" class="input mono ae-tr-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" data-ids="item" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
         <button type="button" class="btn-icon ae-tr-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.delIngredient'))}">&times;</button>
       `;
       row.insertBefore(moveControls(list, row), row.querySelector('.ae-tr-del'));
@@ -3243,11 +3547,11 @@ const AE2_SCREENS = {
         ${field(t('ae2.inputType'), addonSelect(`${p}-in-type`, [['block', 'ae2.block'], ['fluid', 'ae2.fluid']]))}
         ${field(t('ae2.outputType'), addonSelect(`${p}-out-type`, [['block', 'ae2.block'], ['fluid', 'ae2.fluid'], ['drops', 'ae2.drops']]))}
       </div>
-      ${field(t('ae2.inputId'), textInput(`${p}-in`, 'minecraft:cobblestone'))}
+      ${field(t('ae2.inputId'), textInput(`${p}-in`, 'minecraft:cobblestone', { ids: 'block' }))}
       <div class="field-row">
         <div class="field" style="flex:1;">
           <span class="field-label" id="${p}-out-label">${t('ae2.outputId')}</span>
-          <input type="text" id="${p}-out" class="input mono" placeholder="minecraft:stone" data-v="id" spellcheck="false" autocomplete="off">
+          <input type="text" id="${p}-out" class="input mono" placeholder="minecraft:stone" data-v="id" data-ids="block" spellcheck="false" autocomplete="off">
         </div>
         <div class="field narrow" id="${p}-qty-field" hidden>
           <span class="field-label">${t('common.qty')}</span>
@@ -3258,13 +3562,17 @@ const AE2_SCREENS = {
     `;
     $(`#${p}-in-type`).classList.add('js-sync-visibility');
     $(`#${p}-out-type`).classList.add('js-sync-visibility');
-    function syncOutputType() {
-      const drops = $(`#${p}-out-type`).value === 'drops';
+    function syncTypes() {
+      const type = $(`#${p}-out-type`).value;
+      const drops = type === 'drops';
+      $(`#${p}-in`).dataset.ids = $(`#${p}-in-type`).value;
+      $(`#${p}-out`).dataset.ids = drops ? 'item' : type;
       $(`#${p}-qty-field`).hidden = !drops;
       $(`#${p}-out-label`).textContent = drops ? t('ae2.dropItem') : t('ae2.outputId');
     }
-    $(`#${p}-out-type`).addEventListener('change', syncOutputType);
-    syncOutputType();
+    $(`#${p}-in-type`).addEventListener('change', syncTypes);
+    $(`#${p}-out-type`).addEventListener('change', syncTypes);
+    syncTypes();
     bindExample(`${p}-example`, `${p}-generate`, () => {
       $(`#${p}-mode`).value = 'heat';
       $(`#${p}-in-type`).value = 'block';
@@ -3272,7 +3580,7 @@ const AE2_SCREENS = {
       $(`#${p}-in`).value = 'minecraft:cobblestone';
       $(`#${p}-out`).value = 'minecraft:stone';
       $(`#${p}-out-qty`).value = '1';
-      syncOutputType();
+      syncTypes();
     });
     $(`#${p}-generate`).addEventListener('click', () => {
       const input = $(`#${p}-in`).value.trim();
@@ -3316,6 +3624,52 @@ const AE2_SCREENS = {
     });
   })
 };
+
+/* ------------------------------------------------------------------ */
+/* Recipe filters (remove / replaceInput / replaceOutput)             */
+/* ------------------------------------------------------------------ */
+const RECIPE_FILTER_FIELDS = ['id', 'output', 'input', 'type', 'mod'];
+
+function recipeFilterFields(prefix) {
+  return `
+    <div class="field">${field(t('remove.id'), textInput(`${prefix}-id`, 'mod:recipe_id', { mono: true, ids: 'recipe' }), t('remove.example'))}</div>
+    ${tagInputField(`${prefix}-output-tag`, `${prefix}-output`, t('filter.output'), 'minecraft:iron_ingot', t('filter.tagHint'))}
+    ${tagInputField(`${prefix}-input-tag`, `${prefix}-input`, t('filter.input'), 'minecraft:raw_iron', t('filter.tagHint'))}
+    <div class="field">${field(t('filter.type'), textInput(`${prefix}-type`, 'minecraft:smelting', { ids: '' }), t('filter.typeHint'))}</div>
+    <div class="field">${field(t('filter.mod'), textInput(`${prefix}-mod`, 'create', { v: 'modId' }), t('filter.modHint'))}</div>`;
+}
+
+/* A leading # typed in the field counts as a tag, same as the checkbox. */
+function itemOrTag(value, tag) {
+  const raw = String(value || '').trim();
+  const id = raw.replace(/^#/, '');
+  return id && (tag || raw !== id) ? `#${id}` : id;
+}
+
+/* KubeJS combines the keys of one filter object with AND. */
+function readRecipeFilter(prefix) {
+  const val = name => $(`#${prefix}-${name}`).value.trim();
+  const tagged = name => itemOrTag(val(name), $(`#${prefix}-${name}-tag`).checked);
+  const all = { id: val('id'), output: tagged('output'), input: tagged('input'), type: val('type').replace(/^#/, ''), mod: val('mod') };
+  return Object.fromEntries(Object.entries(all).filter(([, value]) => value));
+}
+
+function setRecipeFilter(prefix, values = {}) {
+  RECIPE_FILTER_FIELDS.forEach(name => { $(`#${prefix}-${name}`).value = values[name] || ''; });
+  $(`#${prefix}-output-tag`).checked = false;
+  $(`#${prefix}-input-tag`).checked = false;
+}
+
+/* Create sets the shaped pattern limit to 9x9; one symbol per slot covers any recipe. */
+const MC_MAX = 9;
+const MC_SYMBOLS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!$%&*+-/:;<=>?@^_~|';
+
+/* The key field a crafting slot refers to, or null for an empty slot. */
+function slotKeyInput(cell) {
+  const symbol = cell.textContent.trim();
+  if (!symbol) return null;
+  return $(cell.closest('#mc-grid') ? `#mc-key-${MC_SYMBOLS.indexOf(symbol)}` : `#sh-key-${symbol}`);
+}
 
 const SCREENS = {
   ...FORGEWEAVE_SCREENS,
@@ -3422,7 +3776,7 @@ const SCREENS = {
               <input type="checkbox" id="sh-tag-${k}" ${entry.tag ? 'checked' : ''}>
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="sh-key-${k}" class="input mono" placeholder="mod:item_id" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(entry.value)}">
+            <input type="text" id="sh-key-${k}" class="input mono" placeholder="mod:item_id" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" value="${escAttr(entry.value)}">
           </div>`;
         }).join('');
       }
@@ -3496,7 +3850,7 @@ const SCREENS = {
             <input type="checkbox" class="sl-tag" ${isTag ? 'checked' : ''}>
             <span class="tag-pill">#</span>
           </label>
-          <input type="text" class="input mono sl-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+          <input type="text" class="input mono sl-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" data-ids="item" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
           <button type="button" class="btn-icon sl-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.delIngredient'))}">&times;</button>
         `;
         row.insertBefore(moveControls(shapelessList, row), row.querySelector('.sl-del'));
@@ -3564,6 +3918,7 @@ const SCREENS = {
         if (typeSelect.value === 'shapeless') {
           $('#sh-out').value = 'minecraft:crafting_table';
           $('#sh-qty').value = '1';
+          while (shapelessList.children.length < 2) addShapelessIng();
           const rows = $$('.ing-row', shapelessList);
           rows[0].querySelector('.sl-val').value = 'minecraft:oak_planks';
           rows[0].querySelector('.sl-tag').checked = false;
@@ -3629,7 +3984,7 @@ const SCREENS = {
             <input type="checkbox" class="sl-tag" ${isTag ? 'checked' : ''}>
             <span class="tag-pill">#</span>
           </label>
-          <input type="text" class="input mono sl-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+          <input type="text" class="input mono sl-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" data-ids="item" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
           <button type="button" class="btn-icon sl-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.delIngredient'))}">&times;</button>
         `;
         row.insertBefore(moveControls(list, row), row.querySelector('.sl-del'));
@@ -3661,6 +4016,7 @@ const SCREENS = {
       bindExample('sl-example', 'sl-generate', () => {
         $('#sl-out').value = 'minecraft:crafting_table';
         $('#sl-qty').value = '1';
+        while (list.children.length < 2) addIng();
         const rows = $$('.ing-row', list);
         rows[0].querySelector('.sl-val').value = 'minecraft:oak_planks';
         rows[0].querySelector('.sl-tag').checked = false;
@@ -3678,7 +4034,7 @@ const SCREENS = {
     accent: 'orange',
     render(root) {
       root.innerHTML = `
-        ${field(t('furnace.in'), textInput('fu-in', 'minecraft:raw_iron'))}
+        ${field(t('furnace.in'), textInput('fu-in', 'minecraft:raw_iron', { ids: 'item|tag' }))}
         ${field(t('furnace.out'), textInput('fu-out', 'minecraft:iron_ingot'))}
         <div class="actions">
           <button type="button" class="btn btn-primary btn-orange" id="fu-generate">${t('furnace.generate')}</button>
@@ -3723,7 +4079,7 @@ const SCREENS = {
               <input type="checkbox" id="bl-tag">
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="bl-in" class="input mono" placeholder="minecraft:raw_iron" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+            <input type="text" id="bl-in" class="input mono" placeholder="minecraft:raw_iron" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" style="flex:1;">
           </div>
           <span class="field-hint">${t('common.inputTagHint')}</span>
         </div>
@@ -3776,7 +4132,7 @@ const SCREENS = {
               <input type="checkbox" id="st-tag">
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="st-in" class="input mono" placeholder="minecraft:stone_bricks" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+            <input type="text" id="st-in" class="input mono" placeholder="minecraft:stone_bricks" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" style="flex:1;">
           </div>
           <span class="field-hint">${t('common.inputTagHint')}</span>
         </div>
@@ -3822,9 +4178,9 @@ const SCREENS = {
     render(root) {
       root.innerHTML = `
         ${field(t('smithing.out'), textInput('sm-out', 'minecraft:netherite_pickaxe'))}
-        ${field(t('smithing.template'), textInput('sm-template', 'minecraft:netherite_upgrade_smithing_template'))}
-        ${field(t('smithing.base'), textInput('sm-base', 'minecraft:diamond_pickaxe'))}
-        ${field(t('smithing.addition'), textInput('sm-addition', 'minecraft:netherite_ingot'))}
+        ${field(t('smithing.template'), textInput('sm-template', 'minecraft:netherite_upgrade_smithing_template', { ids: 'item|tag' }))}
+        ${field(t('smithing.base'), textInput('sm-base', 'minecraft:diamond_pickaxe', { ids: 'item|tag' }))}
+        ${field(t('smithing.addition'), textInput('sm-addition', 'minecraft:netherite_ingot', { ids: 'item|tag' }))}
 
         <div class="actions">
           <button type="button" class="btn btn-primary btn-orange" id="sm-generate">${t('smithing.generate')}</button>
@@ -3848,6 +4204,194 @@ const SCREENS = {
       });
     }
   },
+  mechanicalCrafting: addonScreen('mechanicalCrafting', 'mechanicalCrafting', 'mechanicalCrafting.accent', 'common.create', 'green', (root, preserved) => {
+    const sizeSelect = id => `<select id="${id}" class="select">${Array.from({ length: MC_MAX }, (_, i) => `<option value="${i + 1}"${i === 4 ? ' selected' : ''}>${i + 1}</option>`).join('')}</select>`;
+    root.innerHTML = `
+      ${itemOutputField('mc', 'create:crushing_wheel', t('shaped.out'))}
+      <div class="field-row mech-size">
+        ${field(t('mechanicalCrafting.width'), sizeSelect('mc-width'))}
+        ${field(t('mechanicalCrafting.height'), sizeSelect('mc-height'))}
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="mech-layout" id="mc-layout">
+        <div class="grid-wrap">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;">
+            <span class="grid-label" style="margin-bottom:0;">${t('mechanicalCrafting.grid')}</span>
+            <button type="button" class="btn-ghost btn-sm" id="mc-clear">${t('shaped.clear')}</button>
+          </div>
+          <div class="craft-grid mech-grid" id="mc-grid"></div>
+          <span class="field-hint">${t('mechanicalCrafting.gridHint')}</span>
+          <p class="mech-outside" id="mc-outside" role="status" hidden></p>
+          <input type="hidden" id="mc-cells" class="js-sync-visibility">
+          <input type="hidden" id="mc-key-count">
+        </div>
+        <div class="keys-wrap">
+          <span class="grid-label">${t('shaped.keys')}</span>
+          <div class="key-list" id="mc-keys"></div>
+          <div class="list-toolbar">
+            <button type="button" class="btn btn-secondary" id="mc-add-key">${t('common.addIngredient')}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:18px;">
+        <label class="check">
+          <input type="checkbox" id="mc-mirrored" checked>
+          <span class="check-label">${t('mechanicalCrafting.mirrored')}</span>
+        </label>
+        <span class="field-hint">${t('mechanicalCrafting.mirroredHint')}</span>
+      </div>
+      ${addonActions('mc', 'mechanicalCrafting.generate', 'btn-green')}
+    `;
+
+    // The full 9x9 grid lives in #mc-cells, so shrinking only hides slots and drafts/history keep them.
+    const cellsInput = $('#mc-cells');
+    const countInput = $('#mc-key-count');
+    const gridEl = $('#mc-grid');
+    const keysEl = $('#mc-keys');
+    let activeKey = 0;
+
+    const readCells = () => cellsInput.value.padEnd(MC_MAX * MC_MAX).split('');
+    const writeCells = cells => { cellsInput.value = cells.join(''); };
+    const packRows = rows => rows.map(row => row.padEnd(MC_MAX)).join('');
+    const visibleRows = () => {
+      const all = readCells().join('');
+      const width = Number($('#mc-width').value);
+      return Array.from({ length: Number($('#mc-height').value) }, (_, r) => all.slice(r * MC_MAX, r * MC_MAX + width));
+    };
+
+    function setActiveKey(index) {
+      activeKey = index;
+      $$('.key-badge', keysEl).forEach((badge, i) => {
+        badge.classList.toggle('active', i === index);
+        badge.setAttribute('aria-pressed', String(i === index));
+      });
+    }
+
+    function addKeyRow() {
+      const index = keysEl.children.length;
+      if (index >= MC_SYMBOLS.length) return;
+      const symbol = escAttr(MC_SYMBOLS[index]);
+      const pick = escAttr(t('mechanicalCrafting.pick', { key: MC_SYMBOLS[index] }));
+      const row = document.createElement('div');
+      row.className = 'key-row';
+      row.innerHTML = `
+        <button type="button" class="key-badge dim" title="${pick}" aria-label="${pick}" aria-pressed="false">${symbol}</button>
+        <label class="check" title="${escAttr(t('common.tagTitle'))}">
+          <input type="checkbox" id="mc-tag-${index}">
+          <span class="tag-pill">#</span>
+        </label>
+        ${textInput(`mc-key-${index}`, 'mod:item_id')}`;
+      row.querySelector('.key-badge').addEventListener('click', () => setActiveKey(index));
+      row.querySelector(`#mc-key-${index}`).addEventListener('focus', () => setActiveKey(index));
+      keysEl.appendChild(row);
+      countInput.value = String(index + 1);
+      $('#mc-add-key').hidden = index + 1 >= MC_SYMBOLS.length;
+    }
+
+    function paintCell(btn, symbol) {
+      const slot = t('shaped.slot', { r: Number(btn.dataset.r) + 1, c: Number(btn.dataset.c) + 1 });
+      btn.textContent = symbol;
+      btn.classList.toggle('filled', symbol !== ' ');
+      btn.setAttribute('aria-label', symbol === ' ' ? slot : `${slot}: ${symbol}`);
+    }
+
+    function syncUsage() {
+      const visible = visibleRows().join('').replace(/ /g, '');
+      const outside = readCells().join('').replace(/ /g, '').length - visible.length;
+      $$('.key-badge', keysEl).forEach((badge, i) => badge.classList.toggle('dim', !visible.includes(MC_SYMBOLS[i])));
+      $('#mc-outside').textContent = outside ? t('mechanicalCrafting.outside', { n: outside }) : '';
+      $('#mc-outside').hidden = !outside;
+    }
+
+    function syncGrid() {
+      const rows = visibleRows();
+      $('#mc-layout').setAttribute('style', `--mc-cols:${rows[0].length}`);
+      gridEl.innerHTML = rows.map((row, r) => row.split('').map((_, c) => `<button type="button" class="grid-cell" data-r="${r}" data-c="${c}"></button>`).join('')).join('');
+      $$('.grid-cell', gridEl).forEach(btn => paintCell(btn, rows[btn.dataset.r][btn.dataset.c]));
+      syncUsage();
+    }
+
+    function setCell(btn, pickSymbol) {
+      const cells = readCells();
+      const index = Number(btn.dataset.r) * MC_MAX + Number(btn.dataset.c);
+      cells[index] = pickSymbol(cells[index]);
+      writeCells(cells);
+      paintCell(btn, cells[index]);
+      syncUsage();
+    }
+
+    const savedKeys = Math.min(Number(preserved?.fields?.['#mc-key-count']) || 4, MC_SYMBOLS.length);
+    for (let i = 0; i < savedKeys; i++) addKeyRow();
+    setActiveKey(0);
+    syncGrid();
+
+    $('#mc-width').addEventListener('change', syncGrid);
+    $('#mc-height').addEventListener('change', syncGrid);
+    cellsInput.addEventListener('change', syncGrid);
+    $('#mc-add-key').addEventListener('click', () => {
+      addKeyRow();
+      setActiveKey(keysEl.children.length - 1);
+      syncUsage();
+    });
+    $('#mc-clear').addEventListener('click', () => {
+      cellsInput.value = '';
+      syncGrid();
+    });
+    gridEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.grid-cell');
+      const symbol = MC_SYMBOLS[activeKey];
+      if (btn) setCell(btn, current => (current === symbol ? ' ' : symbol));
+    });
+    gridEl.addEventListener('contextmenu', (e) => {
+      const btn = e.target.closest('.grid-cell');
+      if (!btn) return;
+      e.preventDefault();
+      setCell(btn, () => ' ');
+    });
+
+    $('#mc-generate').addEventListener('click', () => {
+      const out = $('#mc-out').value.trim();
+      const qty = $('#mc-out-qty').value.trim() || '1';
+      if (!out) { showToast(t('shaped.errOut'), 'error'); $('#mc-out').focus(); return; }
+      const rows = visibleRows();
+      const used = MC_SYMBOLS.split('').filter(symbol => rows.some(row => row.includes(symbol)));
+      if (!used.length) { showToast(t('mechanicalCrafting.errGrid'), 'error'); return; }
+      const pairs = [];
+      const missing = [];
+      used.forEach(symbol => {
+        const index = MC_SYMBOLS.indexOf(symbol);
+        const raw = ($(`#mc-key-${index}`)?.value || '').trim();
+        const id = raw.replace(/^#/, '');
+        const tag = raw.startsWith('#') || $(`#mc-tag-${index}`)?.checked ? '#' : '';
+        if (id) pairs.push(`      ${jsKey(symbol)}: '${tag}${esc(id)}'`);
+        else missing.push(symbol);
+      });
+      if (missing.length) {
+        showToast(t('shaped.errKeys', { keys: missing.join(', ') }), 'error');
+        $(`#mc-key-${MC_SYMBOLS.indexOf(missing[0])}`)?.focus();
+        return;
+      }
+      const pattern = rows.map(row => `      '${esc(row)}'`).join(',\n');
+      const mirrored = $('#mc-mirrored').checked ? '' : '.acceptMirrored(false)';
+      generateAndCopy(`  event.recipes.create.mechanical_crafting(\n    Item.of('${esc(out)}', ${qty}),\n    [\n${pattern}\n    ],\n    {\n${pairs.join(',\n')}\n    }\n  )${mirrored}`);
+    });
+    bindExample('mc-example', 'mc-generate', () => {
+      $('#mc-out').value = 'create:crushing_wheel';
+      $('#mc-out-qty').value = '2';
+      $('#mc-width').value = '5';
+      $('#mc-height').value = '5';
+      $('#mc-mirrored').checked = false;
+      [['create:andesite_alloy', false], ['minecraft:planks', true], ['c:stones', true]].forEach(([id, tag], i) => {
+        $(`#mc-key-${i}`).value = id;
+        $(`#mc-tag-${i}`).checked = tag;
+      });
+      cellsInput.value = packRows([' AAA ', 'AABAA', 'ABCBA', 'AABAA', ' AAA ']);
+      syncGrid();
+    });
+  }),
   mixer: {
     label: 'mixer.label',
     title: 'mixer.title',
@@ -3894,7 +4438,7 @@ const SCREENS = {
             <input type="checkbox" class="mx-tag" ${isTag ? 'checked' : ''}>
             <span class="tag-pill">#</span>
           </label>
-          <input type="text" class="input mono mx-val" placeholder="${escAttr(t('mixer.placeholder'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+          <input type="text" class="input mono mx-val" placeholder="${escAttr(t('mixer.placeholder'))}" data-v="id" data-ids="item" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
           <button type="button" class="btn-icon mx-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('mixer.delAria'))}">&times;</button>
         `;
         row.insertBefore(moveControls(list, row), row.querySelector('.mx-del'));
@@ -3927,6 +4471,7 @@ const SCREENS = {
       bindExample('mx-example', 'mx-generate', () => {
         $('#mx-out').value = 'create:andesite_alloy';
         $('#mx-heat').value = 'none';
+        while (list.children.length < 2) addIng();
         const rows = $$('.ing-row', list);
         rows[0].querySelector('.mx-val').value = 'minecraft:andesite';
         rows[0].querySelector('.mx-tag').checked = false;
@@ -3989,7 +4534,7 @@ const SCREENS = {
             <input type="checkbox" class="cp-tag" ${isTag ? 'checked' : ''}>
             <span class="tag-pill">#</span>
           </label>
-          <input type="text" class="input mono cp-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+          <input type="text" class="input mono cp-val" placeholder="${escAttr(t('common.itemOrTag'))}" data-v="id" data-ids="item" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
           <button type="button" class="btn-icon cp-del" title="${escAttr(t('common.remove'))}" aria-label="${escAttr(t('common.delIngredient'))}">&times;</button>
         `;
         row.insertBefore(moveControls(list, row), row.querySelector('.cp-del'));
@@ -4024,6 +4569,7 @@ const SCREENS = {
         $('#cp-out').value = 'create:brass_ingot';
         $('#cp-qty').value = '1';
         $('#cp-heat').value = 'heated';
+        while (list.children.length < 2) addIng();
         const rows = $$('.ing-row', list);
         rows[0].querySelector('.cp-val').value = 'minecraft:copper_ingot';
         rows[0].querySelector('.cp-tag').checked = false;
@@ -4048,7 +4594,7 @@ const SCREENS = {
               <input type="checkbox" id="cr-tag">
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="cr-in" class="input mono" placeholder="minecraft:raw_iron" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+            <input type="text" id="cr-in" class="input mono" placeholder="minecraft:raw_iron" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" style="flex:1;">
           </div>
           <span class="field-hint">${t('crusher.tagHint')}</span>
         </div>
@@ -4093,7 +4639,7 @@ const SCREENS = {
           <div class="field-row">
             <label class="field" style="flex:1; min-width:140px; margin-bottom:0;">
               <span class="field-label">${t('common.item')}</span>
-              <input type="text" class="input mono cr-item" placeholder="${isPrimary ? 'create:crushed_raw_iron' : 'minecraft:cobblestone'}" data-v="id" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}">
+              <input type="text" class="input mono cr-item" placeholder="${isPrimary ? 'create:crushed_raw_iron' : 'minecraft:cobblestone'}" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" value="${escAttr(defaults.item || '')}">
             </label>
             <div class="field narrow" style="margin-bottom:0;">
               <label class="field" style="margin-bottom:0;"><span class="field-label">${t('common.qty')}</span><input type="number" class="input mono cr-qty" min="1" data-v="qty" value="${escAttr(defaults.qty || '1')}"></label>
@@ -4198,7 +4744,7 @@ const SCREENS = {
               <input type="checkbox" id="ct-tag">
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="ct-in" class="input mono" placeholder="minecraft:iron_block" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+            <input type="text" id="ct-in" class="input mono" placeholder="minecraft:iron_block" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" style="flex:1;">
           </div>
           <span class="field-hint">${t('common.inputTagHint')}</span>
         </div>
@@ -4252,13 +4798,13 @@ const SCREENS = {
             </label>
           </div>
         </div>
-        ${field(t('common.input'), textInput('fl-in', 'minecraft:bucket'))}
+        ${field(t('common.input'), textInput('fl-in', 'minecraft:bucket', { ids: 'item|tag' }))}
         <div class="field-row">
-          ${field(t('filling.fluid'), textInput('fl-fluid', 'minecraft:water'))}
+          ${field(t('filling.fluid'), textInput('fl-fluid', 'minecraft:water', { ids: 'fluid' }))}
           <div class="field narrow">
             <label class="field">
               <span class="field-label">${t('filling.mb')}</span>
-              <input type="number" id="fl-mb" class="input mono" min="1" data-v="amount" value="1000">
+              <input type="number" id="fl-mb" class="input mono" min="1" data-v="amount" data-needs="#fl-fluid" value="1000">
             </label>
           </div>
         </div>
@@ -4287,6 +4833,46 @@ const SCREENS = {
       });
     }
   },
+  emptying: addonScreen('emptying', 'emptying', 'emptying.accent', 'common.create', 'blue', (root) => {
+    root.innerHTML = `
+      ${tagInputField('em-tag', 'em-in', t('emptying.in'), 'minecraft:honey_bottle')}
+      <div class="field-row">
+        ${field(t('emptying.fluid'), textInput('em-fluid', 'create:honey', { ids: 'fluid' }))}
+        <div class="field narrow">
+          <label class="field">
+            <span class="field-label">${t('filling.mb')}</span>
+            <input type="number" id="em-mb" class="input mono" min="1" data-v="qty" data-needs="#em-fluid" value="250">
+          </label>
+        </div>
+      </div>
+      <span class="field-hint" style="margin-bottom:18px;">${t('emptying.mbHint')}</span>
+      ${itemOutputField('em', 'minecraft:glass_bottle', t('emptying.out'))}
+      ${addonActions('em', 'emptying.generate', 'btn-blue')}
+    `;
+    bindExample('em-example', 'em-generate', () => {
+      $('#em-in').value = 'minecraft:honey_bottle';
+      $('#em-tag').checked = false;
+      $('#em-fluid').value = 'create:honey';
+      $('#em-mb').value = '250';
+      $('#em-out').value = 'minecraft:glass_bottle';
+      $('#em-out-qty').value = '1';
+    });
+    $('#em-generate').addEventListener('click', () => {
+      const input = $('#em-in').value.trim();
+      const fluid = $('#em-fluid').value.trim();
+      const amount = $('#em-mb').value.trim();
+      const out = $('#em-out').value.trim();
+      const qty = Number($('#em-out-qty').value.trim() || '1');
+      if (!input || !fluid || !amount) { showToast(t('emptying.err'), 'error'); return; }
+      const results = [{ id: fluid, amount: Number(amount) }];
+      if (out) results.unshift(qty > 1 ? { id: out, count: qty } : { id: out });
+      customRecipeGenerate({
+        type: 'create:emptying',
+        ingredients: [jsonIngredient(input, input.startsWith('#') || $('#em-tag').checked)],
+        results
+      });
+    });
+  }),
   sandpaper: {
     label: 'sandpaper.label',
     title: 'sandpaper.title',
@@ -4296,7 +4882,7 @@ const SCREENS = {
     accent: 'purple',
     render(root) {
       root.innerHTML = `
-        ${field(t('common.input'), textInput('sd-in', 'create:rose_quartz'))}
+        ${field(t('common.input'), textInput('sd-in', 'create:rose_quartz', { ids: 'item|tag' }))}
         ${field(t('common.output'), textInput('sd-out', 'create:polished_rose_quartz'))}
 
         <div class="actions">
@@ -4326,8 +4912,8 @@ const SCREENS = {
     accent: 'green',
     render(root) {
       root.innerHTML = `
-        ${field(t('itemApplication.base'), textInput('ia-in', 'minecraft:stripped_oak_log'))}
-        ${field(t('itemApplication.tool'), textInput('ia-tool', 'create:andesite_alloy'))}
+        ${field(t('itemApplication.base'), textInput('ia-in', 'minecraft:stripped_oak_log', { ids: 'item|tag' }))}
+        ${field(t('itemApplication.tool'), textInput('ia-tool', 'create:andesite_alloy', { ids: 'item|tag' }))}
         ${field(t('itemApplication.out'), textInput('ia-out', 'create:andesite_casing'))}
 
         <div class="actions">
@@ -4359,8 +4945,8 @@ const SCREENS = {
     accent: 'orange',
     render(root) {
       root.innerHTML = `
-        ${field(t('deployer.in'), textInput('dp-in', 'minecraft:iron_ingot'))}
-        ${field(t('deployer.tool'), textInput('dp-tool', 'create:sand_paper'))}
+        ${field(t('deployer.in'), textInput('dp-in', 'minecraft:iron_ingot', { ids: 'item|tag' }))}
+        ${field(t('deployer.tool'), textInput('dp-tool', 'create:sand_paper', { ids: 'item|tag' }))}
         ${field(t('deployer.out'), textInput('dp-out', 'create:polished_rose_quartz'))}
 
         <div class="field" style="margin-top: 6px;">
@@ -4410,7 +4996,7 @@ const SCREENS = {
               <input type="checkbox" id="pr-tag">
               <span class="tag-pill">#</span>
             </label>
-            <input type="text" id="pr-in" class="input mono" placeholder="minecraft:iron_ingot" data-v="id" spellcheck="false" autocomplete="off" style="flex:1;">
+            <input type="text" id="pr-in" class="input mono" placeholder="minecraft:iron_ingot" data-v="id" data-ids="item" spellcheck="false" autocomplete="off" style="flex:1;">
           </div>
           <span class="field-hint">${t('pressing.tagHint')}</span>
         </div>
@@ -4448,7 +5034,7 @@ const SCREENS = {
         ${field(t('sequenced.out'), textInput('sq-out', 'create:precision_mechanism'))}
         ${field(t('sequenced.trans'), textInput('sq-trans', 'create:incomplete_precision_mechanism'))}
         <div class="field-row">
-          ${field(t('sequenced.in'), textInput('sq-in', 'create:golden_sheet'))}
+          ${field(t('sequenced.in'), textInput('sq-in', 'create:golden_sheet', { ids: 'item|tag' }))}
           <div class="field narrow">
             <label class="field">
               <span class="field-label">${t('sequenced.loops')}</span>
@@ -4521,9 +5107,9 @@ const SCREENS = {
             <option value="Energizing"${type==='Energizing'?' selected':''}>Energizing</option>
           </select>
           <div class="step-value-wrap">
-            <input type="text" class="input mono sq-val" placeholder="${escAttr(t('sequenced.stepPlaceholder'))}" data-v="id" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
+            <input type="text" class="input mono sq-val" placeholder="${escAttr(t('sequenced.stepPlaceholder'))}" data-v="id" data-ids="item|tag" value="${escAttr(value)}" spellcheck="false" autocomplete="off">
             <label class="sq-amount"${type === 'Filling' ? '' : ' hidden'}>
-              <input type="number" class="input mono sq-mb" min="1" data-v="amount" value="250" aria-label="mB">
+              <input type="number" class="input mono sq-mb" min="1" data-v="amount" data-needs=".sq-val" value="250" aria-label="mB">
               <span>mB</span>
             </label>
           </div>
@@ -4539,7 +5125,9 @@ const SCREENS = {
           if (kind === 'Filling' || kind === 'Deploying') valInput.dataset.v = 'id';
           else if (kind === 'Energizing') valInput.dataset.v = 'amount';
           else delete valInput.dataset.v;
-          valInput.classList.remove('input-error');
+          if (kind === 'Filling') valInput.dataset.ids = 'fluid';
+          else if (kind === 'Deploying') valInput.dataset.ids = 'item|tag';
+          else delete valInput.dataset.ids;
         }
         typeSelect.addEventListener('change', () => { amount.hidden = typeSelect.value !== 'Filling'; syncStepValidation(); });
         syncStepValidation();
@@ -4623,7 +5211,7 @@ const SCREENS = {
     accent: 'red',
     render(root) {
       root.innerHTML = `
-        ${field(t('remove.id'), textInput('rm-id', 'mod:recipe_id', { mono: true }), t('remove.example'))}
+        ${recipeFilterFields('rm')}
         <div class="inline-note" style="margin-top:4px;">
           ${t('remove.note')}
         </div>
@@ -4634,12 +5222,70 @@ const SCREENS = {
         </div>
       `;
       $('#rm-generate').addEventListener('click', () => {
-        const id = $('#rm-id').value.trim();
-        if (!id) { showToast(t('remove.err'), 'error'); $('#rm-id').focus(); return; }
-        generateAndCopy(`  event.remove({ id: '${esc(id)}' })`);
+        const filter = readRecipeFilter('rm');
+        if (!Object.keys(filter).length) { showToast(t('remove.err'), 'error'); $('#rm-id').focus(); return; }
+        generateAndCopy(`  event.remove(${jsLiteral(filter, 1)})`);
       });
       bindExample('rm-example', 'rm-generate', () => {
-        $('#rm-id').value = 'minecraft:iron_ingot_from_blasting';
+        setRecipeFilter('rm', { id: 'minecraft:iron_ingot_from_blasting' });
+      });
+    }
+  },
+
+  replace: {
+    label: 'nav.replace.label',
+    title: 'replace.title',
+    accentWord: '',
+    desc: 'replace.desc',
+    badge: 'remove.badge',
+    accent: 'blue',
+    render(root) {
+      root.innerHTML = `
+        <div class="field">${field(t('replace.mode'), addonSelect('rp-mode', [
+          ['input', 'replace.modeInput'],
+          ['output', 'replace.modeOutput']
+        ]))}</div>
+        ${tagInputField('rp-find-tag', 'rp-find', t('replace.find'), 'minecraft:stick', '<span id="rp-find-hint"></span>')}
+        ${tagInputField('rp-with-tag', 'rp-with', t('replace.with'), 'c:rods/wooden', '<span id="rp-with-hint"></span>')}
+        <div class="section-divider"></div>
+        <div class="subsection-title">${t('replace.filters')}</div>
+        <div class="inline-note warning" id="rp-warning" role="status" style="margin-bottom:18px;">${t('replace.warning')}</div>
+        ${recipeFilterFields('rp')}
+        <div class="inline-note" style="margin-top:4px;">
+          ${t('replace.note')}
+        </div>
+        ${addonActions('rp', 'replace.generate', 'btn-blue')}
+      `;
+      const mode = $('#rp-mode');
+      mode.classList.add('js-sync-visibility');
+      function sync() {
+        const isOutput = mode.value === 'output';
+        $('#rp-with-tag').closest('.check').hidden = isOutput;
+        $('#rp-find-hint').innerHTML = t(isOutput ? 'replace.findOutputHint' : 'replace.findInputHint');
+        $('#rp-with-hint').innerHTML = t(isOutput ? 'replace.withOutputHint' : 'filter.tagHint');
+        $('#rp-warning').hidden = Object.keys(readRecipeFilter('rp')).length > 0;
+      }
+      mode.addEventListener('change', sync);
+      RECIPE_FILTER_FIELDS.forEach(name => {
+        ['input', 'change'].forEach(evt => $(`#rp-${name}`).addEventListener(evt, sync));
+      });
+      sync();
+      $('#rp-generate').addEventListener('click', () => {
+        sync();
+        const isOutput = mode.value === 'output';
+        const find = itemOrTag($('#rp-find').value, $('#rp-find-tag').checked);
+        const replacement = itemOrTag($('#rp-with').value, !isOutput && $('#rp-with-tag').checked);
+        if (!find || !replacement) { showToast(t('replace.err'), 'error'); (!find ? $('#rp-find') : $('#rp-with')).focus(); return; }
+        if (isOutput && replacement.startsWith('#')) { showToast(t('replace.errOutputTag'), 'error'); $('#rp-with').focus(); return; }
+        generateAndCopy(`  event.${isOutput ? 'replaceOutput' : 'replaceInput'}(${jsLiteral(readRecipeFilter('rp'), 1)}, '${esc(find)}', '${esc(replacement)}')`);
+      });
+      bindExample('rp-example', 'rp-generate', () => {
+        const isOutput = mode.value === 'output';
+        $('#rp-find').value = isOutput ? 'minecraft:charcoal' : 'minecraft:stick';
+        $('#rp-find-tag').checked = false;
+        $('#rp-with').value = isOutput ? 'minecraft:coal' : 'c:rods/wooden';
+        $('#rp-with-tag').checked = !isOutput;
+        setRecipeFilter('rp', { type: isOutput ? 'minecraft:smelting' : 'minecraft:crafting_shaped' });
       });
     }
   }
@@ -4648,30 +5294,42 @@ const SCREENS = {
 /* ------------------------------------------------------------------ */
 /* Per-screen drafts                                                  */
 /* ------------------------------------------------------------------ */
-const DRAFT_KEY = 'kubejs-master-tool-drafts';
-
-function loadDrafts() {
-  try {
-    const raw = localStorage.getItem(DRAFT_KEY);
-    const obj = raw ? JSON.parse(raw) : {};
-    return obj && typeof obj === 'object' ? obj : {};
-  } catch (_) { return {}; }
-}
+function loadDrafts() { return Projects.load('drafts'); }
 
 function loadDraft(key) { return loadDrafts()[key] || null; }
 
+function saveDrafts(drafts) { return Projects.save('drafts', drafts); }
+
+/* After an edit is cancelled the form still shows the script entry, which is not the user's draft. */
+let discardForm = false;
+
 function saveDraft(screen) {
-  if (!screen || !SCREENS[screen]) return;
+  if (!screen || !SCREENS[screen] || discardForm) return;
   if (!$('#screen-root').children.length) return;
   const drafts = loadDrafts();
   drafts[screen] = captureFormState();
-  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch (_) {}
+  saveDrafts(drafts);
 }
 
 let draftTimer = null;
 function scheduleDraftSave() {
+  discardForm = false;
   clearTimeout(draftTimer);
   draftTimer = setTimeout(() => saveDraft(currentScreen), 300);
+}
+
+/* What a project switch needs from the open form; projects.js calls these in order. */
+function leaveProject({ discard }) {
+  cancelScriptEdit();
+  if (discard) discardForm = true;
+  saveDraft(currentScreen);
+  clearTimeout(draftTimer);
+}
+
+function enterProject() {
+  renderScreen(currentScreen);
+  renderScript();
+  ProjectPanel.render();
 }
 
 /* ------------------------------------------------------------------ */
@@ -4691,55 +5349,67 @@ function setAccent(accentName) {
   document.documentElement.style.setProperty('--accent', val);
 }
 
-function fieldPath(el, root) {
-  const parts = [];
-  let node = el;
-  while (node && node !== root) {
-    const parent = node.parentElement;
-    if (!parent) break;
-    const siblings = Array.from(parent.children).filter(c => c.tagName === node.tagName);
-    const idx = siblings.indexOf(node);
-    parts.unshift(`${node.tagName.toLowerCase()}[${idx}]`);
-    node = parent;
-  }
-  return parts.join('>');
-}
-
+/*
+ * Lists the user can grow and shrink. Controls in a row have no id, so snapshots name them
+ * "<list>/<row>/<field>", e.g. "#mx-list/0/mx-val".
+ * Snapshots written before that used the position in the page instead ("div[2]>div[0]>input[0]"):
+ * `old` holds where each list was, and `fields` where each field was inside its row, to keep reading them.
+ */
+const TAG_FIELD = 'label[0]>input[0]';
+const FAN_FIELDS = { 'out-item': 'input[0]', 'out-qty': 'input[1]', 'out-chance': 'input[2]' };
+const CRUSHER_FIELDS = { 'cr-item': 'div[1]>label[0]>input[0]', 'cr-qty': 'div[1]>div[0]>label[0]>input[0]', 'cr-chance': 'div[1]>div[1]>label[0]>input[0]' };
 const DYNAMIC_LISTS = [
-  { list: '#sl-list', item: '.ing-row', add: '#sl-add' },
-  { list: '#mx-list', item: '.ing-row', add: '#mx-add' },
-  { list: '#cp-list', item: '.ing-row', add: '#cp-add' },
-  { list: '#cr-primary-list', item: '.output-card', add: '#cr-add-primary' },
-  { list: '#cr-secondary-list', item: '.output-card', add: '#cr-add-secondary' },
-  { list: '#sp-list', item: '.output-row', add: '#sp-add' },
-  { list: '#ha-list', item: '.output-row', add: '#ha-add' },
-  { list: '#sq-steps', item: '.step-row', add: '#sq-add-step' },
-  { list: '#ae-transform-list', item: '.ing-row', add: '#ae-transform-add' },
-  { list: '#fwa-inputs', item: '.fw-fluid-row', add: '#fwa-add' },
-  { list: '#fwmd-reagents', item: '.fw-reagent-row', add: '#fwmd-add' },
-  { list: '#fwem-reagents', item: '.fw-ing-row', add: '#fwem-add' },
-  { list: '#fwwt-leftovers', item: '.fw-item-row', add: '#fwwt-add' }
+  { list: '#sl-list', item: '.ing-row', add: '#sl-add', old: ['div[4]>div[1]', 'div[3]'], fields: { 'sl-tag': TAG_FIELD, 'sl-val': 'input[0]' } },
+  { list: '#mx-list', item: '.ing-row', add: '#mx-add', old: ['div[2]'], fields: { 'mx-tag': TAG_FIELD, 'mx-val': 'input[0]' } },
+  { list: '#cp-list', item: '.ing-row', add: '#cp-add', old: ['div[3]'], fields: { 'cp-tag': TAG_FIELD, 'cp-val': 'input[0]' } },
+  { list: '#cr-primary-list', item: '.output-card', add: '#cr-add-primary', old: ['div[3]'], fields: CRUSHER_FIELDS },
+  { list: '#cr-secondary-list', item: '.output-card', add: '#cr-add-secondary', old: ['div[7]'], fields: CRUSHER_FIELDS, min: 0 },
+  { list: '#sp-list', item: '.output-row', add: '#sp-add', old: ['div[3]'], fields: FAN_FIELDS },
+  { list: '#ha-list', item: '.output-row', add: '#ha-add', old: ['div[3]'], fields: FAN_FIELDS },
+  { list: '#ml-list', item: '.output-row', add: '#ml-add', old: ['div[3]'], fields: FAN_FIELDS },
+  { list: '#sq-steps', item: '.step-row', add: '#sq-add-step', old: ['div[6]'], fields: { 'sq-type': 'select[0]', 'sq-val': 'div[0]>input[0]', 'sq-mb': 'div[0]>label[0]>input[0]' } },
+  { list: '#ae-transform-list', item: '.ing-row', add: '#ae-transform-add', old: ['div[3]'], fields: { 'ae-tr-tag': TAG_FIELD, 'ae-tr-val': 'input[0]' } },
+  { list: '#fwa-inputs', item: '.fw-fluid-row', add: '#fwa-add', old: ['div[2]'], fields: { 'fw-in-fluid': 'input[0]', 'fw-in-amount': 'input[1]' } },
+  { list: '#fwmd-reagents', item: '.fw-reagent-row', add: '#fwmd-add', old: ['div[3]'], fields: { 'fw-re-tag': TAG_FIELD, 'fw-re-ing': 'input[0]', 'fw-re-units': 'input[1]' } },
+  { list: '#fwem-reagents', item: '.fw-ing-row', add: '#fwem-add', old: ['div[2]'], fields: { 'fw-em-tag': TAG_FIELD, 'fw-em-ing': 'input[0]' } },
+  { list: '#fwwt-leftovers', item: '.fw-item-row', add: '#fwwt-add', old: ['div[3]'], fields: { 'fw-lo-item': 'input[0]' } }
 ];
+const MAX_ROWS = 100;
+
+/* Every value of the open form as [key, control, keys older snapshots used for it]. */
+function formControls(root) {
+  const out = $$('input, select', root).filter(el => el.id).map(el => [`#${el.id}`, el, []]);
+  DYNAMIC_LISTS.forEach(({ list, item, old, fields }) => {
+    const container = $(list, root);
+    if (!container) return;
+    $$(item, container).forEach((row, i) => Object.entries(fields).forEach(([name, path]) => {
+      out.push([`${list}/${i}/${name}`, $(`.${name}`, row), old.map(at => `${at}>div[${i}]>${path}`)]);
+    }));
+  });
+  return out;
+}
 
 function captureFormState() {
   const root = $('#screen-root');
-  const fields = {};
-  $$('input, select', root).forEach(el => {
-    const key = el.id ? `#${el.id}` : fieldPath(el, root);
-    fields[key] = el.type === 'checkbox' ? el.checked : el.value;
-  });
+  const fields = Object.fromEntries(formControls(root).map(([key, el]) => [key, el.type === 'checkbox' ? el.checked : el.value]));
   const lists = {};
-  const order = {};
   DYNAMIC_LISTS.forEach(({ list, item }) => {
     const container = $(list, root);
-    if (!container) return;
-    const rows = $$(item, container);
-    if (rows.length) {
-      lists[list] = rows.length;
-      order[list] = rows.map(row => row.dataset.rowId);
-    }
+    if (container) lists[list] = $$(item, container).length;
   });
-  return { fields, lists, order, shaped: currentScreen === 'shaped' ? captureShapedState() : null };
+  return { fields, lists, shaped: currentScreen === 'shaped' ? captureShapedState() : null };
+}
+
+/* How many rows a snapshot had, or null when it says nothing about the list. */
+function savedRowCount(snapshot, { list, old, min = 1 }) {
+  const saved = snapshot.lists?.[list];
+  if (Number.isInteger(saved)) return Math.min(Math.max(saved, min), MAX_ROWS);
+  // Milling lost its count for a while, but the values were there.
+  const rows = Object.keys(snapshot.fields || {}).map((key) => {
+    const at = old.find(prefix => key.startsWith(`${prefix}>div[`));
+    return at ? parseInt(key.slice(at.length + 5), 10) + 1 : 0;
+  }).filter(Boolean);
+  return rows.length ? Math.min(Math.max(...rows), MAX_ROWS) : null;
 }
 
 function captureShapedState() {
@@ -4757,30 +5427,19 @@ function captureShapedState() {
 
 function restoreFormState(snapshot) {
   const root = $('#screen-root');
-  DYNAMIC_LISTS.forEach(({ list, item, add }) => {
-    const container = $(list, root);
-    const btn = $(add);
-    if (!container || !btn) return;
-    const wanted = snapshot.lists?.[list] || 0;
-    for (let i = $$(item, container).length; i < wanted; i++) btn.click();
-    const wantedOrder = snapshot.order?.[list];
-    if (wantedOrder?.length) {
-      const byId = new Map($$(item, container).map(row => [row.dataset.rowId, row]));
-      const sorted = wantedOrder.map(id => byId.get(id)).filter(Boolean);
-      $$(item, container).forEach(row => { if (!sorted.includes(row)) sorted.push(row); });
-      sorted.forEach(row => container.appendChild(row));
-    }
-  });
-  $$('.step-row', $('#sq-steps') || document.createElement('div')).forEach((row, i) => {
-    row.querySelector('.step-num').textContent = String(i + 1);
+  DYNAMIC_LISTS.forEach((def) => {
+    const container = $(def.list, root);
+    const wanted = container ? savedRowCount(snapshot, def) : null;
+    if (wanted === null) return;
+    for (let i = $$(def.item, container).length; i < wanted; i++) $(def.add, root).click();
+    $$(def.item, container).slice(wanted).forEach(row => row.remove());
   });
   const fields = snapshot.fields || {};
-  $$('input, select', root).forEach(el => {
-    const key = el.id ? `#${el.id}` : fieldPath(el, root);
-    if (!(key in fields)) return;
-    const val = fields[key];
-    if (el.type === 'checkbox') el.checked = Boolean(val);
-    else el.value = val;
+  formControls(root).forEach(([key, el, oldKeys]) => {
+    const found = [key, ...oldKeys].find(k => k in fields);
+    if (found === undefined) return;
+    if (el.type === 'checkbox') el.checked = Boolean(fields[found]);
+    else el.value = fields[found];
   });
   const failToggle = $('#sq-fail-toggle');
   if (failToggle) failToggle.dispatchEvent(new Event('change'));
@@ -4792,7 +5451,7 @@ function clearCurrentScreen() {
   cancelScriptEdit();
   const drafts = loadDrafts();
   delete drafts[currentScreen];
-  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch (_) {}
+  saveDrafts(drafts);
   renderScreen(currentScreen, {});
 }
 
@@ -4808,6 +5467,7 @@ function renderScreen(key, preserved = null) {
   const def = SCREENS[key];
   if (!def) return;
   if (key !== currentScreen && $('#screen-root').children.length) saveDraft(currentScreen);
+  discardForm = false;
   currentScreen = key;
 
   // Nav active state
@@ -4832,9 +5492,12 @@ function renderScreen(key, preserved = null) {
   const snapshot = preserved || loadDraft(key);
   def.render(root, snapshot);
   if (snapshot) restoreFormState(snapshot);
+  RecipeForm.start(root);
 
   // Reset output
   setOutput(t('output.placeholder'));
+  window.IdSuggest?.close();
+  window.IdSuggest?.refresh();
 }
 
 /* ------------------------------------------------------------------ */
@@ -4862,11 +5525,11 @@ function normalizeNavText(value) {
 }
 
 function saveNavFavorites() {
-  try { localStorage.setItem(NAV_FAVORITES_KEY, JSON.stringify([...navFavorites])); } catch (_) {}
+  storeSet(NAV_FAVORITES_KEY, [...navFavorites]);
 }
 
 function saveNavCollapsed() {
-  try { localStorage.setItem(NAV_COLLAPSED_KEY, JSON.stringify([...navCollapsed])); } catch (_) {}
+  storeSet(NAV_COLLAPSED_KEY, [...navCollapsed]);
 }
 
 function syncNavFavoriteButtons() {
@@ -5005,21 +5668,27 @@ function applyStaticI18n() {
   renderScript();
   syncNavFavoriteButtons();
   filterNav();
+  window.PackPanel?.render();
+  ProjectPanel.render();
 }
 
 function setLanguage(next) {
   if (next !== 'pt' && next !== 'en') return;
   if (next === lang) return;
   const snapshot = captureFormState();
+  const edited = formControls($('#screen-root')).filter(([, el]) => RecipeForm.isEdited(el)).map(([key]) => key);
   lang = next;
-  try { localStorage.setItem('kubejs-master-tool-lang', lang); } catch (_) {}
+  storeSet(LANG_KEY, lang);
   applyStaticI18n();
   renderScreen(currentScreen, snapshot);
+  formControls($('#screen-root')).forEach(([key, el]) => { if (edited.includes(key)) RecipeForm.markEdited(el); });
 }
 
 function init() {
+  Projects.init({ leave: leaveProject, enter: enterProject, refresh: ProjectPanel.refresh });
   initNavTools();
   applyStaticI18n();
+  ProjectPanel.init();
 
   // Nav clicks
   $$('.nav-item').forEach(btn => {
@@ -5072,14 +5741,7 @@ function init() {
   });
   $('#btn-script-clear').addEventListener('click', clearScript);
   $('#btn-script-copy').addEventListener('click', () => copyText(buildScript()));
-  $('#btn-script-download').addEventListener('click', downloadScript);
-  $('#btn-script-export').addEventListener('click', exportBackup);
-  $('#btn-script-import').addEventListener('click', () => $('#script-import-file').click());
-  $('#script-import-file').addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0];
-    e.target.value = '';
-    if (file) importBackupFile(file);
-  });
+  $('#btn-script-download').addEventListener('click', ProjectPanel.saveScriptFile);
 
   document.addEventListener('click', (e) => {
     if (!$('#history-popover').hidden && !e.target.closest('.history-wrap')) closeHistory();
@@ -5097,14 +5759,17 @@ function init() {
   // Validate fields before generating (capture phase, before generate handlers)
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('#screen-root .btn-primary');
-    if (btn && !validateForm($('#screen-root'))) {
+    if (btn && !validateForm()) {
       e.preventDefault();
       e.stopPropagation();
     }
   }, true);
-  document.addEventListener('input', (e) => {
-    if (e.target.dataset?.v) e.target.classList.remove('input-error');
-  });
+  ['input', 'change'].forEach(evt => document.addEventListener(evt, (e) => {
+    if (e.target.closest('#screen-root')) RecipeForm.change(e.target, evt);
+  }));
+  document.addEventListener('focusout', (e) => RecipeForm.blur(e.target));
+  // Runs after the buttons' own handlers, so it sees the rows and slots they changed.
+  $('#screen-root').addEventListener('click', RecipeForm.click);
 
   // Draft autosave (typing, selects, checkboxes, grid clicks, add/remove/reorder, examples)
   ['input', 'change', 'click'].forEach(evt => {
@@ -5136,6 +5801,7 @@ function init() {
   });
 
   renderScreen('shaped');
+  window.PackPanel?.init();
 }
 
 if (document.readyState === 'loading') {
