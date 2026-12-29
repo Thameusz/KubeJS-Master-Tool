@@ -851,6 +851,25 @@ p, h1, h2, h3, h4 { margin: 0; }
 .key-row .input { flex: 1; }
 .key-row .check { padding: 0 4px; }
 
+/* Mechanical Crafting grid (up to 9x9): cells shrink with the panel instead of overflowing */
+.craft-grid.mech-grid {
+  grid-template-columns: repeat(var(--mc-cols), minmax(0, 1fr));
+  grid-template-rows: none;
+  gap: 4px;
+  padding: 8px;
+  width: 100%;
+  max-width: calc(var(--mc-cols) * 48px + 16px);
+}
+.mech-layout { display: flex; flex-wrap: wrap; gap: 24px 28px; margin-top: 8px; }
+.mech-layout .grid-wrap { flex: 0 1 max(240px, calc(var(--mc-cols) * 48px + 16px)); min-width: 0; }
+.mech-layout .keys-wrap { flex: 1 1 260px; min-width: 0; }
+.mech-grid .grid-cell { width: 100%; height: auto; aspect-ratio: 1; padding: 0; border-radius: 6px; font-size: 15px; }
+.mech-size { max-width: 320px; margin-top: 18px; }
+.mech-outside { margin-top: 10px; font-size: 12px; line-height: 1.5; color: var(--orange); }
+#mc-add-key[hidden] { display: none; }
+button.key-badge { padding: 0; cursor: pointer; }
+button.key-badge.active { outline: 2px solid #8fb89a; outline-offset: 2px; }
+
 /* Ingredient rows (mixer) */
 .ing-list { display: flex; flex-direction: column; gap: 8px; }
 .ing-row {

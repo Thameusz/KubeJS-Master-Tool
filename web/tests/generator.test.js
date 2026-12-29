@@ -82,6 +82,7 @@ class FakeElement {
     }
   }
 
+  get type() { return this.attributes.get('type') || ''; }
   get id() { return this.attributes.get('id') || ''; }
   set id(v) { this.setAttribute('id', v); }
   get className() { return this.getAttribute('class') || ''; }
@@ -405,7 +406,7 @@ check('every nav item has a screen, translations, example, generate and clear bu
   const SCREENS = app('SCREENS');
   const I18N = app('I18N');
   const screens = $$('.nav-item').map(b => b.dataset.screen);
-  assert(!screens.includes('emptying'), 'Emptying screen should be removed');
+  assert(screens.includes('emptying'), 'Item Drain (create:emptying) screen must be available');
   assert(!screens.includes('shapeless'), 'Shapeless must be merged into the Crafting Table tab');
   const def = SCREENS[screens[0]];
   assert(def, 'SCREENS must be defined');
@@ -430,12 +431,14 @@ const expectedMethods = {
   blasting: 'event.blasting(',
   stonecutting: 'event.stonecutting(',
   smithing: 'event.smithing(',
+  mechanicalCrafting: 'event.recipes.create.mechanical_crafting(',
   mixer: 'event.recipes.create.mixing(',
   compacting: 'event.recipes.create.compacting(',
   crusher: 'event.recipes.create.crushing(',
   milling: 'event.recipes.create.milling(',
   cutting: 'event.recipes.create.cutting(',
   filling: 'event.recipes.create.filling(',
+  emptying: "type: 'create:emptying'",
   sandpaper: 'event.recipes.create.sandpaper_polishing(',
   splashing: 'event.recipes.create.splashing(',
   haunting: 'event.recipes.create.haunting(',
@@ -447,7 +450,7 @@ const expectedMethods = {
   replace: 'event.replaceInput('
 };
 
-check('all 20 vanilla/Create screens generate valid KubeJS snippets (PT)', () => {
+check('all 22 vanilla/Create screens generate valid KubeJS snippets (PT)', () => {
   for (const [key, method] of Object.entries(expectedMethods)) {
     const code = clickExampleFor(key);
     assert(code.includes(method), `${key}: expected ${method}, got:\n${code}\ntoast: ${$('#toast-msg').textContent}`);
@@ -457,7 +460,7 @@ check('all 20 vanilla/Create screens generate valid KubeJS snippets (PT)', () =>
   }
 });
 
-check('all 20 vanilla/Create screens generate valid KubeJS snippets (EN)', () => {
+check('all 22 vanilla/Create screens generate valid KubeJS snippets (EN)', () => {
   $('.lang-btn[data-lang="en"]').click();
   for (const [key, method] of Object.entries(expectedMethods)) {
     const code = clickExampleFor(key);
@@ -1324,7 +1327,7 @@ check('sidebar groups Vanilla and Create in separate categories', () => {
   assert(vanilla && create, 'Vanilla and Create headers are present');
   assert.deepStrictEqual(screensInSection(vanilla), ['shaped', 'furnace', 'blasting', 'stonecutting', 'smithing']);
   assert.deepStrictEqual(screensInSection(create), [
-    'mixer', 'compacting', 'crusher', 'milling', 'cutting', 'filling', 'sandpaper',
+    'mechanicalCrafting', 'mixer', 'compacting', 'crusher', 'milling', 'cutting', 'filling', 'emptying', 'sandpaper',
     'splashing', 'haunting', 'itemApplication', 'deployer', 'pressing', 'sequenced'
   ]);
   const input = $('#nav-search-input');
@@ -1341,7 +1344,7 @@ check('sidebar search filters by mod, accents and clears empty results', () => {
   app('setNavFavorites([])');
   const input = $('#nav-search-input');
   const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).length;
-  assert.strictEqual(visible(), 53);
+  assert.strictEqual(visible(), 55);
   input.value = 'forgeweave';
   input.dispatchEvent(new ctx.Event('input'));
   assert.strictEqual(visible(), 9);
@@ -1356,7 +1359,7 @@ check('sidebar search filters by mod, accents and clears empty results', () => {
   assert.strictEqual(visible(), 0);
   assert.strictEqual($('#nav-empty').hidden, false);
   $('#nav-search-clear').click();
-  assert.strictEqual(visible(), 53);
+  assert.strictEqual(visible(), 55);
   assert.strictEqual(input.value, '');
 });
 
@@ -1378,7 +1381,7 @@ check('favorites persist, filter navigation and survive language changes', () =>
   assert.deepStrictEqual(visibleScreens(), ['aeCharger']);
   $('.lang-btn[data-lang="pt"]').click();
   $('#nav-favorites-filter').click();
-  assert.strictEqual($$('.nav-entry').filter(entry => !entry.hidden).length, 53);
+  assert.strictEqual($$('.nav-entry').filter(entry => !entry.hidden).length, 55);
   app('setNavFavorites([])');
 });
 
@@ -1387,18 +1390,18 @@ check('category headers collapse and expand, persisting the state', () => {
   const vanillaHeader = $('.nav-section[data-category="vanilla"]');
   const createHeader = $('.nav-section[data-category="create"]');
   const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).length;
-  assert.strictEqual(visible(), 53);
+  assert.strictEqual(visible(), 55);
   vanillaHeader.click();
   assert.strictEqual(vanillaHeader.getAttribute('aria-expanded'), 'false');
   assert.strictEqual(vanillaHeader.hidden, false);
   assert.strictEqual($('.nav-fav[data-screen="shaped"]').closest('.nav-entry').hidden, true);
-  assert.strictEqual(visible(), 48);
+  assert.strictEqual(visible(), 50);
   assert.deepStrictEqual(JSON.parse(ctx.localStorage.getItem('kubejs-master-tool-collapsed')), ['vanilla']);
   assert(vanillaHeader.getAttribute('aria-label').includes('Expandir'));
   assert(createHeader.getAttribute('aria-expanded'), 'true');
   vanillaHeader.click();
   assert.strictEqual(vanillaHeader.getAttribute('aria-expanded'), 'true');
-  assert.strictEqual(visible(), 53);
+  assert.strictEqual(visible(), 55);
   assert.deepStrictEqual(JSON.parse(ctx.localStorage.getItem('kubejs-master-tool-collapsed')), []);
 });
 
@@ -1406,7 +1409,7 @@ check('search and favorites expand collapsed categories without hiding matches',
   app('setNavCollapsed(["vanilla", "fw"])');
   const input = $('#nav-search-input');
   const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).map(entry => entry.dataset.screen);
-  assert.strictEqual(visible().length, 39);
+  assert.strictEqual(visible().length, 41);
   input.value = 'smithing';
   input.dispatchEvent(new ctx.Event('input'));
   assert.deepStrictEqual(visible(), ['smithing']);
@@ -1414,7 +1417,7 @@ check('search and favorites expand collapsed categories without hiding matches',
   assert.strictEqual($('.nav-empty').hidden, true);
   input.value = '';
   input.dispatchEvent(new ctx.Event('input'));
-  assert.strictEqual(visible().length, 39);
+  assert.strictEqual(visible().length, 41);
   assert.strictEqual($('.nav-section[data-category="vanilla"]').getAttribute('aria-expanded'), 'false');
 
   app("setNavFavorites(['fwMelting'])");
@@ -1424,7 +1427,7 @@ check('search and favorites expand collapsed categories without hiding matches',
   assert.strictEqual(input.value, '');
   assert.strictEqual($('#nav-favorites-filter').getAttribute('aria-pressed'), 'false');
   assert.strictEqual($('.nav-section[data-category="fw"]').getAttribute('aria-expanded'), 'true');
-  assert.strictEqual(visible().length, 48);
+  assert.strictEqual(visible().length, 50);
   $('#nav-favorites-filter').click();
   $('#nav-favorites-filter').click();
   app('setNavFavorites([])');
@@ -1655,6 +1658,233 @@ check('replace drafts, history, script editing and search work', () => {
   }
   $('#nav-search-clear').click();
   ctx.localStorage.clear();
+});
+
+/* ------------------------------------------------------------------ */
+/* Create: Mechanical Crafting and Item Drain                           */
+/* ------------------------------------------------------------------ */
+/* Runs a generated snippet and returns the recipe JSON it describes. */
+function evalRecipe(code) {
+  let json = null;
+  const ingredient = value => (value.startsWith('#') ? { tag: value.slice(1) } : { item: value });
+  const event = {
+    custom: data => { json = data; },
+    recipes: { create: { mechanical_crafting: (result, pattern, key) => {
+      json = {
+        type: 'create:mechanical_crafting',
+        accept_mirrored: true,
+        key: Object.fromEntries(Object.entries(key).map(([k, v]) => [k, ingredient(v)])),
+        pattern,
+        result
+      };
+      return { acceptMirrored: value => { json.accept_mirrored = value; } };
+    } } }
+  };
+  vm.runInNewContext(code, { event, Item: { of: (id, count) => ({ count, id }) } });
+  return JSON.parse(JSON.stringify(json));
+}
+
+function changeField(sel, value) {
+  $(sel).value = value;
+  $(sel).dispatchEvent(new ctx.Event('change'));
+}
+
+/* Draws a pattern by picking keys and clicking slots, like a user would. */
+function drawMechanical({ result, pattern, key, accept_mirrored: mirrored }) {
+  $('.nav-item[data-screen="mechanicalCrafting"]').click();
+  $('.js-clear-screen').click();
+  changeField('#mc-width', String(pattern[0].length));
+  changeField('#mc-height', String(pattern.length));
+  $('#mc-out').value = result.id;
+  $('#mc-out-qty').value = String(result.count);
+  $('#mc-mirrored').checked = mirrored;
+  Object.entries(key).forEach(([symbol, ing]) => {
+    const index = app('MC_SYMBOLS').indexOf(symbol);
+    while (!$(`#mc-key-${index}`)) $('#mc-add-key').click();
+    $(`#mc-key-${index}`).value = ing.item || ing.tag;
+    $(`#mc-tag-${index}`).checked = Boolean(ing.tag);
+    $$('#mc-keys .key-badge')[index].click();
+    pattern.forEach((row, r) => row.split('').forEach((char, c) => {
+      if (char === symbol) $(`#mc-grid [data-r="${r}"][data-c="${c}"]`).click();
+    }));
+  });
+  $('#mc-generate').click();
+  return $('#code-output-text').textContent;
+}
+
+/* Copied from Create mc1.21.1/dev, src/generated/resources/data/create/recipe/mechanical_crafting
+   (without category and show_notification, which this recipe type does not use). */
+const createMechanicalRecipes = [
+  {
+    type: 'create:mechanical_crafting',
+    accept_mirrored: false,
+    key: { A: { item: 'create:andesite_alloy' }, P: { tag: 'minecraft:planks' }, S: { tag: 'c:stones' } },
+    pattern: [' AAA ', 'AAPAA', 'APSPA', 'AAPAA', ' AAA '],
+    result: { count: 2, id: 'create:crushing_wheel' }
+  },
+  {
+    type: 'create:mechanical_crafting',
+    accept_mirrored: false,
+    key: { H: { item: 'create:brass_hand' }, L: { tag: 'c:ingots/brass' }, R: { item: 'create:precision_mechanism' }, S: { tag: 'c:rods/wooden' } },
+    pattern: [' L ', ' R ', 'SSS', 'SSS', ' H '],
+    result: { count: 1, id: 'create:extendo_grip' }
+  },
+  {
+    type: 'create:mechanical_crafting',
+    accept_mirrored: true,
+    key: { C: { tag: 'c:ingots/copper' }, L: { item: 'create:andesite_alloy' }, R: { item: 'create:precision_mechanism' }, S: { item: 'create:fluid_pipe' } },
+    pattern: ['LRSSS', 'CC   '],
+    result: { count: 1, id: 'create:potato_cannon' }
+  },
+  {
+    type: 'create:mechanical_crafting',
+    accept_mirrored: true,
+    key: { B: { tag: 'c:ingots/brass' }, E: { tag: 'c:ender_pearls' }, G: { tag: 'c:glass_blocks' }, O: { tag: 'c:obsidians' }, P: { item: 'create:precision_mechanism' } },
+    pattern: [' G ', 'GEG', ' P ', ' B ', ' O '],
+    result: { count: 1, id: 'create:wand_of_symmetry' }
+  }
+];
+
+check('Mechanical Crafting reproduces every recipe shipped by Create', () => {
+  for (const recipe of createMechanicalRecipes) {
+    assert.deepStrictEqual(evalRecipe(drawMechanical(recipe)), recipe, recipe.result.id);
+  }
+});
+
+check('Mechanical Crafting resizing keeps hidden slots recoverable and out of the recipe', () => {
+  drawMechanical(createMechanicalRecipes[0]);
+  const full = $('#code-output-text').textContent;
+  changeField('#mc-width', '2');
+  changeField('#mc-height', '2');
+  assert.strictEqual($$('#mc-grid .grid-cell').length, 4);
+  assert.strictEqual($('#mc-outside').hidden, false);
+  assert($('#mc-outside').textContent.includes('18'));
+  $('#mc-generate').click();
+  const small = evalRecipe($('#code-output-text').textContent);
+  assert.deepStrictEqual(small.pattern, [' A', 'AA']);
+  assert.deepStrictEqual(Object.keys(small.key), ['A']);
+
+  app('saveDraft("mechanicalCrafting")');
+  $('.nav-item[data-screen="furnace"]').click();
+  $('.nav-item[data-screen="mechanicalCrafting"]').click();
+  assert.strictEqual($$('#mc-grid .grid-cell').length, 4);
+  changeField('#mc-width', '5');
+  changeField('#mc-height', '5');
+  assert.strictEqual($('#mc-outside').hidden, true);
+  $('#mc-generate').click();
+  assert.strictEqual($('#code-output-text').textContent, full);
+});
+
+check('Mechanical Crafting supports 81 distinct ingredients on a 9x9 grid', () => {
+  const symbols = app('MC_SYMBOLS').split('');
+  assert.strictEqual(new Set(symbols).size, 81);
+  const recipe = {
+    type: 'create:mechanical_crafting',
+    accept_mirrored: true,
+    key: Object.fromEntries(symbols.map((s, i) => [s, { item: `mypack:part_${i}` }])),
+    pattern: Array.from({ length: 9 }, (_, r) => symbols.slice(r * 9, r * 9 + 9).join('')),
+    result: { count: 1, id: 'mypack:machine' }
+  };
+  assert.deepStrictEqual(evalRecipe(drawMechanical(recipe)), recipe);
+  assert.strictEqual($('#mc-add-key').hidden, true);
+  $('.lang-btn[data-lang="en"]').click();
+  $('#mc-generate').click();
+  assert.deepStrictEqual(evalRecipe($('#code-output-text').textContent), recipe, 'extra keys must survive a language change');
+  $('.lang-btn[data-lang="pt"]').click();
+  $('.js-clear-screen').click();
+  assert.strictEqual($$('#mc-keys .key-row').length, 4);
+});
+
+check('Mechanical Crafting slots erase, and empty grids or missing keys are rejected', () => {
+  $('.nav-item[data-screen="mechanicalCrafting"]').click();
+  $('.js-clear-screen').click();
+  const slot = $('#mc-grid .grid-cell');
+  slot.click();
+  assert.strictEqual(slot.textContent, 'A');
+  slot.click();
+  assert.strictEqual(slot.textContent, ' ');
+  slot.click();
+  const rightClick = new ctx.Event('contextmenu');
+  slot.dispatchEvent(rightClick);
+  assert.strictEqual(slot.textContent, ' ');
+  assert.strictEqual(rightClick.defaultPrevented, true);
+
+  $('#mc-out').value = 'minecraft:chest';
+  $('#mc-generate').click();
+  assert.strictEqual($('#toast-msg').textContent, 'Preencha ao menos um slot da grade.');
+  slot.click();
+  $('#mc-generate').click();
+  assert.strictEqual($('#toast-msg').textContent, 'Defina o item para: A.');
+  $('#mc-key-0').value = 'bad id';
+  $('#mc-generate').click();
+  assert($('#mc-key-0').classList.contains('input-error'));
+  assert($('#code-output-text').textContent.startsWith('//'));
+  $('#mc-key-0').value = '#c:stones';
+  $('#mc-generate').click();
+  assert($('#code-output-text').textContent.includes("A: '#c:stones'"));
+  $('#mc-clear').click();
+  assert.strictEqual($$('#mc-grid .filled').length, 0);
+});
+
+check('Mechanical Crafting loads from history and edits a script entry in place', () => {
+  ctx.localStorage.clear();
+  const code = drawMechanical(createMechanicalRecipes[3]);
+  $('#btn-add-script').click();
+  drawMechanical(createMechanicalRecipes[2]);
+  app(`loadHistoryEntry(loadHistory().find(e => e.code.includes('wand_of_symmetry')))`);
+  $('#mc-generate').click();
+  assert.strictEqual($('#code-output-text').textContent, code);
+
+  app('startEditScriptItem(loadScript()[0].id)');
+  $('#mc-out-qty').value = '3';
+  $('#mc-generate').click();
+  $('#btn-add-script').click();
+  assert.strictEqual(app('loadScript().length'), 1);
+  const built = app('buildScript()');
+  assert(built.includes("Item.of('create:wand_of_symmetry', 3)"));
+  assert.doesNotThrow(() => new vm.Script(built));
+});
+
+check('Item Drain matches Create emptying recipes and its optional output', () => {
+  // Create mc1.21.1/dev: recipe/emptying/honey_bottle.json
+  assert.deepStrictEqual(evalRecipe(clickExampleFor('emptying')), {
+    type: 'create:emptying',
+    ingredients: [{ item: 'minecraft:honey_bottle' }],
+    results: [{ id: 'minecraft:glass_bottle' }, { id: 'create:honey', amount: 250 }]
+  });
+  $('#em-in').value = '#c:buckets/milk';
+  $('#em-fluid').value = 'minecraft:milk';
+  $('#em-mb').value = '1000';
+  $('#em-out-qty').value = '2';
+  $('#em-generate').click();
+  const tagged = evalRecipe($('#code-output-text').textContent);
+  assert.deepStrictEqual(tagged.ingredients, [{ tag: 'c:buckets/milk' }]);
+  assert.deepStrictEqual(tagged.results, [{ id: 'minecraft:glass_bottle', count: 2 }, { id: 'minecraft:milk', amount: 1000 }]);
+  $('#em-out').value = '';
+  $('#em-generate').click();
+  const before = $('#code-output-text').textContent;
+  assert.deepStrictEqual(evalRecipe(before).results, [{ id: 'minecraft:milk', amount: 1000 }]);
+
+  $('#em-mb').value = '1.5';
+  $('#em-generate').click();
+  assert($('#em-mb').classList.contains('input-error'));
+  $('#em-mb').value = '';
+  $('#em-generate').click();
+  $('#em-mb').value = '250';
+  $('#em-fluid').value = '';
+  $('#em-generate').click();
+  assert.strictEqual($('#code-output-text').textContent, before);
+});
+
+check('Item Drain is found by draining, drenagem and emptying', () => {
+  const input = $('#nav-search-input');
+  for (const query of ['draining', 'drenagem', 'emptying', 'item drain']) {
+    input.value = query;
+    input.dispatchEvent(new ctx.Event('input'));
+    const visible = $$('.nav-entry').filter(entry => !entry.hidden).map(entry => entry.dataset.screen);
+    assert.deepStrictEqual(visible, ['emptying'], query);
+  }
+  $('#nav-search-clear').click();
 });
 
 console.log(`\n${passed} tests passed.`);

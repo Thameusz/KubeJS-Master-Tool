@@ -85,6 +85,8 @@ const I18N = {
     'nav.milling.label': 'Milling', 'nav.milling.hint': 'Create',
     'nav.cutting.label': 'Cutting', 'nav.cutting.hint': 'Create',
     'nav.filling.label': 'Filling', 'nav.filling.hint': 'Create',
+    'nav.mechanicalCrafting.label': 'Mech. Crafting', 'nav.mechanicalCrafting.hint': 'Create',
+    'nav.emptying.label': 'Item Drain', 'nav.emptying.hint': 'Emptying',
     'nav.sandpaper.label': 'Sandpaper', 'nav.sandpaper.hint': 'Create',
     'common.qty': 'Qtd',
     'common.input': 'Input',
@@ -182,6 +184,30 @@ const I18N = {
     'filling.mb': 'Quantidade (mB)',
     'filling.generate': 'Gerar Filling',
     'filling.err': 'Preencha output, input e fluido.',
+
+    'mechanicalCrafting.title': 'Receita Mechanical Crafting',
+    'mechanicalCrafting.accent': '(Create)',
+    'mechanicalCrafting.desc': 'Gera <code>event.recipes.create.mechanical_crafting</code> com grade de até 9×9 (Mechanical Crafter).',
+    'mechanicalCrafting.width': 'Largura',
+    'mechanicalCrafting.height': 'Altura',
+    'mechanicalCrafting.grid': 'Grade',
+    'mechanicalCrafting.gridHint': 'Escolha a letra na lista de chaves e clique nos slots. Clique de novo no slot, ou use o botão direito, para apagar.',
+    'mechanicalCrafting.outside': 'Slots preenchidos fora do tamanho atual: {n}. Eles não entram na receita, mas continuam guardados: aumente a grade para vê-los de novo.',
+    'mechanicalCrafting.pick': 'Usar {key} na grade',
+    'mechanicalCrafting.mirrored': 'Aceitar versão espelhada (accept_mirrored)',
+    'mechanicalCrafting.mirroredHint': 'Desmarque para aceitar só o desenho exato da grade.',
+    'mechanicalCrafting.generate': 'Gerar Mechanical Crafting',
+    'mechanicalCrafting.errGrid': 'Preencha ao menos um slot da grade.',
+
+    'emptying.title': 'Receita Item Drain: Drenagem / Draining',
+    'emptying.accent': '(Create)',
+    'emptying.desc': 'Tira o fluido de um item no Item Drain. O tipo no Create é <code>create:emptying</code>; não existe <code>create:draining</code>.',
+    'emptying.in': 'Item a drenar',
+    'emptying.fluid': 'Fluido extraído',
+    'emptying.mbHint': 'O tanque do Item Drain comporta 1500 mB. Acima disso, o item fica parado no bloco.',
+    'emptying.out': 'Item devolvido (opcional)',
+    'emptying.generate': 'Gerar Item Drain',
+    'emptying.err': 'Preencha o item a drenar, o fluido e a quantidade.',
 
     'sandpaper.label': 'Sandpaper',
     'sandpaper.title': 'Receita Sandpaper Polishing',
@@ -716,6 +742,8 @@ const I18N = {
     'nav.milling.label': 'Milling', 'nav.milling.hint': 'Create',
     'nav.cutting.label': 'Cutting', 'nav.cutting.hint': 'Create',
     'nav.filling.label': 'Filling', 'nav.filling.hint': 'Create',
+    'nav.mechanicalCrafting.label': 'Mech. Crafting', 'nav.mechanicalCrafting.hint': 'Create',
+    'nav.emptying.label': 'Item Drain', 'nav.emptying.hint': 'Emptying',
     'nav.sandpaper.label': 'Sandpaper', 'nav.sandpaper.hint': 'Create',
     'common.qty': 'Qty',
     'common.input': 'Input',
@@ -813,6 +841,30 @@ const I18N = {
     'filling.mb': 'Amount (mB)',
     'filling.generate': 'Generate Filling',
     'filling.err': 'Fill in output, input, and fluid.',
+
+    'mechanicalCrafting.title': 'Mechanical Crafting Recipe',
+    'mechanicalCrafting.accent': '(Create)',
+    'mechanicalCrafting.desc': 'Generates <code>event.recipes.create.mechanical_crafting</code> with a grid of up to 9×9 (Mechanical Crafter).',
+    'mechanicalCrafting.width': 'Width',
+    'mechanicalCrafting.height': 'Height',
+    'mechanicalCrafting.grid': 'Grid',
+    'mechanicalCrafting.gridHint': 'Pick a letter in the key list, then click the slots. Click a slot again, or right-click it, to erase.',
+    'mechanicalCrafting.outside': 'Filled slots outside the current size: {n}. They are left out of the recipe but still saved: enlarge the grid to see them again.',
+    'mechanicalCrafting.pick': 'Use {key} in the grid',
+    'mechanicalCrafting.mirrored': 'Accept the mirrored version (accept_mirrored)',
+    'mechanicalCrafting.mirroredHint': 'Uncheck to accept only the exact layout of the grid.',
+    'mechanicalCrafting.generate': 'Generate Mechanical Crafting',
+    'mechanicalCrafting.errGrid': 'Fill at least one grid slot.',
+
+    'emptying.title': 'Item Drain Recipe: Draining',
+    'emptying.accent': '(Create)',
+    'emptying.desc': 'Takes the fluid out of an item in the Item Drain. The Create type is <code>create:emptying</code>; there is no <code>create:draining</code>.',
+    'emptying.in': 'Item to drain',
+    'emptying.fluid': 'Extracted fluid',
+    'emptying.mbHint': 'The Item Drain tank holds 1500 mB. Above that, the item stays stuck on the block.',
+    'emptying.out': 'Returned item (optional)',
+    'emptying.generate': 'Generate Item Drain',
+    'emptying.err': 'Fill in the item to drain, the fluid, and the amount.',
 
     'sandpaper.label': 'Sandpaper',
     'sandpaper.title': 'Sandpaper Polishing Recipe',
@@ -3478,6 +3530,10 @@ function setRecipeFilter(prefix, values = {}) {
   $(`#${prefix}-input-tag`).checked = false;
 }
 
+/* Create sets the shaped pattern limit to 9x9; one symbol per slot covers any recipe. */
+const MC_MAX = 9;
+const MC_SYMBOLS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!$%&*+-/:;<=>?@^_~|';
+
 const SCREENS = {
   ...FORGEWEAVE_SCREENS,
   ...MEKANISM_SCREENS,
@@ -4009,6 +4065,194 @@ const SCREENS = {
       });
     }
   },
+  mechanicalCrafting: addonScreen('mechanicalCrafting', 'mechanicalCrafting', 'mechanicalCrafting.accent', 'common.create', 'green', (root, preserved) => {
+    const sizeSelect = id => `<select id="${id}" class="select">${Array.from({ length: MC_MAX }, (_, i) => `<option value="${i + 1}"${i === 4 ? ' selected' : ''}>${i + 1}</option>`).join('')}</select>`;
+    root.innerHTML = `
+      ${itemOutputField('mc', 'create:crushing_wheel', t('shaped.out'))}
+      <div class="field-row mech-size">
+        ${field(t('mechanicalCrafting.width'), sizeSelect('mc-width'))}
+        ${field(t('mechanicalCrafting.height'), sizeSelect('mc-height'))}
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="mech-layout" id="mc-layout">
+        <div class="grid-wrap">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;">
+            <span class="grid-label" style="margin-bottom:0;">${t('mechanicalCrafting.grid')}</span>
+            <button type="button" class="btn-ghost btn-sm" id="mc-clear">${t('shaped.clear')}</button>
+          </div>
+          <div class="craft-grid mech-grid" id="mc-grid"></div>
+          <span class="field-hint">${t('mechanicalCrafting.gridHint')}</span>
+          <p class="mech-outside" id="mc-outside" role="status" hidden></p>
+          <input type="hidden" id="mc-cells" class="js-sync-visibility">
+          <input type="hidden" id="mc-key-count">
+        </div>
+        <div class="keys-wrap">
+          <span class="grid-label">${t('shaped.keys')}</span>
+          <div class="key-list" id="mc-keys"></div>
+          <div class="list-toolbar">
+            <button type="button" class="btn btn-secondary" id="mc-add-key">${t('common.addIngredient')}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:18px;">
+        <label class="check">
+          <input type="checkbox" id="mc-mirrored" checked>
+          <span class="check-label">${t('mechanicalCrafting.mirrored')}</span>
+        </label>
+        <span class="field-hint">${t('mechanicalCrafting.mirroredHint')}</span>
+      </div>
+      ${addonActions('mc', 'mechanicalCrafting.generate', 'btn-green')}
+    `;
+
+    // The full 9x9 grid lives in #mc-cells, so shrinking only hides slots and drafts/history keep them.
+    const cellsInput = $('#mc-cells');
+    const countInput = $('#mc-key-count');
+    const gridEl = $('#mc-grid');
+    const keysEl = $('#mc-keys');
+    let activeKey = 0;
+
+    const readCells = () => cellsInput.value.padEnd(MC_MAX * MC_MAX).split('');
+    const writeCells = cells => { cellsInput.value = cells.join(''); };
+    const packRows = rows => rows.map(row => row.padEnd(MC_MAX)).join('');
+    const visibleRows = () => {
+      const all = readCells().join('');
+      const width = Number($('#mc-width').value);
+      return Array.from({ length: Number($('#mc-height').value) }, (_, r) => all.slice(r * MC_MAX, r * MC_MAX + width));
+    };
+
+    function setActiveKey(index) {
+      activeKey = index;
+      $$('.key-badge', keysEl).forEach((badge, i) => {
+        badge.classList.toggle('active', i === index);
+        badge.setAttribute('aria-pressed', String(i === index));
+      });
+    }
+
+    function addKeyRow() {
+      const index = keysEl.children.length;
+      if (index >= MC_SYMBOLS.length) return;
+      const symbol = escAttr(MC_SYMBOLS[index]);
+      const pick = escAttr(t('mechanicalCrafting.pick', { key: MC_SYMBOLS[index] }));
+      const row = document.createElement('div');
+      row.className = 'key-row';
+      row.innerHTML = `
+        <button type="button" class="key-badge dim" title="${pick}" aria-label="${pick}" aria-pressed="false">${symbol}</button>
+        <label class="check" title="${escAttr(t('common.tagTitle'))}">
+          <input type="checkbox" id="mc-tag-${index}">
+          <span class="tag-pill">#</span>
+        </label>
+        ${textInput(`mc-key-${index}`, 'mod:item_id')}`;
+      row.querySelector('.key-badge').addEventListener('click', () => setActiveKey(index));
+      row.querySelector(`#mc-key-${index}`).addEventListener('focus', () => setActiveKey(index));
+      keysEl.appendChild(row);
+      countInput.value = String(index + 1);
+      $('#mc-add-key').hidden = index + 1 >= MC_SYMBOLS.length;
+    }
+
+    function paintCell(btn, symbol) {
+      const slot = t('shaped.slot', { r: Number(btn.dataset.r) + 1, c: Number(btn.dataset.c) + 1 });
+      btn.textContent = symbol;
+      btn.classList.toggle('filled', symbol !== ' ');
+      btn.setAttribute('aria-label', symbol === ' ' ? slot : `${slot}: ${symbol}`);
+    }
+
+    function syncUsage() {
+      const visible = visibleRows().join('').replace(/ /g, '');
+      const outside = readCells().join('').replace(/ /g, '').length - visible.length;
+      $$('.key-badge', keysEl).forEach((badge, i) => badge.classList.toggle('dim', !visible.includes(MC_SYMBOLS[i])));
+      $('#mc-outside').textContent = outside ? t('mechanicalCrafting.outside', { n: outside }) : '';
+      $('#mc-outside').hidden = !outside;
+    }
+
+    function syncGrid() {
+      const rows = visibleRows();
+      $('#mc-layout').setAttribute('style', `--mc-cols:${rows[0].length}`);
+      gridEl.innerHTML = rows.map((row, r) => row.split('').map((_, c) => `<button type="button" class="grid-cell" data-r="${r}" data-c="${c}"></button>`).join('')).join('');
+      $$('.grid-cell', gridEl).forEach(btn => paintCell(btn, rows[btn.dataset.r][btn.dataset.c]));
+      syncUsage();
+    }
+
+    function setCell(btn, pickSymbol) {
+      const cells = readCells();
+      const index = Number(btn.dataset.r) * MC_MAX + Number(btn.dataset.c);
+      cells[index] = pickSymbol(cells[index]);
+      writeCells(cells);
+      paintCell(btn, cells[index]);
+      syncUsage();
+    }
+
+    const savedKeys = Number(preserved?.fields?.['#mc-key-count']) || 4;
+    for (let i = 0; i < savedKeys; i++) addKeyRow();
+    setActiveKey(0);
+    syncGrid();
+
+    $('#mc-width').addEventListener('change', syncGrid);
+    $('#mc-height').addEventListener('change', syncGrid);
+    cellsInput.addEventListener('change', syncGrid);
+    $('#mc-add-key').addEventListener('click', () => {
+      addKeyRow();
+      setActiveKey(keysEl.children.length - 1);
+      syncUsage();
+    });
+    $('#mc-clear').addEventListener('click', () => {
+      cellsInput.value = '';
+      syncGrid();
+    });
+    gridEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.grid-cell');
+      const symbol = MC_SYMBOLS[activeKey];
+      if (btn) setCell(btn, current => (current === symbol ? ' ' : symbol));
+    });
+    gridEl.addEventListener('contextmenu', (e) => {
+      const btn = e.target.closest('.grid-cell');
+      if (!btn) return;
+      e.preventDefault();
+      setCell(btn, () => ' ');
+    });
+
+    $('#mc-generate').addEventListener('click', () => {
+      const out = $('#mc-out').value.trim();
+      const qty = $('#mc-out-qty').value.trim() || '1';
+      if (!out) { showToast(t('shaped.errOut'), 'error'); $('#mc-out').focus(); return; }
+      const rows = visibleRows();
+      const used = MC_SYMBOLS.split('').filter(symbol => rows.some(row => row.includes(symbol)));
+      if (!used.length) { showToast(t('mechanicalCrafting.errGrid'), 'error'); return; }
+      const pairs = [];
+      const missing = [];
+      used.forEach(symbol => {
+        const index = MC_SYMBOLS.indexOf(symbol);
+        const raw = ($(`#mc-key-${index}`)?.value || '').trim();
+        const id = raw.replace(/^#/, '');
+        const tag = raw.startsWith('#') || $(`#mc-tag-${index}`)?.checked ? '#' : '';
+        if (id) pairs.push(`      ${jsKey(symbol)}: '${tag}${esc(id)}'`);
+        else missing.push(symbol);
+      });
+      if (missing.length) {
+        showToast(t('shaped.errKeys', { keys: missing.join(', ') }), 'error');
+        $(`#mc-key-${MC_SYMBOLS.indexOf(missing[0])}`)?.focus();
+        return;
+      }
+      const pattern = rows.map(row => `      '${esc(row)}'`).join(',\n');
+      const mirrored = $('#mc-mirrored').checked ? '' : '.acceptMirrored(false)';
+      generateAndCopy(`  event.recipes.create.mechanical_crafting(\n    Item.of('${esc(out)}', ${qty}),\n    [\n${pattern}\n    ],\n    {\n${pairs.join(',\n')}\n    }\n  )${mirrored}`);
+    });
+    bindExample('mc-example', 'mc-generate', () => {
+      $('#mc-out').value = 'create:crushing_wheel';
+      $('#mc-out-qty').value = '2';
+      $('#mc-width').value = '5';
+      $('#mc-height').value = '5';
+      $('#mc-mirrored').checked = false;
+      [['create:andesite_alloy', false], ['minecraft:planks', true], ['c:stones', true]].forEach(([id, tag], i) => {
+        $(`#mc-key-${i}`).value = id;
+        $(`#mc-tag-${i}`).checked = tag;
+      });
+      cellsInput.value = packRows([' AAA ', 'AABAA', 'ABCBA', 'AABAA', ' AAA ']);
+      syncGrid();
+    });
+  }),
   mixer: {
     label: 'mixer.label',
     title: 'mixer.title',
@@ -4448,6 +4692,46 @@ const SCREENS = {
       });
     }
   },
+  emptying: addonScreen('emptying', 'emptying', 'emptying.accent', 'common.create', 'blue', (root) => {
+    root.innerHTML = `
+      ${tagInputField('em-tag', 'em-in', t('emptying.in'), 'minecraft:honey_bottle')}
+      <div class="field-row">
+        ${field(t('emptying.fluid'), textInput('em-fluid', 'create:honey'))}
+        <div class="field narrow">
+          <label class="field">
+            <span class="field-label">${t('filling.mb')}</span>
+            <input type="number" id="em-mb" class="input mono" min="1" data-v="qty" value="250">
+          </label>
+        </div>
+      </div>
+      <span class="field-hint" style="margin-bottom:18px;">${t('emptying.mbHint')}</span>
+      ${itemOutputField('em', 'minecraft:glass_bottle', t('emptying.out'))}
+      ${addonActions('em', 'emptying.generate', 'btn-blue')}
+    `;
+    bindExample('em-example', 'em-generate', () => {
+      $('#em-in').value = 'minecraft:honey_bottle';
+      $('#em-tag').checked = false;
+      $('#em-fluid').value = 'create:honey';
+      $('#em-mb').value = '250';
+      $('#em-out').value = 'minecraft:glass_bottle';
+      $('#em-out-qty').value = '1';
+    });
+    $('#em-generate').addEventListener('click', () => {
+      const input = $('#em-in').value.trim();
+      const fluid = $('#em-fluid').value.trim();
+      const amount = $('#em-mb').value.trim();
+      const out = $('#em-out').value.trim();
+      const qty = Number($('#em-out-qty').value.trim() || '1');
+      if (!input || !fluid || !amount) { showToast(t('emptying.err'), 'error'); return; }
+      const results = [{ id: fluid, amount: Number(amount) }];
+      if (out) results.unshift(qty > 1 ? { id: out, count: qty } : { id: out });
+      customRecipeGenerate({
+        type: 'create:emptying',
+        ingredients: [jsonIngredient(input, input.startsWith('#') || $('#em-tag').checked)],
+        results
+      });
+    });
+  }),
   sandpaper: {
     label: 'sandpaper.label',
     title: 'sandpaper.title',
