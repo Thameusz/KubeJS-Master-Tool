@@ -11,6 +11,8 @@ const I18N = {
   pt: {
     'brand.sub': 'Gerador de receitas',
     'nav.aria': 'Tipos de receita',
+    'nav.vanilla.section': 'Vanilla',
+    'nav.create.section': 'Create',
     'nav.shaped.label': 'Crafting Table', 'nav.shaped.hint': 'Vanilla',
     'nav.furnace.label': 'Fornalha', 'nav.furnace.hint': 'Smelting',
     'nav.mixer.label': 'Mixer', 'nav.mixer.hint': 'Create',
@@ -603,6 +605,8 @@ const I18N = {
   en: {
     'brand.sub': 'Recipe generator',
     'nav.aria': 'Recipe types',
+    'nav.vanilla.section': 'Vanilla',
+    'nav.create.section': 'Create',
     'nav.shaped.label': 'Crafting Table', 'nav.shaped.hint': 'Vanilla',
     'nav.furnace.label': 'Furnace', 'nav.furnace.hint': 'Smelting',
     'nav.mixer.label': 'Mixer', 'nav.mixer.hint': 'Create',

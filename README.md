@@ -11,6 +11,7 @@ Gerador de receitas KubeJS para Minecraft (vanilla, Create, Mekanism, Applied En
 - 5 telas para Applied Energistics 2: Charger, Inscriber, Transform, Entropy e Matter Cannon, gerando o JSON nativo do AE2 com `event.custom`, sem addon adicional.
 - 9 telas para os registros de receita do [ForgeWeave](https://github.com/gkissel/forgeweave): Fusão, Fundição, Ligas, Combustível, Entidades, Núcleos, Modificadores, Gravação e Bancada de Modificadores, geradas com `ServerEvents.registry` e `event.createFromJson`.
 - Interface em português (padrão) e inglês.
+- Sidebar organizada por categoria: Vanilla, Create, Mekanism, Applied Energistics 2, ForgeWeave e Utilitário.
 - **Busca e favoritos**: pesquisa por aba, título, mod ou ID, ignorando acentos; favoritos persistentes com filtro dedicado.
 - Exemplos prontos, rascunhos automáticos por aba, histórico (filtrar por tipo, fixar/copiar/carregar) e botão **Limpar** por tela.
 - **Backup local**: exportar/importar rascunhos, histórico, script, idioma e favoritos em `kubejs-master-tool-backup.json`.
@@ -65,6 +66,7 @@ Static KubeJS recipe generator for Minecraft (vanilla, Create, Mekanism, Applied
 - 5 screens for Applied Energistics 2: Charger, Inscriber, Transform, Entropy and Matter Cannon, generating native AE2 JSON with `event.custom`, with no additional addon.
 - 9 screens for [ForgeWeave](https://github.com/gkissel/forgeweave) recipe registries: Melting, Casting, Alloying, Fuel, Entity Melting, Core Transform, Modifiers, Embossing and Modifier Worktable, generated with `ServerEvents.registry` and `event.createFromJson`.
 - Portuguese (default) and English interface.
+- Sidebar grouped by category: Vanilla, Create, Mekanism, Applied Energistics 2, ForgeWeave and Utility.
 - **Search and favorites**: search by tab, title, mod or ID with accent-insensitive matching; persistent favorites with a dedicated filter.
 - Ready examples, per-tab drafts, history (filter by type, pin/copy/load) and a per-screen **Clear** button.
 - **Local backup**: export/import drafts, history, script, language and favorites as `kubejs-master-tool-backup.json`.

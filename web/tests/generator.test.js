@@ -1201,6 +1201,33 @@ check('Mekanism rotary supports both directions and each direction independently
   assert(chemicalOnly.includes('fluid_output:'));
 });
 
+check('sidebar groups Vanilla and Create in separate categories', () => {
+  const sections = $$('.nav-section');
+  const screensInSection = header => {
+    const result = [];
+    for (let node = header.nextElementSibling; node && !node.classList.contains('nav-section'); node = node.nextElementSibling) {
+      if (node.classList.contains('nav-entry')) result.push(node.dataset.screen);
+    }
+    return result;
+  };
+  const vanilla = sections.find(s => s.textContent.includes('Vanilla'));
+  const create = sections.find(s => s.textContent.includes('Create'));
+  assert(vanilla && create, 'Vanilla and Create headers are present');
+  assert.deepStrictEqual(screensInSection(vanilla), ['shaped', 'furnace', 'blasting', 'stonecutting', 'smithing']);
+  assert.deepStrictEqual(screensInSection(create), [
+    'mixer', 'compacting', 'crusher', 'milling', 'cutting', 'filling', 'sandpaper',
+    'splashing', 'haunting', 'itemApplication', 'deployer', 'pressing', 'sequenced'
+  ]);
+  const input = $('#nav-search-input');
+  input.value = 'smithing';
+  input.dispatchEvent(new ctx.Event('input'));
+  assert.strictEqual(vanilla.hidden, false);
+  assert.strictEqual(create.hidden, true);
+  input.value = '';
+  input.dispatchEvent(new ctx.Event('input'));
+  assert.strictEqual(create.hidden, false);
+});
+
 check('sidebar search filters by mod, accents and clears empty results', () => {
   app('setNavFavorites([])');
   const input = $('#nav-search-input');
