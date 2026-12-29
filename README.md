@@ -57,10 +57,13 @@ Tudo é lido no navegador e nada é enviado. O resultado fica no IndexedDB deste
 
 ```powershell
 node web/tests/generator.test.js
+node web/tests/golden.test.js
 node web/tests/pack.test.js
 ```
 
-Os testes validam as 55 abas em PT e EN, os dois modos da Crafting Table, o código JavaScript gerado, as integrações Mekanism/AE2/ForgeWeave, o pacote químico, categorias recolhíveis, busca e favoritos, listas dinâmicas e rascunhos, validação de campos, script completo e botão Limpar. O segundo arquivo cobre a leitura de zip, a extração e a filtragem de IDs, a busca e os ícones.
+Os testes validam as 55 abas em PT e EN, os dois modos da Crafting Table, o código JavaScript gerado, as integrações Mekanism/AE2/ForgeWeave, o pacote químico, categorias recolhíveis, busca e favoritos, listas dinâmicas e rascunhos, validação de campos, script completo e botão Limpar. `golden.test.js` confere que cada tela continua gerando o código gravado em `golden.json`; depois de uma mudança intencional, rode com `--update` e revise o diff. `pack.test.js` cobre a leitura de zip, a extração e a filtragem de IDs, a busca e os ícones.
+
+Para comparar todas as telas com outra versão em cerca de 5000 variações (leva alguns minutos): `node web/tests/compare.js <revisão do git>`.
 
 ## 🌐 Publicação (GitHub Pages)
 
@@ -127,7 +130,9 @@ Everything is read in the browser and nothing is uploaded. The result is kept in
 
 ## 🧪 Tests
 
-`node web/tests/generator.test.js` and `node web/tests/pack.test.js`
+`node web/tests/generator.test.js`, `golden.test.js` and `pack.test.js` in the same folder. `golden.test.js` checks that every screen still generates the code recorded in `golden.json`; after an intended change, run it with `--update` and review the diff.
+
+To compare every screen with another version over about 5000 variations (takes minutes): `node web/tests/compare.js <git revision>`.
 
 ## 🌐 GitHub Pages
 
