@@ -571,6 +571,7 @@ check('blasting screen supports smoking and campfireCooking', () => {
 
 check('script reorder and backup export/import work', () => {
   ctx.localStorage.clear();
+  app("setNavFavorites(['shaped', 'aeCharger'])");
   clickExampleFor('shaped');
   $('#btn-add-script').click();
   clickExampleFor('furnace');
@@ -598,7 +599,9 @@ check('script reorder and backup export/import work', () => {
   assert.strictEqual(backup.version, 1);
   assert.strictEqual(backup.script.length, 2);
   assert(backup.history.length >= 1);
+  assert.deepStrictEqual(backup.favorites.sort(), ['aeCharger', 'shaped']);
   ctx.localStorage.clear();
+  app('setNavFavorites([])');
   app('saveScript([])');
   app("localStorage.setItem('kubejs-master-tool-history','[]')");
   ctx.FileReader = class { readAsText() { this.onload(); } get result() { return JSON.stringify(backup); } };
@@ -606,6 +609,8 @@ check('script reorder and backup export/import work', () => {
   assert.strictEqual(app('loadScript().length'), 2);
   assert.strictEqual(app('loadScript().map(e => e.screen)').join(','), 'furnace,shaped');
   assert(app('loadHistory().length') >= 1);
+  assert.strictEqual(app('[...navFavorites].sort().join(",")'), 'aeCharger,shaped');
+  app('setNavFavorites([])');
   ctx.FileReader = class { readAsText() { this.result = 'not json'; this.onload(); } };
   app('importBackupFile({})');
   assert($('#toast-msg').textContent.length > 0);
@@ -1079,6 +1084,166 @@ check('Mekanism and AE2 entries share the regular Script builder', () => {
   assert(!built.includes('ServerEvents.registry'));
   assert.doesNotThrow(() => new vm.Script(built));
   assert.strictEqual(app('loadScript()').length, 3);
+});
+
+/* ------------------------------------------------------------------ */
+/* Mekanism chemical package and sidebar tools                         */
+/* ------------------------------------------------------------------ */
+const expectedChemical = {
+  mekChemicalInfusing: ['method', 'chemical_infusing'],
+  mekOxidizing: ['method', 'oxidizing'],
+  mekDissolution: ['method', 'dissolution'],
+  mekWashing: ['method', 'washing'],
+  mekCrystallizing: ['method', 'crystallizing'],
+  mekReaction: ['custom', 'reaction'],
+  mekRotary: ['custom', 'rotary'],
+  mekSeparating: ['method', 'separating']
+};
+
+check('all 8 Mekanism chemical screens generate valid recipes (PT/EN)', () => {
+  for (const langCode of ['pt', 'en']) {
+    $(`.lang-btn[data-lang="${langCode}"]`).click();
+    for (const [key, [kind, expected]] of Object.entries(expectedChemical)) {
+      const code = clickExampleFor(key);
+      if (kind === 'method') assert(code.includes(`event.recipes.mekanism.${expected}(`), `${key} (${langCode}): wrong method:\n${code}`);
+      else {
+        assert(code.includes('event.custom('), `${key} (${langCode}): missing event.custom`);
+        assert(code.includes(`type: 'mekanism:${expected}'`), `${key} (${langCode}): wrong type:\n${code}`);
+      }
+      assert(!/\bundefined\b|\bNaN\b/.test(code), `${key} (${langCode}): invalid generated value`);
+      assert.doesNotThrow(() => new vm.Script(`ServerEvents.recipes(event => {\n${code}\n})`), `${key} (${langCode}): invalid JavaScript`);
+    }
+  }
+  $('.lang-btn[data-lang="pt"]').click();
+});
+
+check('Mekanism chemical infuser, dissolution, washer, crystallizer and separator match the schemas', () => {
+  const infuser = clickExampleFor('mekChemicalInfusing');
+  assert(infuser.includes("'1x mekanism:water_vapor'"));
+  assert(infuser.includes("'2x mekanism:hydrogen'"));
+  assert(infuser.includes("'1x mekanism:oxygen'"));
+
+  const dissolution = clickExampleFor('mekDissolution');
+  assert(dissolution.includes("'1000x mekanism:dirty_iron'"));
+  assert(dissolution.includes("'#c:ores/iron'"));
+  assert(dissolution.includes("'1x mekanism:sulfuric_acid'"));
+  assert(dissolution.includes('true'));
+
+  const washing = clickExampleFor('mekWashing');
+  assert(washing.includes("'1x mekanism:clean_iron'"));
+  assert(washing.includes("'5x #minecraft:water'"));
+  assert(washing.includes("'1x mekanism:dirty_iron'"));
+
+  const crystallizing = clickExampleFor('mekCrystallizing');
+  assert(crystallizing.includes("Item.of('mekanism:crystal_iron', 1)"));
+  assert(crystallizing.includes("'200x mekanism:clean_iron'"));
+
+  const separating = clickExampleFor('mekSeparating');
+  assert(separating.includes("'2x mekanism:hydrogen'"));
+  assert(separating.includes("'1x mekanism:oxygen'"));
+  assert(separating.includes("'2x #minecraft:water'"));
+  $('#mek-separating-energy').value = '2';
+  $('#mek-separating-generate').click();
+  assert($('#code-output-text').textContent.includes("'2x #minecraft:water',\n    2\n"));
+});
+
+check('Mekanism reaction supports native inputs, energy and optional outputs', () => {
+  const both = clickExampleFor('mekReaction');
+  assert(both.includes("item_input: { item: 'mekanism:substrate', count: 1 }"));
+  assert(both.includes("fluid_input: { tag: 'minecraft:water', amount: 200 }"));
+  assert(both.includes("chemical_input: { chemical: 'mekanism:ethene', amount: 100 }"));
+  assert(both.includes('duration: 400'));
+  assert(both.includes('energy_required: 200'));
+  assert(both.includes("item_output: { id: 'mekanism:substrate', count: 8 }"));
+  assert(both.includes("chemical_output: { id: 'mekanism:oxygen', amount: 10 }"));
+
+  $('#mek-reaction-item-out-out').value = '';
+  $('#mek-reaction-energy').value = '0';
+  $('#mek-reaction-generate').click();
+  const chemicalOnly = $('#code-output-text').textContent;
+  assert(!chemicalOnly.includes('item_output:'));
+  assert(chemicalOnly.includes('chemical_output:'));
+  assert(!chemicalOnly.includes('energy_required:'));
+  $('#mek-reaction-chemical-out-out').value = '';
+  $('#mek-reaction-generate').click();
+  assert.strictEqual($('#code-output-text').textContent, chemicalOnly);
+  $('#mek-reaction-energy').value = '-1';
+  $('#mek-reaction-generate').click();
+  assert($('#mek-reaction-energy').classList.contains('input-error'));
+});
+
+check('Mekanism rotary supports both directions and each direction independently', () => {
+  const both = clickExampleFor('mekRotary');
+  for (const field of ['fluid_input', 'chemical_output', 'chemical_input', 'fluid_output']) assert(both.includes(`${field}:`), field);
+  assert(both.includes("fluid_input: { tag: 'minecraft:water', amount: 1 }"));
+  assert(both.includes("chemical_output: { id: 'mekanism:water_vapor', amount: 1 }"));
+  assert(both.includes("chemical_input: { chemical: 'mekanism:water_vapor', amount: 1 }"));
+  assert(both.includes("fluid_output: { id: 'minecraft:water', amount: 1 }"));
+
+  $('#mek-rotary-mode').value = 'fluidToChemical';
+  $('#mek-rotary-mode').dispatchEvent(new ctx.Event('change'));
+  assert.strictEqual($('#mek-rotary-f2c').hidden, false);
+  assert.strictEqual($('#mek-rotary-c2f').hidden, true);
+  $('#mek-rotary-generate').click();
+  const fluidOnly = $('#code-output-text').textContent;
+  assert(fluidOnly.includes('fluid_input:'));
+  assert(fluidOnly.includes('chemical_output:'));
+  assert(!fluidOnly.includes('chemical_input:'));
+  assert(!fluidOnly.includes('fluid_output:'));
+
+  $('#mek-rotary-mode').value = 'chemicalToFluid';
+  $('#mek-rotary-mode').dispatchEvent(new ctx.Event('change'));
+  $('#mek-rotary-generate').click();
+  const chemicalOnly = $('#code-output-text').textContent;
+  assert(!chemicalOnly.includes('fluid_input:'));
+  assert(!chemicalOnly.includes('chemical_output:'));
+  assert(chemicalOnly.includes('chemical_input:'));
+  assert(chemicalOnly.includes('fluid_output:'));
+});
+
+check('sidebar search filters by mod, accents and clears empty results', () => {
+  app('setNavFavorites([])');
+  const input = $('#nav-search-input');
+  const visible = () => $$('.nav-entry').filter(entry => !entry.hidden).length;
+  assert.strictEqual(visible(), 50);
+  input.value = 'forgeweave';
+  input.dispatchEvent(new ctx.Event('input'));
+  assert.strictEqual(visible(), 9);
+  input.value = 'fusao';
+  input.dispatchEvent(new ctx.Event('input'));
+  assert.strictEqual(visible(), 2);
+  input.value = 'mekanism';
+  input.dispatchEvent(new ctx.Event('input'));
+  assert.strictEqual(visible(), 17);
+  input.value = 'nao-existe';
+  input.dispatchEvent(new ctx.Event('input'));
+  assert.strictEqual(visible(), 0);
+  assert.strictEqual($('#nav-empty').hidden, false);
+  $('#nav-search-clear').click();
+  assert.strictEqual(visible(), 50);
+  assert.strictEqual(input.value, '');
+});
+
+check('favorites persist, filter navigation and survive language changes', () => {
+  app('setNavFavorites([])');
+  const visibleScreens = () => $$('.nav-entry').filter(entry => !entry.hidden).map(entry => entry.dataset.screen);
+  $('.nav-fav[data-screen="shaped"]').click();
+  $('.nav-fav[data-screen="aeCharger"]').click();
+  assert.strictEqual($('#nav-favorites-count').textContent, '2');
+  const stored = JSON.parse(ctx.localStorage.getItem('kubejs-master-tool-favorites'));
+  assert.deepStrictEqual(stored.sort(), ['aeCharger', 'shaped']);
+  $('#nav-favorites-filter').click();
+  assert.deepStrictEqual(visibleScreens().sort(), ['aeCharger', 'shaped']);
+  assert.strictEqual($('#nav-favorites-filter').getAttribute('aria-pressed'), 'true');
+  $('.nav-fav[data-screen="shaped"]').click();
+  assert.deepStrictEqual(visibleScreens(), ['aeCharger']);
+  $('.lang-btn[data-lang="en"]').click();
+  assert($('.nav-fav[data-screen="aeCharger"]').getAttribute('aria-label').includes('Unfavorite'));
+  assert.deepStrictEqual(visibleScreens(), ['aeCharger']);
+  $('.lang-btn[data-lang="pt"]').click();
+  $('#nav-favorites-filter').click();
+  assert.strictEqual($$('.nav-entry').filter(entry => !entry.hidden).length, 50);
+  app('setNavFavorites([])');
 });
 
 console.log(`\n${passed} tests passed.`);

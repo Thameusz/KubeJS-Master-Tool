@@ -326,6 +326,7 @@ const I18N = {
     'common.forgeweave': 'ForgeWeave',
     'validation.idList': 'IDs inválidos: use mod:item_id separados por vírgula.',
     'validation.int': 'Informe um número inteiro válido.',
+    'validation.nonNegativeInt': 'Informe um inteiro maior ou igual a 0.',
     'fw.id': 'ID da receita',
     'fw.idPlaceholder': 'mypack:minha_receita',
     'fw.errFields': 'Preencha os campos obrigatórios.',
@@ -534,7 +535,70 @@ const I18N = {
     'ae2.entropy.generate': 'Gerar Entropy',
     'ae2.matterCannon.title': 'Matter Cannon Ammo',
     'ae2.matterCannon.desc': 'Gera o JSON nativo <code>ae2:matter_cannon</code> com <code>event.custom</code>, sem addon extra.',
-    'ae2.matterCannon.generate': 'Gerar Matter Cannon'
+    'ae2.matterCannon.generate': 'Gerar Matter Cannon',
+
+    /* Sidebar search / favorites */
+    'nav.search': 'Buscar receitas...',
+    'nav.searchLabel': 'Buscar tipos de receita',
+    'nav.searchClear': 'Limpar busca',
+    'nav.favorites': 'Favoritos',
+    'nav.favorite': 'Favoritar',
+    'nav.unfavorite': 'Desfavoritar',
+    'nav.emptySearch': 'Nenhuma aba encontrada.',
+    'nav.emptyFavorites': 'Nenhum favorito ainda. Use a estrela ao lado de uma aba.',
+
+    /* Mekanism chemical machines */
+    'nav.mekChemicalInfusing.label': 'Chemical Infuser', 'nav.mekChemicalInfusing.hint': 'Mekanism',
+    'nav.mekOxidizing.label': 'Oxidizer', 'nav.mekOxidizing.hint': 'Mekanism',
+    'nav.mekDissolution.label': 'Dissolution', 'nav.mekDissolution.hint': 'Mekanism',
+    'nav.mekWashing.label': 'Washer', 'nav.mekWashing.hint': 'Mekanism',
+    'nav.mekCrystallizing.label': 'Crystallizer', 'nav.mekCrystallizing.hint': 'Mekanism',
+    'nav.mekReaction.label': 'Reaction (PRC)', 'nav.mekReaction.hint': 'Mekanism',
+    'nav.mekRotary.label': 'Rotary', 'nav.mekRotary.hint': 'Mekanism',
+    'nav.mekSeparating.label': 'Separator', 'nav.mekSeparating.hint': 'Mekanism',
+    'mek.chemicalOutput': 'Químico de saída',
+    'mek.chemicalOutputOptional': 'Output químico (opcional)',
+    'mek.fluidInput': 'Fluido de entrada',
+    'mek.fluidOutput': 'Fluido de saída',
+    'mek.fluidAmount': 'Quantidade de fluido (mB)',
+    'mek.fluidTagHint': 'Marque # para usar uma tag de fluido.',
+    'mek.leftInput': 'Químico esquerdo',
+    'mek.rightInput': 'Químico direito',
+    'mek.leftOutput': 'Output esquerdo',
+    'mek.rightOutput': 'Output direito',
+    'mek.itemOutputOptional': 'Output de item (opcional)',
+    'mek.duration': 'Duração (ticks)',
+    'mek.energyRequired': 'Energia extra por tick em J (opcional)',
+    'mek.energyMultiplier': 'Multiplicador de energia (opcional)',
+    'mek.rotaryMode': 'Direção da conversão',
+    'mek.rotaryBoth': 'Fluido ⇄ químico (ambas)',
+    'mek.rotaryFluidToChemical': 'Fluido → químico',
+    'mek.rotaryChemicalToFluid': 'Químico → fluido',
+    'mek.errOneReactionOutput': 'Informe ao menos um output (item ou químico).',
+    'mek.chemicalInfusing.title': 'Chemical Infuser',
+    'mek.chemicalInfusing.desc': 'Combina dois químicos com <code>event.recipes.mekanism.chemical_infusing</code>. Requer KubeJS Mekanism.',
+    'mek.chemicalInfusing.generate': 'Gerar Chemical Infusing',
+    'mek.oxidizing.title': 'Chemical Oxidizer',
+    'mek.oxidizing.desc': 'Transforma item em químico com <code>event.recipes.mekanism.oxidizing</code>. Requer KubeJS Mekanism.',
+    'mek.oxidizing.generate': 'Gerar Oxidizing',
+    'mek.dissolution.title': 'Chemical Dissolution Chamber',
+    'mek.dissolution.desc': 'Gera <code>event.recipes.mekanism.dissolution</code> com item e químico. Requer KubeJS Mekanism.',
+    'mek.dissolution.generate': 'Gerar Dissolution',
+    'mek.washing.title': 'Chemical Washer',
+    'mek.washing.desc': 'Gera <code>event.recipes.mekanism.washing</code> com fluido e químico. Requer KubeJS Mekanism.',
+    'mek.washing.generate': 'Gerar Washing',
+    'mek.crystallizing.title': 'Chemical Crystallizer',
+    'mek.crystallizing.desc': 'Transforma químico em item com <code>event.recipes.mekanism.crystallizing</code>. Requer KubeJS Mekanism.',
+    'mek.crystallizing.generate': 'Gerar Crystallizing',
+    'mek.reaction.title': 'Pressurized Reaction Chamber',
+    'mek.reaction.desc': 'Gera o JSON nativo <code>mekanism:reaction</code> com outputs opcionais, duração e energia.',
+    'mek.reaction.generate': 'Gerar Reaction',
+    'mek.rotary.title': 'Rotary Condensentrator',
+    'mek.rotary.desc': 'Gera o JSON nativo <code>mekanism:rotary</code> com uma ou ambas as direções de conversão.',
+    'mek.rotary.generate': 'Gerar Rotary',
+    'mek.separating.title': 'Electrolytic Separator',
+    'mek.separating.desc': 'Separa fluido em dois químicos com <code>event.recipes.mekanism.separating</code>. Requer KubeJS Mekanism.',
+    'mek.separating.generate': 'Gerar Separating'
   },
   en: {
     'brand.sub': 'Recipe generator',
@@ -854,6 +918,7 @@ const I18N = {
     'common.forgeweave': 'ForgeWeave',
     'validation.idList': 'Invalid IDs: use mod:item_id separated by commas.',
     'validation.int': 'Enter a valid integer.',
+    'validation.nonNegativeInt': 'Enter an integer greater than or equal to 0.',
     'fw.id': 'Recipe ID',
     'fw.idPlaceholder': 'mypack:my_recipe',
     'fw.errFields': 'Fill in the required fields.',
@@ -1062,7 +1127,70 @@ const I18N = {
     'ae2.entropy.generate': 'Generate Entropy',
     'ae2.matterCannon.title': 'Matter Cannon Ammo',
     'ae2.matterCannon.desc': 'Generates native <code>ae2:matter_cannon</code> JSON with <code>event.custom</code>, with no extra addon.',
-    'ae2.matterCannon.generate': 'Generate Matter Cannon'
+    'ae2.matterCannon.generate': 'Generate Matter Cannon',
+
+    /* Sidebar search / favorites */
+    'nav.search': 'Search recipes...',
+    'nav.searchLabel': 'Search recipe types',
+    'nav.searchClear': 'Clear search',
+    'nav.favorites': 'Favorites',
+    'nav.favorite': 'Favorite',
+    'nav.unfavorite': 'Unfavorite',
+    'nav.emptySearch': 'No matching tabs.',
+    'nav.emptyFavorites': 'No favorites yet. Use the star next to a tab.',
+
+    /* Mekanism chemical machines */
+    'nav.mekChemicalInfusing.label': 'Chemical Infuser', 'nav.mekChemicalInfusing.hint': 'Mekanism',
+    'nav.mekOxidizing.label': 'Oxidizer', 'nav.mekOxidizing.hint': 'Mekanism',
+    'nav.mekDissolution.label': 'Dissolution', 'nav.mekDissolution.hint': 'Mekanism',
+    'nav.mekWashing.label': 'Washer', 'nav.mekWashing.hint': 'Mekanism',
+    'nav.mekCrystallizing.label': 'Crystallizer', 'nav.mekCrystallizing.hint': 'Mekanism',
+    'nav.mekReaction.label': 'Reaction (PRC)', 'nav.mekReaction.hint': 'Mekanism',
+    'nav.mekRotary.label': 'Rotary', 'nav.mekRotary.hint': 'Mekanism',
+    'nav.mekSeparating.label': 'Separator', 'nav.mekSeparating.hint': 'Mekanism',
+    'mek.chemicalOutput': 'Chemical output',
+    'mek.chemicalOutputOptional': 'Chemical output (optional)',
+    'mek.fluidInput': 'Fluid input',
+    'mek.fluidOutput': 'Fluid output',
+    'mek.fluidAmount': 'Fluid amount (mB)',
+    'mek.fluidTagHint': 'Check # to use a fluid tag.',
+    'mek.leftInput': 'Left chemical',
+    'mek.rightInput': 'Right chemical',
+    'mek.leftOutput': 'Left output',
+    'mek.rightOutput': 'Right output',
+    'mek.itemOutputOptional': 'Item output (optional)',
+    'mek.duration': 'Duration (ticks)',
+    'mek.energyRequired': 'Extra energy per tick in J (optional)',
+    'mek.energyMultiplier': 'Energy multiplier (optional)',
+    'mek.rotaryMode': 'Conversion direction',
+    'mek.rotaryBoth': 'Fluid ⇄ chemical (both)',
+    'mek.rotaryFluidToChemical': 'Fluid → chemical',
+    'mek.rotaryChemicalToFluid': 'Chemical → fluid',
+    'mek.errOneReactionOutput': 'Enter at least one output (item or chemical).',
+    'mek.chemicalInfusing.title': 'Chemical Infuser',
+    'mek.chemicalInfusing.desc': 'Combines two chemicals with <code>event.recipes.mekanism.chemical_infusing</code>. Requires KubeJS Mekanism.',
+    'mek.chemicalInfusing.generate': 'Generate Chemical Infusing',
+    'mek.oxidizing.title': 'Chemical Oxidizer',
+    'mek.oxidizing.desc': 'Turns an item into a chemical with <code>event.recipes.mekanism.oxidizing</code>. Requires KubeJS Mekanism.',
+    'mek.oxidizing.generate': 'Generate Oxidizing',
+    'mek.dissolution.title': 'Chemical Dissolution Chamber',
+    'mek.dissolution.desc': 'Generates <code>event.recipes.mekanism.dissolution</code> with an item and a chemical. Requires KubeJS Mekanism.',
+    'mek.dissolution.generate': 'Generate Dissolution',
+    'mek.washing.title': 'Chemical Washer',
+    'mek.washing.desc': 'Generates <code>event.recipes.mekanism.washing</code> with a fluid and a chemical. Requires KubeJS Mekanism.',
+    'mek.washing.generate': 'Generate Washing',
+    'mek.crystallizing.title': 'Chemical Crystallizer',
+    'mek.crystallizing.desc': 'Turns a chemical into an item with <code>event.recipes.mekanism.crystallizing</code>. Requires KubeJS Mekanism.',
+    'mek.crystallizing.generate': 'Generate Crystallizing',
+    'mek.reaction.title': 'Pressurized Reaction Chamber',
+    'mek.reaction.desc': 'Generates native <code>mekanism:reaction</code> JSON with optional outputs, duration and energy.',
+    'mek.reaction.generate': 'Generate Reaction',
+    'mek.rotary.title': 'Rotary Condensentrator',
+    'mek.rotary.desc': 'Generates native <code>mekanism:rotary</code> JSON with one or both conversion directions.',
+    'mek.rotary.generate': 'Generate Rotary',
+    'mek.separating.title': 'Electrolytic Separator',
+    'mek.separating.desc': 'Splits a fluid into two chemicals with <code>event.recipes.mekanism.separating</code>. Requires KubeJS Mekanism.',
+    'mek.separating.generate': 'Generate Separating'
   }
 };
 
@@ -1508,7 +1636,8 @@ function exportBackup() {
     lang,
     drafts: loadDrafts(),
     history: loadHistory(),
-    script: loadScript()
+    script: loadScript(),
+    favorites: [...navFavorites]
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
   const url = URL.createObjectURL(blob);
@@ -1532,6 +1661,7 @@ function importBackupFile(file) {
       if (Array.isArray(data.history)) { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(data.history)); } catch (_) {} }
       if (data.drafts && typeof data.drafts === 'object' && !Array.isArray(data.drafts)) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data.drafts)); } catch (_) {} }
       if (data.lang === 'pt' || data.lang === 'en') { lang = data.lang; try { localStorage.setItem(LANG_KEY, lang); } catch (_) {} }
+      if (Array.isArray(data.favorites)) setNavFavorites(data.favorites);
       cancelScriptEdit();
       applyStaticI18n();
       renderScript();
@@ -1581,6 +1711,7 @@ const VALIDATORS = {
   },
   idList: el => splitCsv(el.value).every(id => ID_RE.test(id)),
   int: el => /^-?\d+$/.test(el.value.trim()),
+  nonNegativeInt: el => /^\d+$/.test(el.value.trim()),
   posIntList: el => splitCsv(el.value).every(v => /^\d+$/.test(v) && Number(v) >= 1)
 };
 
@@ -1591,6 +1722,7 @@ const VALIDATION_MSG = {
   amount: 'validation.amount',
   idList: 'validation.idList',
   int: 'validation.int',
+  nonNegativeInt: 'validation.nonNegativeInt',
   posIntList: 'validation.amount'
 };
 
@@ -2554,12 +2686,390 @@ const MEKANISM_SCREENS = {
   })
 };
 
+/* ------------------------------------------------------------------ */
+/* Mekanism chemical package                                           */
+/* ------------------------------------------------------------------ */
+function mekChemicalOutputField(prefix, placeholder, label = t('mek.chemicalOutput'), amount = '1000') {
+  return `
+    <div class="field-row">
+      ${field(label, textInput(`${prefix}-out`, placeholder))}
+      <div class="field narrow">
+        <span class="field-label">${t('mek.chemicalAmount')}</span>
+        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
+      </div>
+    </div>`;
+}
+
+function mekChemicalInputField(prefix, label, placeholder, amount = '100') {
+  return `
+    <div class="field-row">
+      ${tagInputField(`${prefix}-tag`, `${prefix}-in`, label, placeholder, t('mek.chemicalTagHint'))}
+      <div class="field narrow">
+        <span class="field-label">${t('mek.chemicalAmount')}</span>
+        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
+      </div>
+    </div>`;
+}
+
+function mekFluidInputField(prefix, label, placeholder, amount = '1000') {
+  return `
+    <div class="field-row">
+      ${tagInputField(`${prefix}-tag`, `${prefix}-in`, label, placeholder, t('mek.fluidTagHint'))}
+      <div class="field narrow">
+        <span class="field-label">${t('mek.fluidAmount')}</span>
+        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
+      </div>
+    </div>`;
+}
+
+function mekFluidOutputField(prefix, label, placeholder, amount = '1000') {
+  return `
+    <div class="field-row">
+      ${field(label, textInput(`${prefix}-out`, placeholder))}
+      <div class="field narrow">
+        <span class="field-label">${t('mek.fluidAmount')}</span>
+        <input type="number" id="${prefix}-amount" class="input mono" min="1" data-v="qty" value="${escAttr(amount)}">
+      </div>
+    </div>`;
+}
+
+function mekChemicalOutputValue(id, amount) {
+  return `${amount}x ${String(id || '').trim().replace(/^#/, '')}`;
+}
+
+function mekGenerate(method, args) {
+  generateAndCopy(`  event.recipes.mekanism.${method}(\n    ${args.join(',\n    ')}\n  )`);
+}
+
+function mekChemicalOutputJson(id, amount) {
+  return { id: String(id || '').trim().replace(/^#/, ''), amount: Number(amount) };
+}
+
+function mekChemicalInputJson(id, tag, amount) {
+  const clean = String(id || '').trim().replace(/^#/, '');
+  return tag ? { tag: clean, amount: Number(amount) } : { chemical: clean, amount: Number(amount) };
+}
+
+function mekFluidInputJson(id, tag, amount) {
+  const clean = String(id || '').trim().replace(/^#/, '');
+  return tag ? { tag: clean, amount: Number(amount) } : { fluid: clean, amount: Number(amount) };
+}
+
+function mekSizedItemJson(id, tag, count) {
+  const clean = String(id || '').trim().replace(/^#/, '');
+  return tag ? { tag: clean, count: Number(count || '1') } : { item: clean, count: Number(count || '1') };
+}
+
+Object.assign(MEKANISM_SCREENS, {
+  mekChemicalInfusing: addonScreen('mekChemicalInfusing', 'mek.chemicalInfusing', 'mekanism.accent', 'common.mekanism', 'purple', (root) => {
+    const p = 'mek-chemical-infusing';
+    root.innerHTML = `
+      ${mekChemicalOutputField(p, 'mekanism:water_vapor', t('mek.chemicalOutput'), '1')}
+      ${mekChemicalInputField(`${p}-left`, t('mek.leftInput'), 'mekanism:hydrogen', '2')}
+      ${mekChemicalInputField(`${p}-right`, t('mek.rightInput'), 'mekanism:oxygen', '1')}
+      ${addonActions(p, 'mek.chemicalInfusing.generate', 'btn-purple')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-out`).value = 'mekanism:water_vapor';
+      $(`#${p}-amount`).value = '1';
+      for (const [side, id, amount] of [['left', 'mekanism:hydrogen', '2'], ['right', 'mekanism:oxygen', '1']]) {
+        $(`#${p}-${side}-in`).value = id;
+        $(`#${p}-${side}-amount`).value = amount;
+        $(`#${p}-${side}-tag`).checked = false;
+      }
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const out = $(`#${p}-out`).value.trim();
+      const left = $(`#${p}-left-in`).value.trim();
+      const right = $(`#${p}-right-in`).value.trim();
+      if (!out || !left || !right) { showToast(t('common.errFields'), 'error'); return; }
+      mekGenerate('chemical_infusing', [
+        `'${esc(mekChemicalOutputValue(out, $(`#${p}-amount`).value))}'`,
+        `'${esc(mekChemicalValue(left, $(`#${p}-left-tag`).checked, $(`#${p}-left-amount`).value))}'`,
+        `'${esc(mekChemicalValue(right, $(`#${p}-right-tag`).checked, $(`#${p}-right-amount`).value))}'`
+      ]);
+    });
+  }),
+
+  mekOxidizing: addonScreen('mekOxidizing', 'mek.oxidizing', 'mekanism.accent', 'common.mekanism', 'purple', (root) => {
+    const p = 'mek-oxidizing';
+    root.innerHTML = `
+      ${mekInputField(`${p}-input`, t('common.input'), 'mekanism:yellow_cake_uranium')}
+      ${mekChemicalOutputField(p, 'mekanism:uranium_oxide', t('mek.chemicalOutput'), '100')}
+      ${addonActions(p, 'mek.oxidizing.generate', 'btn-purple')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-input-in`).value = 'mekanism:yellow_cake_uranium';
+      $(`#${p}-input-qty`).value = '1';
+      $(`#${p}-input-tag`).checked = false;
+      $(`#${p}-out`).value = 'mekanism:uranium_oxide';
+      $(`#${p}-amount`).value = '100';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const input = $(`#${p}-input-in`).value.trim();
+      const out = $(`#${p}-out`).value.trim();
+      if (!input || !out) { showToast(t('common.inout'), 'error'); return; }
+      mekGenerate('oxidizing', [
+        `'${esc(mekChemicalOutputValue(out, $(`#${p}-amount`).value))}'`,
+        `'${esc(mekItemValue(input, $(`#${p}-input-tag`).checked, $(`#${p}-input-qty`).value))}'`
+      ]);
+    });
+  }),
+
+  mekDissolution: addonScreen('mekDissolution', 'mek.dissolution', 'mekanism.accent', 'common.mekanism', 'purple', (root) => {
+    const p = 'mek-dissolution';
+    root.innerHTML = `
+      ${mekInputField(`${p}-input`, t('common.input'), 'c:ores/iron')}
+      ${mekChemicalInputField(`${p}-chemical`, t('mek.chemical'), 'mekanism:sulfuric_acid', '1')}
+      ${mekChemicalOutputField(p, 'mekanism:dirty_iron', t('mek.chemicalOutput'), '1000')}
+      <label class="check"><input type="checkbox" id="${p}-per-tick"><span class="check-label">${t('mek.perTick')}</span></label>
+      ${addonActions(p, 'mek.dissolution.generate', 'btn-purple')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-input-in`).value = 'c:ores/iron';
+      $(`#${p}-input-qty`).value = '1';
+      $(`#${p}-input-tag`).checked = true;
+      $(`#${p}-chemical-in`).value = 'mekanism:sulfuric_acid';
+      $(`#${p}-chemical-amount`).value = '1';
+      $(`#${p}-chemical-tag`).checked = false;
+      $(`#${p}-out`).value = 'mekanism:dirty_iron';
+      $(`#${p}-amount`).value = '1000';
+      $(`#${p}-per-tick`).checked = true;
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const input = $(`#${p}-input-in`).value.trim();
+      const chemical = $(`#${p}-chemical-in`).value.trim();
+      const out = $(`#${p}-out`).value.trim();
+      if (!input || !chemical || !out) { showToast(t('common.errFields'), 'error'); return; }
+      const args = [
+        `'${esc(mekChemicalOutputValue(out, $(`#${p}-amount`).value))}'`,
+        `'${esc(mekItemValue(input, $(`#${p}-input-tag`).checked, $(`#${p}-input-qty`).value))}'`,
+        `'${esc(mekChemicalValue(chemical, $(`#${p}-chemical-tag`).checked, $(`#${p}-chemical-amount`).value))}'`
+      ];
+      if ($(`#${p}-per-tick`).checked) args.push('true');
+      mekGenerate('dissolution', args);
+    });
+  }),
+
+  mekWashing: addonScreen('mekWashing', 'mek.washing', 'mekanism.accent', 'common.mekanism', 'blue', (root) => {
+    const p = 'mek-washing';
+    root.innerHTML = `
+      ${mekFluidInputField(`${p}-fluid`, t('mek.fluidInput'), 'minecraft:water', '5')}
+      ${mekChemicalInputField(`${p}-chemical`, t('mek.chemical'), 'mekanism:dirty_iron', '1')}
+      ${mekChemicalOutputField(p, 'mekanism:clean_iron', t('mek.chemicalOutput'), '1')}
+      ${addonActions(p, 'mek.washing.generate', 'btn-blue')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-fluid-in`).value = 'minecraft:water';
+      $(`#${p}-fluid-amount`).value = '5';
+      $(`#${p}-fluid-tag`).checked = true;
+      $(`#${p}-chemical-in`).value = 'mekanism:dirty_iron';
+      $(`#${p}-chemical-amount`).value = '1';
+      $(`#${p}-chemical-tag`).checked = false;
+      $(`#${p}-out`).value = 'mekanism:clean_iron';
+      $(`#${p}-amount`).value = '1';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const fluid = $(`#${p}-fluid-in`).value.trim();
+      const chemical = $(`#${p}-chemical-in`).value.trim();
+      const out = $(`#${p}-out`).value.trim();
+      if (!fluid || !chemical || !out) { showToast(t('common.errFields'), 'error'); return; }
+      mekGenerate('washing', [
+        `'${esc(mekChemicalOutputValue(out, $(`#${p}-amount`).value))}'`,
+        `'${esc(mekChemicalValue(fluid, $(`#${p}-fluid-tag`).checked, $(`#${p}-fluid-amount`).value))}'`,
+        `'${esc(mekChemicalValue(chemical, $(`#${p}-chemical-tag`).checked, $(`#${p}-chemical-amount`).value))}'`
+      ]);
+    });
+  }),
+
+  mekCrystallizing: addonScreen('mekCrystallizing', 'mek.crystallizing', 'mekanism.accent', 'common.mekanism', 'purple', (root) => {
+    const p = 'mek-crystallizing';
+    root.innerHTML = `
+      ${mekChemicalInputField(`${p}-chemical`, t('mek.chemical'), 'mekanism:clean_iron', '200')}
+      ${itemOutputField(p, 'mekanism:crystal_iron')}
+      ${addonActions(p, 'mek.crystallizing.generate', 'btn-purple')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-chemical-in`).value = 'mekanism:clean_iron';
+      $(`#${p}-chemical-amount`).value = '200';
+      $(`#${p}-chemical-tag`).checked = false;
+      $(`#${p}-out`).value = 'mekanism:crystal_iron';
+      $(`#${p}-out-qty`).value = '1';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const chemical = $(`#${p}-chemical-in`).value.trim();
+      const out = $(`#${p}-out`).value.trim();
+      if (!chemical || !out) { showToast(t('common.inout'), 'error'); return; }
+      mekGenerate('crystallizing', [
+        mekItemStack(out, $(`#${p}-out-qty`).value),
+        `'${esc(mekChemicalValue(chemical, $(`#${p}-chemical-tag`).checked, $(`#${p}-chemical-amount`).value))}'`
+      ]);
+    });
+  }),
+
+  mekReaction: addonScreen('mekReaction', 'mek.reaction', 'mekanism.accent', 'common.mekanism', 'purple', (root) => {
+    const p = 'mek-reaction';
+    root.innerHTML = `
+      ${mekInputField(`${p}-item`, t('common.input'), 'mekanism:substrate')}
+      ${mekFluidInputField(`${p}-fluid`, t('mek.fluidInput'), 'minecraft:water', '200')}
+      ${mekChemicalInputField(`${p}-chemical`, t('mek.chemical'), 'mekanism:ethene', '100')}
+      <div class="field-row">
+        ${field(t('mek.duration'), textInput(`${p}-duration`, '400', { v: 'qty', value: '400' }))}
+        ${field(t('mek.energyRequired'), textInput(`${p}-energy`, '0', { v: 'nonNegativeInt', value: '0' }))}
+      </div>
+      <div class="section-divider"></div>
+      ${itemOutputField(`${p}-item-out`, 'mekanism:substrate', t('mek.itemOutputOptional'))}
+      ${mekChemicalOutputField(`${p}-chemical-out`, 'mekanism:oxygen', t('mek.chemicalOutputOptional'), '10')}
+      ${addonActions(p, 'mek.reaction.generate', 'btn-purple')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-item-in`).value = 'mekanism:substrate';
+      $(`#${p}-item-qty`).value = '1';
+      $(`#${p}-item-tag`).checked = false;
+      $(`#${p}-fluid-in`).value = 'minecraft:water';
+      $(`#${p}-fluid-amount`).value = '200';
+      $(`#${p}-fluid-tag`).checked = true;
+      $(`#${p}-chemical-in`).value = 'mekanism:ethene';
+      $(`#${p}-chemical-amount`).value = '100';
+      $(`#${p}-chemical-tag`).checked = false;
+      $(`#${p}-duration`).value = '400';
+      $(`#${p}-energy`).value = '200';
+      $(`#${p}-item-out-out`).value = 'mekanism:substrate';
+      $(`#${p}-item-out-out-qty`).value = '8';
+      $(`#${p}-chemical-out-out`).value = 'mekanism:oxygen';
+      $(`#${p}-chemical-out-amount`).value = '10';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const item = $(`#${p}-item-in`).value.trim();
+      const fluid = $(`#${p}-fluid-in`).value.trim();
+      const chemical = $(`#${p}-chemical-in`).value.trim();
+      const duration = $(`#${p}-duration`).value.trim();
+      const itemOut = $(`#${p}-item-out-out`).value.trim();
+      const chemicalOut = $(`#${p}-chemical-out-out`).value.trim();
+      if (!item || !fluid || !chemical || !duration) { showToast(t('common.errFields'), 'error'); return; }
+      if (!itemOut && !chemicalOut) { showToast(t('mek.errOneReactionOutput'), 'error'); return; }
+      const data = {
+        type: 'mekanism:reaction',
+        item_input: mekSizedItemJson(item, $(`#${p}-item-tag`).checked, $(`#${p}-item-qty`).value),
+        fluid_input: mekFluidInputJson(fluid, $(`#${p}-fluid-tag`).checked, $(`#${p}-fluid-amount`).value),
+        chemical_input: mekChemicalInputJson(chemical, $(`#${p}-chemical-tag`).checked, $(`#${p}-chemical-amount`).value),
+        duration: Number(duration)
+      };
+      const energy = $(`#${p}-energy`).value.trim();
+      if (energy && Number(energy) > 0) data.energy_required = Number(energy);
+      if (itemOut) data.item_output = aeResult(itemOut, $(`#${p}-item-out-out-qty`).value);
+      if (chemicalOut) data.chemical_output = mekChemicalOutputJson(chemicalOut, $(`#${p}-chemical-out-amount`).value);
+      customRecipeGenerate(data);
+    });
+  }),
+
+  mekRotary: addonScreen('mekRotary', 'mek.rotary', 'mekanism.accent', 'common.mekanism', 'blue', (root) => {
+    const p = 'mek-rotary';
+    root.innerHTML = `
+      ${field(t('mek.rotaryMode'), addonSelect(`${p}-mode`, [
+        ['both', 'mek.rotaryBoth'],
+        ['fluidToChemical', 'mek.rotaryFluidToChemical'],
+        ['chemicalToFluid', 'mek.rotaryChemicalToFluid']
+      ]))}
+      <div id="${p}-f2c">
+        <div class="subsection-title">${t('mek.rotaryFluidToChemical')}</div>
+        ${mekFluidInputField(`${p}-fluid-in`, t('mek.fluidInput'), 'minecraft:water', '1')}
+        ${mekChemicalOutputField(`${p}-chemical-out`, 'mekanism:water_vapor', t('mek.chemicalOutput'), '1')}
+      </div>
+      <div id="${p}-c2f">
+        <div class="subsection-title">${t('mek.rotaryChemicalToFluid')}</div>
+        ${mekChemicalInputField(`${p}-chemical-in`, t('mek.chemical'), 'mekanism:water_vapor', '1')}
+        ${mekFluidOutputField(`${p}-fluid-out`, t('mek.fluidOutput'), 'minecraft:water', '1')}
+      </div>
+      ${addonActions(p, 'mek.rotary.generate', 'btn-blue')}
+    `;
+    $(`#${p}-mode`).classList.add('js-sync-visibility');
+    function syncMode() {
+      const mode = $(`#${p}-mode`).value;
+      $(`#${p}-f2c`).hidden = mode === 'chemicalToFluid';
+      $(`#${p}-c2f`).hidden = mode === 'fluidToChemical';
+    }
+    $(`#${p}-mode`).addEventListener('change', syncMode);
+    syncMode();
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-mode`).value = 'both';
+      $(`#${p}-fluid-in-in`).value = 'minecraft:water';
+      $(`#${p}-fluid-in-amount`).value = '1';
+      $(`#${p}-fluid-in-tag`).checked = true;
+      $(`#${p}-chemical-out-out`).value = 'mekanism:water_vapor';
+      $(`#${p}-chemical-out-amount`).value = '1';
+      $(`#${p}-chemical-in-in`).value = 'mekanism:water_vapor';
+      $(`#${p}-chemical-in-amount`).value = '1';
+      $(`#${p}-chemical-in-tag`).checked = false;
+      $(`#${p}-fluid-out-out`).value = 'minecraft:water';
+      $(`#${p}-fluid-out-amount`).value = '1';
+      syncMode();
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const mode = $(`#${p}-mode`).value;
+      const f2c = mode !== 'chemicalToFluid';
+      const c2f = mode !== 'fluidToChemical';
+      const data = { type: 'mekanism:rotary' };
+      if (f2c) {
+        const fluid = $(`#${p}-fluid-in-in`).value.trim();
+        const chemical = $(`#${p}-chemical-out-out`).value.trim();
+        if (!fluid || !chemical) { showToast(t('common.errFields'), 'error'); return; }
+        data.fluid_input = mekFluidInputJson(fluid, $(`#${p}-fluid-in-tag`).checked, $(`#${p}-fluid-in-amount`).value);
+        data.chemical_output = mekChemicalOutputJson(chemical, $(`#${p}-chemical-out-amount`).value);
+      }
+      if (c2f) {
+        const chemical = $(`#${p}-chemical-in-in`).value.trim();
+        const fluid = $(`#${p}-fluid-out-out`).value.trim();
+        if (!chemical || !fluid) { showToast(t('common.errFields'), 'error'); return; }
+        data.chemical_input = mekChemicalInputJson(chemical, $(`#${p}-chemical-in-tag`).checked, $(`#${p}-chemical-in-amount`).value);
+        data.fluid_output = { id: fluid, amount: Number($(`#${p}-fluid-out-amount`).value) };
+      }
+      customRecipeGenerate(data);
+    });
+  }),
+
+  mekSeparating: addonScreen('mekSeparating', 'mek.separating', 'mekanism.accent', 'common.mekanism', 'purple', (root) => {
+    const p = 'mek-separating';
+    root.innerHTML = `
+      ${mekFluidInputField(`${p}-fluid`, t('mek.fluidInput'), 'minecraft:water', '2')}
+      ${mekChemicalOutputField(`${p}-left`, 'mekanism:hydrogen', t('mek.leftOutput'), '2')}
+      ${mekChemicalOutputField(`${p}-right`, 'mekanism:oxygen', t('mek.rightOutput'), '1')}
+      ${field(t('mek.energyMultiplier'), textInput(`${p}-energy`, '1', { v: 'qty', value: '1' }))}
+      ${addonActions(p, 'mek.separating.generate', 'btn-purple')}
+    `;
+    bindExample(`${p}-example`, `${p}-generate`, () => {
+      $(`#${p}-fluid-in`).value = 'minecraft:water';
+      $(`#${p}-fluid-amount`).value = '2';
+      $(`#${p}-fluid-tag`).checked = true;
+      $(`#${p}-left-out`).value = 'mekanism:hydrogen';
+      $(`#${p}-left-amount`).value = '2';
+      $(`#${p}-right-out`).value = 'mekanism:oxygen';
+      $(`#${p}-right-amount`).value = '1';
+      $(`#${p}-energy`).value = '1';
+    });
+    $(`#${p}-generate`).addEventListener('click', () => {
+      const fluid = $(`#${p}-fluid-in`).value.trim();
+      const left = $(`#${p}-left-out`).value.trim();
+      const right = $(`#${p}-right-out`).value.trim();
+      if (!fluid || !left || !right) { showToast(t('common.errFields'), 'error'); return; }
+      const args = [
+        `'${esc(mekChemicalOutputValue(left, $(`#${p}-left-amount`).value))}'`,
+        `'${esc(mekChemicalOutputValue(right, $(`#${p}-right-amount`).value))}'`,
+        `'${esc(mekChemicalValue(fluid, $(`#${p}-fluid-tag`).checked, $(`#${p}-fluid-amount`).value))}'`
+      ];
+      const energy = $(`#${p}-energy`).value.trim();
+      if (energy && energy !== '1') args.push(energy);
+      mekGenerate('separating', args);
+    });
+  })
+});
+
 /* Applied Energistics 2 native recipe JSON (KubeJS event.custom) */
 function aeResult(id, qty) {
   return { id, count: Number(qty || '1') };
 }
 
-function aeGenerate(data) {
+function customRecipeGenerate(data) {
   generateAndCopy(`  event.custom(${jsLiteral(data, 1)})`);
 }
 
@@ -2581,7 +3091,7 @@ const AE2_SCREENS = {
       const input = $(`#${p}-in`).value.trim();
       const out = $(`#${p}-out`).value.trim();
       if (!input || !out) { showToast(t('common.inout'), 'error'); return; }
-      aeGenerate({
+      customRecipeGenerate({
         type: 'ae2:charger',
         ingredient: jsonIngredient(input, $(`#${p}-tag`).checked),
         result: aeResult(out, $(`#${p}-out-qty`).value)
@@ -2624,7 +3134,7 @@ const AE2_SCREENS = {
       const bottom = $(`#${p}-bottom`).value.trim();
       if (top) ingredients.top = jsonIngredient(top, $(`#${p}-top-tag`).checked);
       if (bottom) ingredients.bottom = jsonIngredient(bottom, $(`#${p}-bottom-tag`).checked);
-      aeGenerate({
+      customRecipeGenerate({
         type: 'ae2:inscriber',
         mode: $(`#${p}-mode`).value,
         ingredients,
@@ -2703,7 +3213,7 @@ const AE2_SCREENS = {
       const type = $(`#${p}-circumstance`).value;
       const fluid = $(`#${p}-fluid`).value.trim();
       if (type === 'fluid' && !fluid) { showToast(t('ae2.errFields'), 'error'); return; }
-      aeGenerate({
+      customRecipeGenerate({
         type: 'ae2:transform',
         ingredients,
         result: aeResult(out, $(`#${p}-out-qty`).value),
@@ -2763,7 +3273,7 @@ const AE2_SCREENS = {
       const outputData = outputType === 'drops'
         ? { drops: [aeResult(output, $(`#${p}-out-qty`).value)] }
         : { [outputType]: { id: output } };
-      aeGenerate({
+      customRecipeGenerate({
         type: 'ae2:entropy',
         mode: $(`#${p}-mode`).value,
         input: { [inputType]: { id: input } },
@@ -2788,7 +3298,7 @@ const AE2_SCREENS = {
       const ammo = $(`#${p}-ammo`).value.trim();
       const weight = $(`#${p}-weight`).value.trim();
       if (!ammo || !weight) { showToast(t('ae2.errFields'), 'error'); return; }
-      aeGenerate({
+      customRecipeGenerate({
         type: 'ae2:matter_cannon',
         ammo: jsonIngredient(ammo, $(`#${p}-tag`).checked),
         weight: Number(weight)
@@ -4317,16 +4827,135 @@ function renderScreen(key, preserved = null) {
   setOutput(t('output.placeholder'));
 }
 
+/* ------------------------------------------------------------------ */
+/* Sidebar search and favorites                                       */
+/* ------------------------------------------------------------------ */
+const NAV_FAVORITES_KEY = 'kubejs-master-tool-favorites';
+let navFavorites = (() => {
+  try {
+    const values = JSON.parse(localStorage.getItem(NAV_FAVORITES_KEY) || '[]');
+    return new Set(Array.isArray(values) ? values.filter(key => typeof key === 'string' && SCREENS[key]) : []);
+  } catch (_) { return new Set(); }
+})();
+let navFavoritesOnly = false;
+
+function normalizeNavText(value) {
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+function saveNavFavorites() {
+  try { localStorage.setItem(NAV_FAVORITES_KEY, JSON.stringify([...navFavorites])); } catch (_) {}
+}
+
+function syncNavFavoriteButtons() {
+  $$('.nav-fav').forEach(btn => {
+    const screen = btn.dataset.screen;
+    const active = navFavorites.has(screen);
+    const def = SCREENS[screen];
+    const label = def ? t(def.label) : screen;
+    const title = `${t(active ? 'nav.unfavorite' : 'nav.favorite')}: ${label}`;
+    btn.textContent = active ? '★' : '☆';
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+    btn.setAttribute('aria-label', title);
+    btn.title = title;
+  });
+  const filter = $('#nav-favorites-filter');
+  if (filter) {
+    filter.classList.toggle('active', navFavoritesOnly);
+    filter.setAttribute('aria-pressed', String(navFavoritesOnly));
+  }
+  if ($('#nav-favorites-count')) $('#nav-favorites-count').textContent = String(navFavorites.size);
+}
+
+function filterNav() {
+  const nav = $('#nav');
+  if (!nav) return;
+  const query = normalizeNavText($('#nav-search-input')?.value);
+  let visible = 0;
+  $$('.nav-entry', nav).forEach(entry => {
+    const btn = entry.querySelector('.nav-item');
+    const screen = btn.dataset.screen;
+    const def = SCREENS[screen];
+    const searchText = `${btn.textContent} ${screen} ${def ? `${t(def.title)} ${t(def.badge)}` : ''}`;
+    const matchesQuery = !query || normalizeNavText(searchText).includes(query);
+    const matchesFavorite = !navFavoritesOnly || navFavorites.has(screen);
+    entry.hidden = !(matchesQuery && matchesFavorite);
+    if (!entry.hidden) visible++;
+  });
+  $$('.nav-section', nav).forEach(section => {
+    let hasVisible = false;
+    for (let node = section.nextElementSibling; node && !node.classList.contains('nav-section'); node = node.nextElementSibling) {
+      if (node.classList.contains('nav-entry') && !node.hidden) { hasVisible = true; break; }
+    }
+    section.hidden = !hasVisible;
+  });
+  const empty = $('#nav-empty');
+  if (empty) {
+    empty.hidden = visible > 0;
+    empty.textContent = t(navFavoritesOnly && !navFavorites.size ? 'nav.emptyFavorites' : 'nav.emptySearch');
+  }
+  const clear = $('#nav-search-clear');
+  if (clear) clear.hidden = !query;
+}
+
+function setNavFavorites(values) {
+  navFavorites = new Set((Array.isArray(values) ? values : []).filter(key => typeof key === 'string' && SCREENS[key]));
+  saveNavFavorites();
+  syncNavFavoriteButtons();
+  filterNav();
+}
+
+function initNavTools() {
+  const nav = $('#nav');
+  $$('.nav-item', nav).forEach(btn => {
+    const entry = document.createElement('div');
+    entry.className = 'nav-entry';
+    entry.setAttribute('data-screen', btn.dataset.screen);
+    btn.parentElement.insertBefore(entry, btn);
+    entry.appendChild(btn);
+    const fav = document.createElement('button');
+    fav.type = 'button';
+    fav.className = 'nav-fav';
+    fav.setAttribute('data-screen', btn.dataset.screen);
+    entry.appendChild(fav);
+    fav.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const next = new Set(navFavorites);
+      if (next.has(btn.dataset.screen)) next.delete(btn.dataset.screen);
+      else next.add(btn.dataset.screen);
+      setNavFavorites([...next]);
+    });
+  });
+  $('#nav-search-input').addEventListener('input', filterNav);
+  $('#nav-search-clear').addEventListener('click', () => {
+    $('#nav-search-input').value = '';
+    filterNav();
+    $('#nav-search-input').focus();
+  });
+  $('#nav-favorites-filter').addEventListener('click', () => {
+    navFavoritesOnly = !navFavoritesOnly;
+    syncNavFavoriteButtons();
+    filterNav();
+  });
+  syncNavFavoriteButtons();
+  filterNav();
+}
+
 function applyStaticI18n() {
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   $$('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  $$('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
   $$('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
   if (!showToast._shown) $('#toast-msg').textContent = t('toast.copied');
   syncScriptEditUI();
   renderHistory();
   renderScript();
+  syncNavFavoriteButtons();
+  filterNav();
 }
 
 function setLanguage(next) {
@@ -4340,6 +4969,7 @@ function setLanguage(next) {
 }
 
 function init() {
+  initNavTools();
   applyStaticI18n();
 
   // Nav clicks

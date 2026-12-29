@@ -7,12 +7,13 @@ Gerador de receitas KubeJS para Minecraft (vanilla, Create, Mekanism, Applied En
 ## ✨ Funcionalidades
 
 - 19 telas vanilla/Create/utilitárias: Crafting Table (Shaped e Shapeless na mesma aba), Fornalha, Blasting/Smoking/Campfire, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly e Remover.
-- 9 telas para Mekanism 1.21.1: Enriching, Crushing, Smelting, Combining, Compressing, Purifying, Injecting, Metallurgic Infusing e Sawing, usando `event.recipes.mekanism` (requer KubeJS Mekanism no jogo).
+- 17 telas para Mekanism 1.21.1: Enriching, Crushing, Smelting, Combining, Compressing, Purifying, Injecting, Metallurgic Infusing e Sawing, mais o pacote químico Chemical Infuser, Oxidizer, Dissolution, Washer, Crystallizer, Reaction, Rotary e Separator. As máquinas principais usam `event.recipes.mekanism` (KubeJS Mekanism); Rotary e Reaction usam JSON nativo com `event.custom` para representar todos os campos opcionais.
 - 5 telas para Applied Energistics 2: Charger, Inscriber, Transform, Entropy e Matter Cannon, gerando o JSON nativo do AE2 com `event.custom`, sem addon adicional.
 - 9 telas para os registros de receita do [ForgeWeave](https://github.com/gkissel/forgeweave): Fusão, Fundição, Ligas, Combustível, Entidades, Núcleos, Modificadores, Gravação e Bancada de Modificadores, geradas com `ServerEvents.registry` e `event.createFromJson`.
 - Interface em português (padrão) e inglês.
+- **Busca e favoritos**: pesquisa por aba, título, mod ou ID, ignorando acentos; favoritos persistentes com filtro dedicado.
 - Exemplos prontos, rascunhos automáticos por aba, histórico (filtrar por tipo, fixar/copiar/carregar) e botão **Limpar** por tela.
-- **Backup local**: exportar/importar rascunhos, histórico, script e idioma em `kubejs-master-tool-backup.json`.
+- **Backup local**: exportar/importar rascunhos, histórico, script, idioma e favoritos em `kubejs-master-tool-backup.json`.
 - Crafting Table com seletor Shaped/Shapeless: grade 3x3, mais opções (A–H), tags `#`, limpar grade e clique direito para apagar slot no modo Shaped.
 - Crusher com múltiplos outputs principais e secundários; Sequenced com passo `Filling` (mB, padrão 250).
 - Reordenação de linhas, validação de campos, `Ctrl/Cmd+Enter` para gerar.
@@ -35,7 +36,7 @@ Depois acesse `http://localhost:8000`. Rascunhos, histórico, script e idioma fi
 node web/tests/generator.test.js
 ```
 
-Os testes validam as 42 abas em PT e EN, os dois modos da Crafting Table, o código JavaScript gerado, as integrações Mekanism/AE2/ForgeWeave, listas dinâmicas e rascunhos, validação de campos, script completo e botão Limpar.
+Os testes validam as 50 abas em PT e EN, os dois modos da Crafting Table, o código JavaScript gerado, as integrações Mekanism/AE2/ForgeWeave, o pacote químico, busca e favoritos, listas dinâmicas e rascunhos, validação de campos, script completo e botão Limpar.
 
 ## 🌐 Publicação (GitHub Pages)
 
@@ -60,12 +61,13 @@ Static KubeJS recipe generator for Minecraft (vanilla, Create, Mekanism, Applied
 ## ✨ Features
 
 - 19 vanilla/Create/utility screens: Crafting Table (Shaped and Shapeless in one tab), Furnace, Blasting/Smoking/Campfire, Stonecutting, Smithing, Mixer, Compacting, Crusher, Milling, Cutting, Filling, Sandpaper, Splashing, Haunting, Item Application, Deployer, Pressing, Sequenced Assembly and Remove.
-- 9 screens for Mekanism 1.21.1: Enriching, Crushing, Smelting, Combining, Compressing, Purifying, Injecting, Metallurgic Infusing and Sawing, using `event.recipes.mekanism` (requires KubeJS Mekanism in-game).
+- 17 screens for Mekanism 1.21.1: Enriching, Crushing, Smelting, Combining, Compressing, Purifying, Injecting, Metallurgic Infusing and Sawing, plus the chemical package Chemical Infuser, Oxidizer, Dissolution, Washer, Crystallizer, Reaction, Rotary and Separator. The main machines use `event.recipes.mekanism` (KubeJS Mekanism); Rotary and Reaction use native JSON with `event.custom` to represent every optional field.
 - 5 screens for Applied Energistics 2: Charger, Inscriber, Transform, Entropy and Matter Cannon, generating native AE2 JSON with `event.custom`, with no additional addon.
 - 9 screens for [ForgeWeave](https://github.com/gkissel/forgeweave) recipe registries: Melting, Casting, Alloying, Fuel, Entity Melting, Core Transform, Modifiers, Embossing and Modifier Worktable, generated with `ServerEvents.registry` and `event.createFromJson`.
 - Portuguese (default) and English interface.
+- **Search and favorites**: search by tab, title, mod or ID with accent-insensitive matching; persistent favorites with a dedicated filter.
 - Ready examples, per-tab drafts, history (filter by type, pin/copy/load) and a per-screen **Clear** button.
-- **Local backup**: export/import drafts, history, script and language as `kubejs-master-tool-backup.json`.
+- **Local backup**: export/import drafts, history, script, language and favorites as `kubejs-master-tool-backup.json`.
 - Crafting Table with Shaped/Shapeless selector: 3x3 grid with A–H keys, `#` tags, clear grid and right-click to erase a slot in Shaped mode.
 - Crusher with multiple primary/secondary outputs; Sequenced `Filling` step (mB, default 250).
 - Row reordering, field validation, `Ctrl/Cmd+Enter` to generate.

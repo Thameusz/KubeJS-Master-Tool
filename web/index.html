@@ -20,7 +20,18 @@
           <div class="brand-sub" data-i18n="brand.sub">Gerador de receitas</div>
         </div>
       </div>
+      <div class="nav-tools">
+        <div class="nav-search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input type="search" id="nav-search-input" placeholder="Buscar receitas..." autocomplete="off" spellcheck="false" data-i18n-placeholder="nav.search" data-i18n-aria="nav.searchLabel" aria-label="Buscar tipos de receita">
+          <button type="button" class="nav-search-clear" id="nav-search-clear" title="Limpar busca" aria-label="Limpar busca" data-i18n-title="nav.searchClear" data-i18n-aria="nav.searchClear" hidden>&times;</button>
+        </div>
+        <button type="button" class="nav-favorites-filter" id="nav-favorites-filter" aria-pressed="false" data-i18n-aria="nav.favorites" aria-label="Favoritos">
+          <span class="nav-favorites-star" aria-hidden="true">★</span><span class="nav-favorite-text" data-i18n="nav.favorites">Favoritos</span><span class="nav-favorites-count" id="nav-favorites-count">0</span>
+        </button>
+      </div>
       <nav class="nav" id="nav" aria-label="Tipos de receita" data-i18n-aria="nav.aria">
+        <div class="nav-empty" id="nav-empty" hidden></div>
         <button class="nav-item active" data-screen="shaped" style="--accent: var(--green)">
           <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.shaped.label">Crafting Table</span><span class="nav-hint" data-i18n="nav.shaped.hint">Vanilla</span>
         </button>
@@ -102,6 +113,30 @@
         </button>
         <button class="nav-item" data-screen="mekSawing" style="--accent: var(--blue)">
           <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekSawing.label">Sawmill</span><span class="nav-hint" data-i18n="nav.mekSawing.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekChemicalInfusing" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekChemicalInfusing.label">Chemical Infuser</span><span class="nav-hint" data-i18n="nav.mekChemicalInfusing.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekOxidizing" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekOxidizing.label">Oxidizer</span><span class="nav-hint" data-i18n="nav.mekOxidizing.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekDissolution" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekDissolution.label">Dissolution</span><span class="nav-hint" data-i18n="nav.mekDissolution.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekWashing" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekWashing.label">Washer</span><span class="nav-hint" data-i18n="nav.mekWashing.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekCrystallizing" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekCrystallizing.label">Crystallizer</span><span class="nav-hint" data-i18n="nav.mekCrystallizing.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekReaction" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekReaction.label">Reaction (PRC)</span><span class="nav-hint" data-i18n="nav.mekReaction.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekRotary" style="--accent: var(--blue)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekRotary.label">Rotary</span><span class="nav-hint" data-i18n="nav.mekRotary.hint">Mekanism</span>
+        </button>
+        <button class="nav-item" data-screen="mekSeparating" style="--accent: var(--purple)">
+          <span class="nav-dot"></span><span class="nav-label" data-i18n="nav.mekSeparating.label">Separator</span><span class="nav-hint" data-i18n="nav.mekSeparating.hint">Mekanism</span>
         </button>
         <div class="nav-section" data-i18n="nav.ae2.section">Applied Energistics 2</div>
         <button class="nav-item" data-screen="aeCharger" style="--accent: var(--blue)">
