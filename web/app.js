@@ -123,6 +123,8 @@ const I18N = {
     'pack.n.fluids': '{n} fluido|{n} fluidos',
     'pack.n.chemicals': '{n} químico|{n} químicos',
     'pack.n.tags': '{n} tag|{n} tags',
+    'pack.n.recipes': '{n} receita|{n} receitas',
+    'pack.noRecipes': 'Este modpack foi carregado antes de o site ler os IDs de receita. Carregue de novo para vê-los em Remover e Substituir.',
     'pack.icons': 'Ícones: {n} de {total} ({size})',
     'pack.noIcons': 'Sem ícones. Carregue o modpack de novo para gerá-los.',
     'pack.otherTags': 'Tags comuns e de outros mods',
@@ -870,6 +872,8 @@ const I18N = {
     'pack.n.fluids': '{n} fluid|{n} fluids',
     'pack.n.chemicals': '{n} chemical|{n} chemicals',
     'pack.n.tags': '{n} tag|{n} tags',
+    'pack.n.recipes': '{n} recipe|{n} recipes',
+    'pack.noRecipes': 'This modpack was loaded before the site read recipe IDs. Load it again to see them in Remove and Replace.',
     'pack.icons': 'Icons: {n} of {total} ({size})',
     'pack.noIcons': 'No icons. Load the modpack again to create them.',
     'pack.otherTags': 'Common tags and tags for other mods',
@@ -3628,7 +3632,7 @@ const RECIPE_FILTER_FIELDS = ['id', 'output', 'input', 'type', 'mod'];
 
 function recipeFilterFields(prefix) {
   return `
-    <div class="field">${field(t('remove.id'), textInput(`${prefix}-id`, 'mod:recipe_id', { mono: true, ids: '' }), t('remove.example'))}</div>
+    <div class="field">${field(t('remove.id'), textInput(`${prefix}-id`, 'mod:recipe_id', { mono: true, ids: 'recipe' }), t('remove.example'))}</div>
     ${tagInputField(`${prefix}-output-tag`, `${prefix}-output`, t('filter.output'), 'minecraft:iron_ingot', t('filter.tagHint'))}
     ${tagInputField(`${prefix}-input-tag`, `${prefix}-input`, t('filter.input'), 'minecraft:raw_iron', t('filter.tagHint'))}
     <div class="field">${field(t('filter.type'), textInput(`${prefix}-type`, 'minecraft:smelting', { ids: '' }), t('filter.typeHint'))}</div>

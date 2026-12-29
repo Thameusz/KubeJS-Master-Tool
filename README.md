@@ -14,7 +14,7 @@ Gerador de receitas KubeJS para Minecraft (vanilla, Create, Mekanism, Applied En
 - Interface em português (padrão) e inglês.
 - Sidebar organizada por categoria: Vanilla, Create, Mekanism, Applied Energistics 2, ForgeWeave e Utilitário, com cabeçalhos recolhíveis para economizar espaço.
 - **Busca e favoritos**: pesquisa por aba, título, mod ou ID, ignorando acentos; favoritos persistentes com filtro dedicado; categorias recolhidas se expandem automaticamente durante a busca.
-- **Itens do seu modpack**: o botão **Modpack** lê a pasta da instância, os `.jar`, um `.zip` ou um `.mrpack` e sugere itens, blocos, fluidos, tags e químicos enquanto você preenche os campos. Veja [Modpack e sugestões](#-modpack-e-sugestões).
+- **Itens do seu modpack**: o botão **Modpack** lê a pasta da instância, os `.jar`, um `.zip` ou um `.mrpack` e sugere itens, blocos, fluidos, tags e químicos enquanto você preenche os campos, e os IDs das receitas em Remover e Substituir. Veja [Modpack e sugestões](#-modpack-e-sugestões).
 - Exemplos prontos, rascunhos automáticos por aba, histórico (filtrar por tipo, fixar/copiar/carregar) e botão **Limpar** por tela.
 - **Projetos**: cada um tem o seu script, os seus rascunhos e o nome do modpack com que foi feito. Dá para salvar em arquivo, fazer backup de tudo e abrir de novo um `recipes.js` baixado daqui. Veja [Projetos](#-projetos).
 - Crafting Table com seletor Shaped/Shapeless: grade 3x3, mais opções (A–H), tags `#`, limpar grade e clique direito para apagar slot no modo Shaped.
@@ -50,7 +50,7 @@ Quem mexe no código: `web/projects.js` é o único arquivo que lê e grava dado
 
 ## 📦 Modpack e sugestões
 
-Os campos de ID sugerem itens pelo ID ou pelo nome, em português ou inglês e sem diferenciar acentos. Use ↑/↓ e Enter, ou clique/toque. Digitar livremente continua funcionando. Digite `#` para ver só tags; nos campos com a caixa `#`, ela é marcada sozinha. O vanilla 1.21.1 e as tags comuns do NeoForge (`c:`) já vêm no site.
+Os campos de ID sugerem itens pelo ID ou pelo nome, em português ou inglês e sem diferenciar acentos. Use ↑/↓ e Enter, ou clique/toque. Digitar livremente continua funcionando. Digite `#` para ver só tags; nos campos com a caixa `#`, ela é marcada sozinha. O vanilla 1.21.1 (receitas incluídas) e as tags comuns do NeoForge (`c:`) já vêm no site.
 
 Para incluir os mods, abra **Modpack** no topo e escolha (ou arraste):
 
@@ -62,9 +62,9 @@ Tudo é lido no navegador e nada é enviado. O resultado fica no IndexedDB deste
 
 **Ícones**: são montados a partir dos `.jar`. Os do vanilla não vêm no site, porque as texturas são da Mojang: para vê-los, escolha também o `.jar` do Minecraft (`.minecraft/versions/1.21.1/1.21.1.jar`). Ele também completa os ícones de mods que usam texturas do jogo. Itens desenhados por código (baús, camas, ovos de spawn, modelos OBJ, baldes de mods, fluidos e químicos que o mod só tinge) mostram um cubo neutro.
 
-**Avisos em amarelo**: só aparecem para mods que o modpack carregado contém (sem modpack, só para `minecraft:`). Tags e IDs `kubejs:` nunca são conferidos.
+**Avisos em amarelo**: só aparecem para mods que o modpack carregado contém (sem modpack, só para `minecraft:`). Tags, IDs de receita e IDs `kubejs:` nunca são conferidos.
 
-**Limitações**: itens criados por scripts do KubeJS e nomes gerados em tempo de execução não aparecem; itens que o mod só registra quando outro mod está instalado podem aparecer mesmo assim. Com o site aberto por `file://`, o Chrome não deixa ler pastas arrastadas: use o botão **Escolher pasta**.
+**Limitações**: itens e receitas criados por scripts do KubeJS e nomes gerados em tempo de execução não aparecem; itens que o mod só registra quando outro mod está instalado podem aparecer mesmo assim. Com o site aberto por `file://`, o Chrome não deixa ler pastas arrastadas: use o botão **Escolher pasta**.
 
 `web/vanilla-data.js` é gerado do `.jar` oficial do cliente e do idioma pt_br da Mojang, mais as tags `c:` do NeoForge. Para refazer: `node scripts/build-vanilla-data.js 1.21.1`.
 
@@ -119,7 +119,7 @@ Static KubeJS recipe generator for Minecraft (vanilla, Create, Mekanism, Applied
 - Portuguese (default) and English interface.
 - Sidebar grouped by category: Vanilla, Create, Mekanism, Applied Energistics 2, ForgeWeave and Utility, with collapsible headers to save space.
 - **Search and favorites**: search by tab, title, mod or ID with accent-insensitive matching; persistent favorites with a dedicated filter; collapsed categories expand automatically while searching.
-- **Your modpack's items**: the **Modpack** button reads the instance folder, `.jar` files, a `.zip` or a `.mrpack` and suggests items, blocks, fluids, tags and chemicals as you fill in fields. See [Modpack and suggestions](#-modpack-and-suggestions).
+- **Your modpack's items**: the **Modpack** button reads the instance folder, `.jar` files, a `.zip` or a `.mrpack` and suggests items, blocks, fluids, tags and chemicals as you fill in fields, and recipe IDs in Remove and Replace. See [Modpack and suggestions](#-modpack-and-suggestions).
 - Ready examples, per-tab drafts, history (filter by type, pin/copy/load) and a per-screen **Clear** button.
 - **Projects**: each has its own script, drafts and the name of the modpack it was made with. Save one to a file, back up everything, and open again a `recipes.js` downloaded here. See [Projects](#-projects).
 - Crafting Table with Shaped/Shapeless selector: 3x3 grid with A–H keys, `#` tags, clear grid and right-click to erase a slot in Shaped mode.
@@ -149,7 +149,7 @@ For contributors: `web/projects.js` is the only file that reads and writes proje
 
 ## 📦 Modpack and suggestions
 
-ID fields suggest entries by ID or name, in Portuguese or English, ignoring accents. Use ↑/↓ and Enter, or click/tap. Free typing still works. Type `#` to see only tags; fields with a `#` checkbox have it ticked for you. Vanilla 1.21.1 and NeoForge's common tags (`c:`) ship with the site.
+ID fields suggest entries by ID or name, in Portuguese or English, ignoring accents. Use ↑/↓ and Enter, or click/tap. Free typing still works. Type `#` to see only tags; fields with a `#` checkbox have it ticked for you. Vanilla 1.21.1 (recipes included) and NeoForge's common tags (`c:`) ship with the site.
 
 To add your mods, open **Modpack** at the top and choose (or drop):
 
@@ -161,9 +161,9 @@ Everything is read in the browser and nothing is uploaded. The result is kept in
 
 **Icons** are built from the jars. Vanilla ones do not ship with the site because the textures belong to Mojang: to see them, also choose the Minecraft `.jar` (`.minecraft/versions/1.21.1/1.21.1.jar`). It also completes mod icons that use the game's textures. Items drawn by code (chests, beds, spawn eggs, OBJ models, mod buckets, fluids and chemicals a mod only tints) show a neutral cube.
 
-**Amber warnings** only appear for mods the loaded modpack contains (without one, only for `minecraft:`). Tags and `kubejs:` IDs are never checked.
+**Amber warnings** only appear for mods the loaded modpack contains (without one, only for `minecraft:`). Tags, recipe IDs and `kubejs:` IDs are never checked.
 
-**Limitations**: items created by KubeJS scripts and names generated at runtime are not listed; items a mod only registers when another mod is installed may still show up. When the site is opened over `file://`, Chrome does not allow reading dropped folders: use the **Choose folder** button.
+**Limitations**: items and recipes created by KubeJS scripts and names generated at runtime are not listed; items a mod only registers when another mod is installed may still show up. When the site is opened over `file://`, Chrome does not allow reading dropped folders: use the **Choose folder** button.
 
 `web/vanilla-data.js` is generated from Mojang's official client jar and pt_br language file, plus NeoForge's `c:` tags. To rebuild it: `node scripts/build-vanilla-data.js 1.21.1`.
 

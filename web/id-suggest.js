@@ -2,7 +2,7 @@
  * ID suggestions for the recipe fields: search over vanilla + modpack entries, the dropdown,
  * and the small icons drawn inside filled fields and crafting grid slots.
  *
- * Fields opt in with data-ids: "item", "block", "fluid", "chemical", "itemTag" or "fluidTag",
+ * Fields opt in with data-ids: "item", "block", "fluid", "chemical", "recipe", "itemTag" or "fluidTag",
  * plus "|tag" when the field takes a typed "#tag". Fields next to a "#" checkbox accept tags too.
  * Everything is delegated from document, so rows created later work without extra wiring.
  */
@@ -30,7 +30,9 @@ var IdSuggest = (() => {
       chemical: s => s.chemicals,
       itemTag: s => s.tags.item.map(id => [id]),
       fluidTag: s => s.tags.fluid.map(id => [id]),
-      chemicalTag: s => s.tags.chemical.map(id => [id])
+      chemicalTag: s => s.tags.chemical.map(id => [id]),
+      // Modpacks saved before recipe IDs were read do not have them.
+      recipe: s => (s.recipes || []).map(id => [id])
     };
 
     function list(kind) {
@@ -196,7 +198,7 @@ var IdSuggest = (() => {
       const id = escAttr(isTag ? `#${o.id}` : o.id);
       return `
         <div class="id-opt" role="option" id="id-opt-${i}" data-i="${i}" aria-selected="false">
-          <span class="id-icon ${isTag ? 'id-icon-tag' : 'id-icon-none'}" aria-hidden="true">${isTag ? '#' : ''}</span>
+          ${o.kind === 'recipe' ? '' : `<span class="id-icon ${isTag ? 'id-icon-tag' : 'id-icon-none'}" aria-hidden="true">${isTag ? '#' : ''}</span>`}
           <span class="id-opt-text">${name ? `<span class="id-opt-name">${escAttr(name)}</span>` : ''}<code class="id-opt-id">${id}</code></span>
         </div>`;
     }).join('');
@@ -207,7 +209,7 @@ var IdSuggest = (() => {
     place();
     observer?.disconnect();
     box.querySelectorAll('.id-opt').forEach((row) => {
-      if (row.querySelector('.id-icon-tag')) return;
+      if (!row.querySelector('.id-icon-none')) return;
       if (observer) observer.observe(row); else paintRowIcon(row);
     });
   }
@@ -287,7 +289,7 @@ var IdSuggest = (() => {
   function idIn(el) {
     const field = describe(el);
     const id = el.value.trim();
-    if (!id || field.list || field.kind.endsWith('Tag') || field.check?.checked || id.startsWith('#')) return null;
+    if (!id || field.list || field.kind === 'recipe' || field.kind.endsWith('Tag') || field.check?.checked || id.startsWith('#')) return null;
     return { kind: iconKind(field.kind), id, known: Boolean(index.get(field.kind, id)) };
   }
 

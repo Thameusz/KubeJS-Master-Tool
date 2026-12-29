@@ -54,8 +54,8 @@ var PackPanel = (() => {
   const vanillaIndex = (() => {
     const id = path => `minecraft:${path}`;
     const full = list => list.map(([path, ...rest]) => [id(path), ...rest]);
-    const { items, fluids, tags, commonTags } = VANILLA_DATA;
-    return { items: full(items), fluids: full(fluids), chemicals: [], tags: { item: [...tags.item.map(id), ...commonTags.item], fluid: [...tags.fluid.map(id), ...commonTags.fluid], chemical: [] } };
+    const { items, fluids, tags, commonTags, recipes } = VANILLA_DATA;
+    return { items: full(items), fluids: full(fluids), chemicals: [], recipes: recipes.map(id), tags: { item: [...tags.item.map(id), ...commonTags.item], fluid: [...tags.fluid.map(id), ...commonTags.fluid], chemical: [] } };
   })();
 
   const vanillaIds = new Set([...vanillaIndex.items, ...vanillaIndex.fluids].map(e => e[0]));
@@ -374,7 +374,7 @@ var PackPanel = (() => {
   const megabytes = n => `${(n / 1e6).toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US', { maximumFractionDigits: 1 })} MB`;
 
   function counts(e) {
-    return ['items', 'blocks', 'fluids', 'chemicals', 'tags'].filter(k => e[k])
+    return ['items', 'blocks', 'fluids', 'chemicals', 'tags', 'recipes'].filter(k => e[k])
       .map(k => t(`pack.n.${k}`, { n: num(e[k]) }).split('|')[e[k] === 1 ? 0 : 1]).join(' · ');
   }
 
@@ -383,7 +383,8 @@ var PackPanel = (() => {
       items: data.items.filter(e => e[3] & 1).length,
       fluids: data.fluids.length,
       chemicals: data.chemicals.length,
-      tags: Object.values(data.tags).reduce((n, list) => n + list.length, 0)
+      tags: Object.values(data.tags).reduce((n, list) => n + list.length, 0),
+      recipes: data.recipes?.length || 0
     };
   }
 
@@ -419,6 +420,7 @@ var PackPanel = (() => {
           <button type="button" class="btn-ghost btn-sm" id="btn-pack-remove"${job ? ' disabled' : ''}>${t('common.remove')}</button>
         </div>
         <span>${counts(totals(pack))}</span>
+        ${pack.recipes ? '' : `<div class="pack-notice pack-notice-warn"><span>${t('pack.noRecipes')}</span></div>`}
         ${iconLine(icons.pack) || (job ? '' : `<span>${t('pack.noIcons')}</span>`)}
         <ul class="pack-mods">${rows.join('')}</ul>
       </div>`;

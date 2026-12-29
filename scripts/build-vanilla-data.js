@@ -3,7 +3,7 @@
  * Run with: node scripts/build-vanilla-data.js [version]   (default 1.21.1, needs Node 18+)
  *
  * Downloads the client jar and the pt_br language file listed in Mojang's version manifest and
- * keeps only IDs and names. No textures or models are written to the repository.
+ * keeps only IDs (recipes included) and names. No textures or models are written to the repository.
  * The common tags (c:ingots/iron and so on) come from the newest NeoForge build for that version:
  * they are part of the loader, so no mod jar contains them.
  */
@@ -58,7 +58,7 @@ async function main() {
     if (tag) collector.addTag(tag[1], `minecraft:${tag[2]}`, parseJson(await entryText(jar, entry)));
     else collector.addPath(file, jar, entry);
   }
-  const { items, fluids, tags } = collector.finalize();
+  const { items, fluids, tags, recipes } = collector.finalize();
   const common = await neoforgeTags(version);
 
   const strip = id => id.replace(/^minecraft:/, '');
@@ -86,12 +86,13 @@ tags: {
 commonTags: {
   item: ${JSON.stringify(common.item)},
   fluid: ${JSON.stringify(common.fluid)}
-}
+},
+recipes: ${ids(recipes)}
 };
 if (typeof module !== 'undefined') module.exports = VANILLA_DATA;
 `);
   const count = flag => items.filter(e => e[3] & flag).length;
-  console.log(`${version}: ${count(1)} items, ${count(2)} blocks, ${fluids.length} fluids, ${tags.item.length} item tags, ${tags.fluid.length} fluid tags, ${common.item.length + common.fluid.length} common tags`);
+  console.log(`${version}: ${count(1)} items, ${count(2)} blocks, ${fluids.length} fluids, ${tags.item.length} item tags, ${tags.fluid.length} fluid tags, ${common.item.length + common.fluid.length} common tags, ${recipes.length} recipes`);
 }
 
 main().catch(err => { console.error(err); process.exit(1); });

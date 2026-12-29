@@ -341,6 +341,8 @@ const PACK = {
       assert.strictEqual(await says(id), '', id);
     }
     assert.strictEqual(await says('create:fluid_block'), page.t('warn.noItem', { id: 'create:fluid_block' }));
+    page.go('remove');
+    for (const id of ['create:no_such_recipe', 'minecraft:no_such_recipe']) assert.strictEqual(await says(id, '#rm-id'), '', 'recipe IDs are only suggested');
     page.go('filling');
     assert.strictEqual(await says('create:honey', '#fl-fluid'), '');
     assert(await says('create:honye', '#fl-fluid'));

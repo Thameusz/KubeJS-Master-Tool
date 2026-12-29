@@ -1481,8 +1481,8 @@ check('Item Drain is found by draining, drenagem and emptying', () => {
   $('#nav-search-clear').click();
 });
 
-check('every ID field declares what it suggests, except recipe and modifier IDs', () => {
-  const kinds = new Set(['item', 'item|tag', 'block', 'fluid', 'chemical', 'itemTag', 'fluidTag']);
+check('every ID field declares what it suggests, except new recipe IDs, recipe types and modifiers', () => {
+  const kinds = new Set(['item', 'item|tag', 'block', 'fluid', 'chemical', 'recipe', 'itemTag', 'fluidTag']);
   const untyped = [];
   for (const screen of Object.keys(app('SCREENS'))) {
     app(`renderScreen('${screen}', {})`);
@@ -1491,13 +1491,13 @@ check('every ID field declares what it suggests, except recipe and modifier IDs'
       else if (el.dataset.v === 'id') untyped.push(el.id);
     }
   }
-  assert.deepStrictEqual(untyped.sort(), ['fwa-id', 'fwc-id', 'fwct-id', 'fwe-id', 'fwem-id', 'fwf-id', 'fwm-id', 'fwmd-id', 'fwmd-modifier', 'fwwt-id', 'rm-id', 'rm-type', 'rp-id', 'rp-type']);
+  assert.deepStrictEqual(untyped.sort(), ['fwa-id', 'fwc-id', 'fwct-id', 'fwe-id', 'fwem-id', 'fwf-id', 'fwm-id', 'fwmd-id', 'fwmd-modifier', 'fwwt-id', 'rm-type', 'rp-type']);
 });
 
 check('recipe utilities and the newer Create and Mekanism screens suggest the right kind', () => {
   const kinds = {
-    remove: { 'rm-output': 'item', 'rm-input': 'item', 'rm-mod': undefined },
-    replace: { 'rp-find': 'item', 'rp-with': 'item', 'rp-output': 'item', 'rp-input': 'item', 'rp-mod': undefined },
+    remove: { 'rm-id': 'recipe', 'rm-output': 'item', 'rm-input': 'item', 'rm-mod': undefined },
+    replace: { 'rp-id': 'recipe', 'rp-find': 'item', 'rp-with': 'item', 'rp-output': 'item', 'rp-input': 'item', 'rp-mod': undefined },
     mekCentrifuging: { 'mek-centrifuging-chemical-in': 'chemical', 'mek-centrifuging-out': 'chemical' },
     mekEvaporating: { 'mek-evaporating-fluid-in': 'fluid', 'mek-evaporating-out': 'fluid' },
     emptying: { 'em-in': 'item', 'em-fluid': 'fluid', 'em-out': 'item' },

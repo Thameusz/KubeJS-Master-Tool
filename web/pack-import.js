@@ -147,6 +147,7 @@ const PackImport = (() => {
   const STATE_RE = /^assets\/([^/]+)\/blockstates\/(.+)\.json$/;
   const TEXTURE_RE = /^assets\/([^/]+)\/textures\/(.+)\.png(\.mcmeta)?$/;
   const TAG_RE = /^data\/([^/]+)\/tags\/(items?|fluids?|mekanism\/chemical|gases|infuse_types|pigments|slurries)\/(.+)\.json$/;
+  const RECIPE_RE = /^data\/([^/]+)\/recipes?\/(.+)\.json$/;
   const MOD_META_RE = /^(META-INF\/(neoforge\.)?mods\.toml|fabric\.mod\.json|quilt\.mod\.json)$/;
   const NESTED_RE = /^META-INF\/(jarjar|jars)\/.+\.jar$/i;
   const FLOWING_RE = /(^|\/)flowing_|_flowing$/;
@@ -155,7 +156,7 @@ const PackImport = (() => {
 
   const isResource = path => MODEL_RE.test(path) || DEF_RE.test(path) || TEXTURE_RE.test(path);
   const keepInJar = path => isResource(path) || LANG_RE.test(path) || STATE_RE.test(path)
-    || TAG_RE.test(path) || MOD_META_RE.test(path) || NESTED_RE.test(path) || path === 'version.json';
+    || TAG_RE.test(path) || RECIPE_RE.test(path) || MOD_META_RE.test(path) || NESTED_RE.test(path) || path === 'version.json';
 
   function cleanName(value) {
     if (typeof value !== 'string') return '';
@@ -168,6 +169,7 @@ const PackImport = (() => {
       this.spaces = new Map();
       this.tags = { item: new Set(), fluid: new Set(), chemical: new Set() };
       this.refs = { item: new Set(), fluid: new Set(), chemical: new Set() };
+      this.recipes = new Set();
       this.modNames = new Map();
       this.resources = new Map();
     }
@@ -193,7 +195,11 @@ const PackImport = (() => {
       else if ((m = TEXTURE_RE.exec(path))) {
         const still = m[2].match(/([^/]+)_still$/);
         if (still) this.space(m[1]).still.add(still[1]);
-      } else return;
+      } else {
+        // The path is the whole ID, so recipe files are never opened.
+        if ((m = RECIPE_RE.exec(path)) && NS_RE.test(m[1]) && PATH_RE.test(m[2])) this.recipes.add(`${m[1]}:${m[2]}`);
+        return;
+      }
       if (isResource(path) && !this.resources.has(path)) this.resources.set(path, { zip, entry });
     }
 
@@ -307,7 +313,7 @@ const PackImport = (() => {
       const byId = (a, b) => (a[0] < b[0] ? -1 : 1);
       const tags = {};
       for (const kind of Object.keys(this.tags)) tags[kind] = [...this.tags[kind]].sort();
-      const index = { items: items.sort(byId), fluids: fluids.sort(byId), chemicals: chemicals.sort(byId), tags };
+      const index = { items: items.sort(byId), fluids: fluids.sort(byId), chemicals: chemicals.sort(byId), tags, recipes: [...this.recipes].sort() };
       index.mods = this.countMods(index);
       return index;
     }

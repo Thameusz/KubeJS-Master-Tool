@@ -190,6 +190,29 @@ check('keeps what mods add to the minecraft namespace, without the game\'s own i
   assert.deepStrictEqual(index.items, [['minecraft:pale_oak_log', 'Pale Oak Log', '', 3]]);
 });
 
+check('reads recipe IDs from the paths, of the mod and of what it changes in others', async () => {
+  const jar = zip({
+    'assets/demo/lang/en_us.json': { 'item.demo.gear': 'Gear' },
+    'assets/demo/models/item/gear.json': {},
+    'data/demo/recipe/crafting/gear.json': 'not even read',
+    'data/demo/recipes/old_folder.json': {},
+    'data/minecraft/recipe/stick.json': {},
+    'data/demo/advancement/recipes/misc/gear.json': {},
+    'data/demo/recipe/Bad Name.json': {}
+  });
+  const { index, problems } = await PackImport.importPack([input('mods/demo.jar', jar)]);
+  assert.deepStrictEqual(index.recipes, ['demo:crafting/gear', 'demo:old_folder', 'minecraft:stick']);
+  assert.deepStrictEqual(problems, []);
+  const search = IdSuggest.createIndex(normalize);
+  // A modpack saved before recipes were read has no list at all.
+  const { recipes, ...old } = index;
+  search.setSources([{ items: [], fluids: [], chemicals: [], tags: { item: [], fluid: [], chemical: [] }, recipes: VANILLA.recipes.map(r => `minecraft:${r}`) }, old]);
+  assert.strictEqual(search.search('recipe', 'iron ingot from blasting')[0].id, 'minecraft:iron_ingot_from_blasting_iron_ore');
+  assert(search.get('recipe', 'minecraft:chest'));
+  search.setSources([index]);
+  assert.deepStrictEqual(search.search('recipe', 'gear').map(e => e.id), ['demo:crafting/gear']);
+});
+
 check('only suggests a close ID when it is likely a typo', () => {
   const index = IdSuggest.createIndex(normalize);
   index.setSources([{ items: [['a:iron_ingot', '', '', 1], ['a:gold_ingot', '', '', 1], ['b:iron_ingots', '', '', 1], ['a:ice', '', '', 1]], fluids: [], chemicals: [], tags: { item: [], fluid: [], chemical: [] } }]);
